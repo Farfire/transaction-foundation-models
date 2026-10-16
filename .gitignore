@@ -1,0 +1,20 @@
+.venv/
+__pycache__/
+.DS_Store
+# data, weights and third-party code are fetched locally, never committed
+data/
+vendor/
+tmp/
+output/
+pragmatiq-benchmark/data/
+*.csv
+*.npz
+*.npy
+*.parquet
+*.zip
+*.tgz
+*.pt
+*.safetensors
+adapter.*
+*.pdf
+*.log

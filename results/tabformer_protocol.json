@@ -1,0 +1,27 @@
+{
+  "full_rows": 24386900,
+  "full_fraud": 29757,
+  "train_val_cutoff": "2017-05-14",
+  "val_test_cutoff": "2018-10-12",
+  "seed": 42,
+  "splits": {
+    "train": {
+      "source_rows": 19508123,
+      "source_fraud": 24924,
+      "sample_rows": 1000000,
+      "sample_fraud": 24924
+    },
+    "val": {
+      "source_rows": 2435982,
+      "source_fraud": 2109,
+      "sample_rows": 100000,
+      "sample_fraud": 87
+    },
+    "test": {
+      "source_rows": 2442795,
+      "source_fraud": 2724,
+      "sample_rows": 100000,
+      "sample_fraud": 112
+    }
+  }
+}

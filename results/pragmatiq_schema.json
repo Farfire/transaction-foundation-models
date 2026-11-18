@@ -1,0 +1,126 @@
+{
+  "tables": {
+    "events.parquet": {
+      "rows": 2204810,
+      "columns": [
+        "user_id",
+        "ts",
+        "source",
+        "fields"
+      ]
+    },
+    "labels/aml.parquet": {
+      "rows": 2000,
+      "columns": [
+        "user_id",
+        "observed_through",
+        "label"
+      ]
+    },
+    "labels/churn_6m.parquet": {
+      "rows": 1660,
+      "columns": [
+        "user_id",
+        "eval_ts",
+        "label"
+      ]
+    },
+    "labels/comm_uplift.parquet": {
+      "rows": 65452,
+      "columns": [
+        "user_id",
+        "campaign_id",
+        "ts",
+        "treated",
+        "y0",
+        "y1"
+      ]
+    },
+    "labels/default_12m.parquet": {
+      "rows": 1730,
+      "columns": [
+        "user_id",
+        "eval_ts",
+        "label"
+      ]
+    },
+    "labels/fraud.parquet": {
+      "rows": 6070,
+      "columns": [
+        "user_id",
+        "ts",
+        "label"
+      ]
+    },
+    "labels/ltv_positive.parquet": {
+      "rows": 1660,
+      "columns": [
+        "user_id",
+        "eval_ts",
+        "label",
+        "profit_6m"
+      ]
+    },
+    "labels/recurring.parquet": {
+      "rows": 90969,
+      "columns": [
+        "user_id",
+        "ts",
+        "series_id",
+        "label"
+      ]
+    },
+    "profiles.parquet": {
+      "rows": 2000,
+      "columns": [
+        "user_id",
+        "as_of",
+        "attributes",
+        "lifelong"
+      ]
+    },
+    "transfers.parquet": {
+      "rows": 46981,
+      "columns": [
+        "from_user",
+        "to_user",
+        "ts",
+        "amount"
+      ]
+    }
+  },
+  "event_keys_by_source": {
+    "app": [
+      "action",
+      "app_version",
+      "device_id",
+      "geo_country",
+      "os",
+      "screen"
+    ],
+    "communication": [
+      "campaign_id",
+      "channel",
+      "comm_event",
+      "template"
+    ],
+    "trading": [
+      "instrument",
+      "order_type",
+      "price",
+      "quantity",
+      "side",
+      "venue"
+    ],
+    "transaction": [
+      "amount",
+      "channel",
+      "counterparty",
+      "country",
+      "currency",
+      "mcc",
+      "merchant",
+      "txn_type"
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "accounts": 128,
+  "test_rows": 232918,
+  "test_fraud": 149,
+  "hour_samples": 1548288,
+  "active_hour_samples": 185074,
+  "model_revision": "bdd20cfc15a3fea0e4cb5ccef37f8d3ca7aa335f",
+  "torch": "2.15.0",
+  "forecaster_code": "1.0.0",
+  "scores": {
+    "weekly_mean": {
+      "mean_abs_error": 0.17141546308994293,
+      "mean_abs_error_on_active_hours": 0.7582277655601501,
+      "ap": 0.0012354484639739663,
+      "alerts": 232,
+      "frauds_found": 0,
+      "score_slope": 2.1672231820821244
+    },
+    "timestral_5m": {
+      "mean_abs_error": 0.1276509165763855,
+      "mean_abs_error_on_active_hours": 0.9185186624526978,
+      "ap": 0.001133084426556976,
+      "alerts": 232,
+      "frauds_found": 0,
+      "score_slope": 1.3094059851338016
+    }
+  },
+  "elapsed_seconds": 87.32
+}

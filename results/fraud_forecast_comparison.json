@@ -1,0 +1,28 @@
+{
+  "train": 21869,
+  "train_fraud": 643,
+  "validation": 142467,
+  "validation_fraud": 85,
+  "test": 232918,
+  "test_fraud": 149,
+  "models": {
+    "baseline": {
+      "ap": 0.04712440979197829,
+      "alerts": 232,
+      "frauds_found": 34,
+      "validation_ap": 0.04535000141235275
+    },
+    "plus_weekly": {
+      "ap": 0.04712440979197829,
+      "alerts": 232,
+      "frauds_found": 34,
+      "validation_ap": 0.04535000141235275
+    },
+    "plus_timestral": {
+      "ap": 0.04712440979197829,
+      "alerts": 232,
+      "frauds_found": 34,
+      "validation_ap": 0.04535000141235275
+    }
+  }
+}

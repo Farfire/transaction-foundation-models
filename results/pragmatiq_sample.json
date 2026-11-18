@@ -1,0 +1,157 @@
+[
+  {
+    "user_id": "u_00000000",
+    "ts": "2023-04-01 09:27:52.131347",
+    "source": "transaction",
+    "fields": [
+      [
+        "amount",
+        "11.06"
+      ],
+      [
+        "currency",
+        "EUR"
+      ],
+      [
+        "mcc",
+        "4111"
+      ],
+      [
+        "merchant",
+        "KRAKOW CORNER SHOP"
+      ],
+      [
+        "txn_type",
+        "card_payment"
+      ],
+      [
+        "channel",
+        "contactless"
+      ],
+      [
+        "country",
+        "FR"
+      ]
+    ]
+  },
+  {
+    "user_id": "u_00000000",
+    "ts": "2023-04-02 17:40:03.768815",
+    "source": "transaction",
+    "fields": [
+      [
+        "amount",
+        "17.05"
+      ],
+      [
+        "currency",
+        "EUR"
+      ],
+      [
+        "mcc",
+        "5969"
+      ],
+      [
+        "merchant",
+        "GOCARDLESS ZALANDO 4724"
+      ],
+      [
+        "txn_type",
+        "card_payment"
+      ],
+      [
+        "channel",
+        "online"
+      ],
+      [
+        "country",
+        "FR"
+      ]
+    ]
+  },
+  {
+    "user_id": "u_00000000",
+    "ts": "2023-04-04 19:09:57.697856",
+    "source": "app",
+    "fields": [
+      [
+        "screen",
+        "home"
+      ],
+      [
+        "action",
+        "tap"
+      ],
+      [
+        "device_id",
+        "dev_6824705603"
+      ],
+      [
+        "os",
+        "android_15"
+      ],
+      [
+        "app_version",
+        "10.7"
+      ],
+      [
+        "geo_country",
+        "FR"
+      ]
+    ]
+  },
+  {
+    "user_id": "u_00000000",
+    "ts": "2023-04-24 18:00:00",
+    "source": "communication",
+    "fields": [
+      [
+        "comm_event",
+        "sent"
+      ],
+      [
+        "campaign_id",
+        "camp_0005"
+      ],
+      [
+        "channel",
+        "push"
+      ],
+      [
+        "template",
+        "cashback_offer"
+      ]
+    ]
+  },
+  {
+    "user_id": "u_00000000",
+    "ts": "2023-06-10 23:44:25.191094",
+    "source": "trading",
+    "fields": [
+      [
+        "instrument",
+        "ETH"
+      ],
+      [
+        "side",
+        "sell"
+      ],
+      [
+        "quantity",
+        "1.5740"
+      ],
+      [
+        "price",
+        "16.03"
+      ],
+      [
+        "order_type",
+        "market"
+      ],
+      [
+        "venue",
+        "internal"
+      ]
+    ]
+  }
+]

@@ -1,0 +1,21 @@
+{
+  "generated_users": 10000,
+  "seed": 0,
+  "steps": 400,
+  "parameters": 580032,
+  "train_users": 5893,
+  "train_positive": 146,
+  "test_users": 2526,
+  "test_positive": 62,
+  "train_events": 2686769,
+  "test_events": 1143374,
+  "counts": {
+    "ap": 0.02423529792328092,
+    "roc_auc": 0.4757639034352744
+  },
+  "frozen_embeddings": {
+    "ap": 0.04154766378582719,
+    "roc_auc": 0.509818810222036
+  },
+  "runtime_s": 422.81
+}

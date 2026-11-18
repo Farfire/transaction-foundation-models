@@ -1,0 +1,29 @@
+{
+  "cutoff": "2024-02-01 00:00:00",
+  "train_rows": 10923,
+  "train_fraud": 166,
+  "test_rows": 4687,
+  "test_fraud": 66,
+  "matched_labels": 15610,
+  "features": [
+    "amount",
+    "currency",
+    "mcc",
+    "merchant",
+    "txn_type",
+    "channel",
+    "country",
+    "counterparty",
+    "hour",
+    "weekday"
+  ],
+  "raw": {
+    "ap": 0.9554039277165508,
+    "roc_auc": 0.999006511774311
+  },
+  "raw_plus_vector": {
+    "ap": 0.9057241104362755,
+    "roc_auc": 0.9972261021817395
+  },
+  "runtime_s": 3.9
+}

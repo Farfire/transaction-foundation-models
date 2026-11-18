@@ -1,0 +1,27 @@
+{
+  "rows": 2342795,
+  "fraud": 2612,
+  "trees": {
+    "causal_combined": 4,
+    "masked_combined": 5
+  },
+  "runtime_s": 78.35,
+  "causal_combined": {
+    "ap": 0.11085943365780895,
+    "roc_auc": 0.9864246090500408,
+    "alert_budget": 2342,
+    "fraud_caught": 401,
+    "fraud_total": 2612,
+    "precision_at_budget": 0.17122117847993168,
+    "recall_at_budget": 0.15352220520673812
+  },
+  "masked_combined": {
+    "ap": 0.11457413509771107,
+    "roc_auc": 0.9883641077849006,
+    "alert_budget": 2342,
+    "fraud_caught": 491,
+    "fraud_total": 2612,
+    "precision_at_budget": 0.20964987190435525,
+    "recall_at_budget": 0.18797856049004594
+  }
+}

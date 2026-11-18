@@ -1,0 +1,15 @@
+{
+  "seed": 42,
+  "device": "mps",
+  "parameters": 28954112,
+  "steps": 30,
+  "batch": 16,
+  "tokens_per_sequence": 248,
+  "users_sampled": 48,
+  "train_sequences": 27814,
+  "val_sequences": 3451,
+  "val_sequences_scored": 32,
+  "initial_val_token_loss": 8.833314538002014,
+  "final_val_token_loss": 6.078352391719818,
+  "runtime_s": 21.58
+}

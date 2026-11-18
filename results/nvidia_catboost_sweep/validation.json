@@ -1,0 +1,163 @@
+{
+  "tokens_depth6": {
+    "val_ap": 0.09666545160080628,
+    "trees": 50,
+    "group": "tokens",
+    "params": {
+      "iterations": 80,
+      "depth": 6,
+      "learning_rate": 0.05,
+      "random_seed": 42,
+      "thread_count": 4,
+      "eval_metric": "PRAUC",
+      "grow_policy": "SymmetricTree",
+      "one_hot_max_size": 12,
+      "max_ctr_complexity": 1,
+      "scale_pos_weight": 1.0,
+      "allow_writing_files": false,
+      "verbose": false
+    },
+    "categorical": false
+  },
+  "geo_depth6": {
+    "val_ap": 0.09184499136040569,
+    "trees": 16,
+    "group": "geo",
+    "params": {
+      "iterations": 100,
+      "depth": 6,
+      "learning_rate": 0.06,
+      "random_seed": 42,
+      "thread_count": 4,
+      "eval_metric": "PRAUC",
+      "grow_policy": "SymmetricTree",
+      "one_hot_max_size": 12,
+      "max_ctr_complexity": 1,
+      "scale_pos_weight": 1.0,
+      "allow_writing_files": false,
+      "verbose": false
+    },
+    "categorical": false
+  },
+  "geo_depth8": {
+    "val_ap": 0.06848570375188029,
+    "trees": 26,
+    "group": "geo",
+    "params": {
+      "iterations": 100,
+      "depth": 8,
+      "learning_rate": 0.04,
+      "random_seed": 42,
+      "thread_count": 4,
+      "eval_metric": "PRAUC",
+      "grow_policy": "SymmetricTree",
+      "one_hot_max_size": 12,
+      "max_ctr_complexity": 1,
+      "scale_pos_weight": 1.0,
+      "allow_writing_files": false,
+      "verbose": false
+    },
+    "categorical": false
+  },
+  "geo_native": {
+    "val_ap": 0.0384698217505889,
+    "trees": 2,
+    "group": "geo",
+    "params": {
+      "iterations": 100,
+      "depth": 6,
+      "learning_rate": 0.06,
+      "random_seed": 42,
+      "thread_count": 4,
+      "eval_metric": "PRAUC",
+      "grow_policy": "SymmetricTree",
+      "one_hot_max_size": 12,
+      "max_ctr_complexity": 1,
+      "scale_pos_weight": 1.0,
+      "allow_writing_files": false,
+      "verbose": false
+    },
+    "categorical": true
+  },
+  "history_depth6": {
+    "val_ap": 0.15162322361979283,
+    "trees": 16,
+    "group": "history",
+    "params": {
+      "iterations": 100,
+      "depth": 6,
+      "learning_rate": 0.05,
+      "random_seed": 42,
+      "thread_count": 4,
+      "eval_metric": "PRAUC",
+      "grow_policy": "SymmetricTree",
+      "one_hot_max_size": 12,
+      "max_ctr_complexity": 1,
+      "scale_pos_weight": 1.0,
+      "allow_writing_files": false,
+      "verbose": false
+    },
+    "categorical": false
+  },
+  "history_native": {
+    "val_ap": 0.10570319692474937,
+    "trees": 20,
+    "group": "history",
+    "params": {
+      "iterations": 100,
+      "depth": 7,
+      "learning_rate": 0.06,
+      "random_seed": 42,
+      "thread_count": 4,
+      "eval_metric": "PRAUC",
+      "grow_policy": "SymmetricTree",
+      "one_hot_max_size": 12,
+      "max_ctr_complexity": 1,
+      "scale_pos_weight": 1.0,
+      "allow_writing_files": false,
+      "verbose": false
+    },
+    "categorical": true
+  },
+  "geo_lossguide": {
+    "val_ap": 0.13016859921431473,
+    "trees": 6,
+    "group": "geo",
+    "params": {
+      "iterations": 70,
+      "depth": 7,
+      "learning_rate": 0.06,
+      "random_seed": 42,
+      "thread_count": 4,
+      "eval_metric": "PRAUC",
+      "grow_policy": "Lossguide",
+      "one_hot_max_size": 12,
+      "max_ctr_complexity": 1,
+      "scale_pos_weight": 1.0,
+      "allow_writing_files": false,
+      "verbose": false,
+      "max_leaves": 64
+    },
+    "categorical": false
+  },
+  "geo_upweight": {
+    "val_ap": 0.10304342656612875,
+    "trees": 4,
+    "group": "geo",
+    "params": {
+      "iterations": 100,
+      "depth": 6,
+      "learning_rate": 0.05,
+      "random_seed": 42,
+      "thread_count": 4,
+      "eval_metric": "PRAUC",
+      "grow_policy": "SymmetricTree",
+      "one_hot_max_size": 12,
+      "max_ctr_complexity": 1,
+      "scale_pos_weight": 3.0,
+      "allow_writing_files": false,
+      "verbose": false
+    },
+    "categorical": false
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "base_sha256": "71c5899c2ab0146c209207d67efc65dda882f4966ae09877b2580c14bcb62cbe",
+  "seed": 42,
+  "rank": 16,
+  "alpha": 32,
+  "learning_rate": 7.5e-05,
+  "projections": [
+    "q_proj",
+    "v_proj",
+    "o_proj"
+  ],
+  "adapter_parameters": 344064,
+  "steps": 160,
+  "checkpoint_step": 160,
+  "learning_curve": [],
+  "device": "mps",
+  "dtype": "torch.float16",
+  "unique_train_fraud": 2438,
+  "unique_train_legit": 17757
+}

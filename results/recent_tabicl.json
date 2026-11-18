@@ -1,0 +1,25 @@
+{
+  "context_size": 4096,
+  "context_fraud": 113,
+  "seed": 42,
+  "device": "cpu",
+  "runtime_s": 324.35,
+  "val": {
+    "ap": 0.010245087714898701,
+    "roc_auc": 0.937491134528419,
+    "alert_budget": 100,
+    "fraud_caught": 0,
+    "fraud_total": 87,
+    "precision_at_budget": 0.0,
+    "recall_at_budget": 0.0
+  },
+  "test": {
+    "ap": 0.009490487926594226,
+    "roc_auc": 0.9168019968078533,
+    "alert_budget": 100,
+    "fraud_caught": 0,
+    "fraud_total": 112,
+    "precision_at_budget": 0.0,
+    "recall_at_budget": 0.0
+  }
+}

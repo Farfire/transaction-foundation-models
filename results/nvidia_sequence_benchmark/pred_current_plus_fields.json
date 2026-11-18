@@ -1,0 +1,24 @@
+{
+  "name": "current_plus_fields",
+  "runtime_s": 1.29,
+  "best_trees": 145,
+  "train_rows": 35000,
+  "val": {
+    "ap": 0.12062934485899672,
+    "roc_auc": 0.9940001746991898,
+    "alert_budget": 25,
+    "fraud_caught": 3,
+    "fraud_total": 22,
+    "precision_at_budget": 0.12,
+    "recall_at_budget": 0.13636363636363635
+  },
+  "test": {
+    "ap": 0.14829231915669353,
+    "roc_auc": 0.9943050502276836,
+    "alert_budget": 100,
+    "fraud_caught": 12,
+    "fraud_total": 112,
+    "precision_at_budget": 0.12,
+    "recall_at_budget": 0.10714285714285714
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "novelty_depth6": {
+    "val_ap": 0.15858437763849695,
+    "trees": 4,
+    "group": "novelty",
+    "params": {
+      "iterations": 100,
+      "depth": 6,
+      "learning_rate": 0.06,
+      "random_seed": 42,
+      "thread_count": 4,
+      "eval_metric": "PRAUC",
+      "grow_policy": "SymmetricTree",
+      "one_hot_max_size": 12,
+      "max_ctr_complexity": 1,
+      "scale_pos_weight": 1.0,
+      "allow_writing_files": false,
+      "verbose": false
+    },
+    "categorical": false
+  },
+  "novelty_depth8": {
+    "val_ap": 0.12587999441282988,
+    "trees": 8,
+    "group": "novelty",
+    "params": {
+      "iterations": 100,
+      "depth": 8,
+      "learning_rate": 0.04,
+      "random_seed": 42,
+      "thread_count": 4,
+      "eval_metric": "PRAUC",
+      "grow_policy": "SymmetricTree",
+      "one_hot_max_size": 12,
+      "max_ctr_complexity": 1,
+      "scale_pos_weight": 1.0,
+      "allow_writing_files": false,
+      "verbose": false
+    },
+    "categorical": false
+  },
+  "novelty_lossguide": {
+    "val_ap": 0.09085711237428291,
+    "trees": 4,
+    "group": "novelty",
+    "params": {
+      "iterations": 75,
+      "depth": 7,
+      "learning_rate": 0.06,
+      "random_seed": 42,
+      "thread_count": 4,
+      "eval_metric": "PRAUC",
+      "grow_policy": "Lossguide",
+      "one_hot_max_size": 12,
+      "max_ctr_complexity": 1,
+      "scale_pos_weight": 1.0,
+      "allow_writing_files": false,
+      "verbose": false,
+      "max_leaves": 64
+    },
+    "categorical": false
+  }
+}

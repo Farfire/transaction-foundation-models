@@ -1,0 +1,24 @@
+{
+  "name": "merchant_embedding_only",
+  "runtime_s": 0.35,
+  "best_trees": 26,
+  "train_rows": 35000,
+  "val": {
+    "ap": 0.0023649094360694237,
+    "roc_auc": 0.7031888061494115,
+    "alert_budget": 25,
+    "fraud_caught": 0,
+    "fraud_total": 22,
+    "precision_at_budget": 0.0,
+    "recall_at_budget": 0.0
+  },
+  "test": {
+    "ap": 0.0029369571026848667,
+    "roc_auc": 0.7452354226018856,
+    "alert_budget": 100,
+    "fraud_caught": 0,
+    "fraud_total": 112,
+    "precision_at_budget": 0.0,
+    "recall_at_budget": 0.0
+  }
+}

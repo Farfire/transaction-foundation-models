@@ -1,0 +1,24 @@
+{
+  "name": "rank16_embeddings",
+  "runtime_s": 0.92,
+  "best_trees": 20,
+  "train_rows": 100000,
+  "val": {
+    "ap": 0.011522917626590667,
+    "roc_auc": 0.9351819991438528,
+    "alert_budget": 100,
+    "fraud_caught": 0,
+    "fraud_total": 87,
+    "precision_at_budget": 0.0,
+    "recall_at_budget": 0.0
+  },
+  "test": {
+    "ap": 0.01125876885884941,
+    "roc_auc": 0.9196719075364408,
+    "alert_budget": 100,
+    "fraud_caught": 0,
+    "fraud_total": 112,
+    "precision_at_budget": 0.0,
+    "recall_at_budget": 0.0
+  }
+}

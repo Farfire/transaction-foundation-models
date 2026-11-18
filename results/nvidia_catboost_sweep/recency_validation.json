@@ -1,0 +1,62 @@
+{
+  "recent_depth3": {
+    "val_ap": 0.18151088200389928,
+    "trees": 8,
+    "group": "history",
+    "params": {
+      "iterations": 120,
+      "depth": 3,
+      "learning_rate": 0.075,
+      "random_seed": 42,
+      "thread_count": 4,
+      "eval_metric": "PRAUC",
+      "grow_policy": "SymmetricTree",
+      "one_hot_max_size": 12,
+      "max_ctr_complexity": 1,
+      "scale_pos_weight": 1.0,
+      "allow_writing_files": false,
+      "verbose": false
+    },
+    "categorical": false
+  },
+  "recent_depth6": {
+    "val_ap": 0.10801759825254366,
+    "trees": 10,
+    "group": "history",
+    "params": {
+      "iterations": 120,
+      "depth": 6,
+      "learning_rate": 0.055,
+      "random_seed": 42,
+      "thread_count": 4,
+      "eval_metric": "PRAUC",
+      "grow_policy": "SymmetricTree",
+      "one_hot_max_size": 12,
+      "max_ctr_complexity": 1,
+      "scale_pos_weight": 1.0,
+      "allow_writing_files": false,
+      "verbose": false
+    },
+    "categorical": false
+  },
+  "recent_depth8": {
+    "val_ap": 0.1200437000071423,
+    "trees": 4,
+    "group": "history",
+    "params": {
+      "iterations": 80,
+      "depth": 8,
+      "learning_rate": 0.05,
+      "random_seed": 42,
+      "thread_count": 4,
+      "eval_metric": "PRAUC",
+      "grow_policy": "SymmetricTree",
+      "one_hot_max_size": 12,
+      "max_ctr_complexity": 1,
+      "scale_pos_weight": 1.0,
+      "allow_writing_files": false,
+      "verbose": false
+    },
+    "categorical": false
+  }
+}

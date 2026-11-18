@@ -1,0 +1,24 @@
+{
+  "name": "novelty_depth6",
+  "runtime_s": 54.26,
+  "best_trees": 4,
+  "train_rows": 1000000,
+  "val": {
+    "ap": 0.15858437763849695,
+    "roc_auc": 0.9878653048842148,
+    "alert_budget": 100,
+    "fraud_caught": 24,
+    "fraud_total": 87,
+    "precision_at_budget": 0.24,
+    "recall_at_budget": 0.27586206896551724
+  },
+  "test": {
+    "ap": 0.12247511693107477,
+    "roc_auc": 0.9875060067275347,
+    "alert_budget": 100,
+    "fraud_caught": 19,
+    "fraud_total": 112,
+    "precision_at_budget": 0.19,
+    "recall_at_budget": 0.16964285714285715
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "frozen_xgb_plus_supervised_lora",
+  "runtime_s": 0.0,
+  "best_trees": null,
+  "train_rows": 100000,
+  "val": {
+    "ap": 0.09612565868694907,
+    "roc_auc": 0.9854463038015487,
+    "alert_budget": 100,
+    "fraud_caught": 10,
+    "fraud_total": 87,
+    "precision_at_budget": 0.1,
+    "recall_at_budget": 0.11494252873563218
+  },
+  "test": {
+    "ap": 0.15584608242161063,
+    "roc_auc": 0.9882645348504612,
+    "alert_budget": 100,
+    "fraud_caught": 18,
+    "fraud_total": 112,
+    "precision_at_budget": 0.18,
+    "recall_at_budget": 0.16071428571428573
+  },
+  "fit_split": "validation"
+}

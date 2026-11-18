@@ -1,0 +1,24 @@
+{
+  "name": "frozen_embeddings",
+  "runtime_s": 1.1,
+  "best_trees": 21,
+  "train_rows": 100000,
+  "val": {
+    "ap": 0.001370881853154632,
+    "roc_auc": 0.6596532086363411,
+    "alert_budget": 100,
+    "fraud_caught": 0,
+    "fraud_total": 87,
+    "precision_at_budget": 0.0,
+    "recall_at_budget": 0.0
+  },
+  "test": {
+    "ap": 0.002060363537623116,
+    "roc_auc": 0.7098682220515549,
+    "alert_budget": 100,
+    "fraud_caught": 0,
+    "fraud_total": 112,
+    "precision_at_budget": 0.0,
+    "recall_at_budget": 0.0
+  }
+}

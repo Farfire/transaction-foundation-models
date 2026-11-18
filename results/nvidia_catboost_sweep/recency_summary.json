@@ -1,0 +1,94 @@
+{
+  "winner": "recent_depth3",
+  "features": [
+    "amount_bin",
+    "merchant_hash",
+    "industry",
+    "mcc_token",
+    "hour",
+    "weekday",
+    "month",
+    "card",
+    "chip",
+    "zip3",
+    "state_token",
+    "user",
+    "amount",
+    "minute_of_hour",
+    "day_of_month",
+    "country",
+    "foreign",
+    "zip_missing",
+    "merchant_rate",
+    "merchant_history",
+    "sector_rate",
+    "sector_history",
+    "clock_rate",
+    "clock_history",
+    "account_count_1h",
+    "account_count_24h",
+    "account_count_168h",
+    "account_gap",
+    "expected_1h",
+    "excess_1h",
+    "ratio_1h",
+    "amount_ratio",
+    "card_count_1h",
+    "card_count_24h",
+    "card_count_168h",
+    "card_gap",
+    "familiarity"
+  ],
+  "catboost": {
+    "name": "recent_depth3",
+    "runtime_s": 48.02,
+    "best_trees": 8,
+    "train_rows": 1000000,
+    "val": {
+      "ap": 0.18151088200389928,
+      "roc_auc": 0.9871399611915239,
+      "alert_budget": 100,
+      "fraud_caught": 28,
+      "fraud_total": 87,
+      "precision_at_budget": 0.28,
+      "recall_at_budget": 0.3218390804597701
+    },
+    "test": {
+      "ap": 0.1382488153286944,
+      "roc_auc": 0.9850774385168531,
+      "alert_budget": 100,
+      "fraud_caught": 25,
+      "fraud_total": 112,
+      "precision_at_budget": 0.25,
+      "recall_at_budget": 0.22321428571428573
+    }
+  },
+  "xgboost": {
+    "name": "history",
+    "runtime_s": 2.22,
+    "best_trees": 1,
+    "train_rows": 1000000,
+    "val": {
+      "ap": 0.1641724318628216,
+      "roc_auc": 0.954906285709947,
+      "alert_budget": 100,
+      "fraud_caught": 25,
+      "fraud_total": 87,
+      "precision_at_budget": 0.25,
+      "recall_at_budget": 0.28735632183908044
+    },
+    "test": {
+      "ap": 0.14132533243454548,
+      "roc_auc": 0.9657778765789112,
+      "alert_budget": 100,
+      "fraud_caught": 21,
+      "fraud_total": 112,
+      "precision_at_budget": 0.21,
+      "recall_at_budget": 0.1875
+    }
+  },
+  "recency_weights": {
+    "calendar_half_life_days": 545,
+    "weight_floor": 0.02
+  }
+}

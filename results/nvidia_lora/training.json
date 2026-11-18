@@ -1,0 +1,32 @@
+{
+  "base_sha256": "71c5899c2ab0146c209207d67efc65dda882f4966ae09877b2580c14bcb62cbe",
+  "seed": 42,
+  "rank": 8,
+  "alpha": 16,
+  "projections": [
+    "q_proj",
+    "v_proj",
+    "o_proj"
+  ],
+  "adapter_parameters": 172032,
+  "steps": 600,
+  "checkpoint_step": 300,
+  "learning_curve": [
+    {
+      "step": 150,
+      "val_ap": 0.04493385968832419
+    },
+    {
+      "step": 300,
+      "val_ap": 0.047992996779585365
+    },
+    {
+      "step": 600,
+      "val_ap": 0.03501711512246804
+    }
+  ],
+  "device": "mps",
+  "dtype": "torch.float16",
+  "unique_train_fraud": 8023,
+  "unique_train_legit": 64921
+}

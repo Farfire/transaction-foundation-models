@@ -1,0 +1,266 @@
+{
+  "test_rows": 100000,
+  "test_fraud": 112,
+  "frozen_old_logistic": {
+    "ap": 0.3870665283469199,
+    "roc_auc": 0.9966602773677947,
+    "alert_budget": 100,
+    "fraud_caught": 40,
+    "fraud_total": 112,
+    "precision_at_budget": 0.4,
+    "recall_at_budget": 0.35714285714285715
+  },
+  "test": {
+    "xgb_fields": {
+      "ap": 0.2256051601693402,
+      "roc_auc": 0.9954933454039954,
+      "alert_budget": 100,
+      "fraud_caught": 31,
+      "fraud_total": 112,
+      "precision_at_budget": 0.31,
+      "recall_at_budget": 0.2767857142857143
+    },
+    "xgb_embeddings": {
+      "ap": 0.24326608157519183,
+      "roc_auc": 0.9956259492774764,
+      "alert_budget": 100,
+      "fraud_caught": 28,
+      "fraud_total": 112,
+      "precision_at_budget": 0.28,
+      "recall_at_budget": 0.25
+    },
+    "cat_previous": {
+      "ap": 0.1237484998462591,
+      "roc_auc": 0.9901326092366307,
+      "alert_budget": 100,
+      "fraud_caught": 20,
+      "fraud_total": 112,
+      "precision_at_budget": 0.2,
+      "recall_at_budget": 0.17857142857142858
+    },
+    "cat_fields": {
+      "ap": 0.12356148657595148,
+      "roc_auc": 0.9932636606570787,
+      "alert_budget": 100,
+      "fraud_caught": 18,
+      "fraud_total": 112,
+      "precision_at_budget": 0.18,
+      "recall_at_budget": 0.16071428571428573
+    },
+    "cat_embeddings": {
+      "ap": 0.1269138302552182,
+      "roc_auc": 0.9887697435413377,
+      "alert_budget": 100,
+      "fraud_caught": 19,
+      "fraud_total": 112,
+      "precision_at_budget": 0.19,
+      "recall_at_budget": 0.16964285714285715
+    },
+    "cat_history": {
+      "ap": 0.09569698340362182,
+      "roc_auc": 0.9839939482220086,
+      "alert_budget": 100,
+      "fraud_caught": 13,
+      "fraud_total": 112,
+      "precision_at_budget": 0.13,
+      "recall_at_budget": 0.11607142857142858
+    },
+    "xgb_history": {
+      "ap": 0.07815722490252995,
+      "roc_auc": 0.9804108726773988,
+      "alert_budget": 100,
+      "fraud_caught": 14,
+      "fraud_total": 112,
+      "precision_at_budget": 0.14,
+      "recall_at_budget": 0.125
+    },
+    "volume": {
+      "ap": 0.0035213704700033407,
+      "roc_auc": 0.682850059924258,
+      "alert_budget": 100,
+      "fraud_caught": 0,
+      "fraud_total": 112,
+      "precision_at_budget": 0.0,
+      "recall_at_budget": 0.0
+    },
+    "habits": {
+      "ap": 0.03339587980081507,
+      "roc_auc": 0.9315959320867944,
+      "alert_budget": 100,
+      "fraud_caught": 7,
+      "fraud_total": 112,
+      "precision_at_budget": 0.07,
+      "recall_at_budget": 0.0625
+    },
+    "merchant": {
+      "ap": 0.004677071259908916,
+      "roc_auc": 0.7646745605077686,
+      "alert_budget": 100,
+      "fraud_caught": 3,
+      "fraud_total": 112,
+      "precision_at_budget": 0.03,
+      "recall_at_budget": 0.026785714285714284
+    },
+    "sector": {
+      "ap": 0.010600460629807804,
+      "roc_auc": 0.7807518527894098,
+      "alert_budget": 100,
+      "fraud_caught": 5,
+      "fraud_total": 112,
+      "precision_at_budget": 0.05,
+      "recall_at_budget": 0.044642857142857144
+    },
+    "strict_logistic": {
+      "ap": 0.31414764130112904,
+      "roc_auc": 0.9933437950504564,
+      "alert_budget": 100,
+      "fraud_caught": 37,
+      "fraud_total": 112,
+      "precision_at_budget": 0.37,
+      "recall_at_budget": 0.33035714285714285
+    },
+    "timestral_24h": {
+      "ap": 0.0016100239244344304,
+      "roc_auc": 0.6154887223690534,
+      "alert_budget": 100,
+      "fraud_caught": 0,
+      "fraud_total": 112,
+      "precision_at_budget": 0.0,
+      "recall_at_budget": 0.0
+    },
+    "xgb_history_timestral_24h": {
+      "ap": 0.07437963996029626,
+      "roc_auc": 0.9768316407233243,
+      "alert_budget": 100,
+      "fraud_caught": 13,
+      "fraud_total": 112,
+      "precision_at_budget": 0.13,
+      "recall_at_budget": 0.11607142857142858
+    },
+    "cat_history_timestral_24h": {
+      "ap": 0.10932642191128635,
+      "roc_auc": 0.9884300327080617,
+      "alert_budget": 100,
+      "fraud_caught": 15,
+      "fraud_total": 112,
+      "precision_at_budget": 0.15,
+      "recall_at_budget": 0.13392857142857142
+    },
+    "logistic_timestral_24h": {
+      "ap": 0.32458592110716805,
+      "roc_auc": 0.9941006248426809,
+      "alert_budget": 100,
+      "fraud_caught": 35,
+      "fraud_total": 112,
+      "precision_at_budget": 0.35,
+      "recall_at_budget": 0.3125
+    },
+    "timestral_4h": {
+      "ap": 0.001853392809020623,
+      "roc_auc": 0.6467254485738313,
+      "alert_budget": 100,
+      "fraud_caught": 0,
+      "fraud_total": 112,
+      "precision_at_budget": 0.0,
+      "recall_at_budget": 0.0
+    },
+    "xgb_history_timestral_4h": {
+      "ap": 0.06854165174451271,
+      "roc_auc": 0.976940021037848,
+      "alert_budget": 100,
+      "fraud_caught": 10,
+      "fraud_total": 112,
+      "precision_at_budget": 0.1,
+      "recall_at_budget": 0.08928571428571429
+    },
+    "cat_history_timestral_4h": {
+      "ap": 0.10681851603368757,
+      "roc_auc": 0.9868937138166175,
+      "alert_budget": 100,
+      "fraud_caught": 14,
+      "fraud_total": 112,
+      "precision_at_budget": 0.14,
+      "recall_at_budget": 0.125
+    },
+    "logistic_timestral_4h": {
+      "ap": 0.33233212803035345,
+      "roc_auc": 0.9940661219136863,
+      "alert_budget": 100,
+      "fraud_caught": 36,
+      "fraud_total": 112,
+      "precision_at_budget": 0.36,
+      "recall_at_budget": 0.32142857142857145
+    }
+  },
+  "fits": {
+    "cat_fields": {
+      "depth": 8,
+      "learning_rate": 0.035,
+      "trees": 3,
+      "early_ap": 0.1022528386136694
+    },
+    "cat_embeddings": {
+      "depth": 5,
+      "learning_rate": 0.05,
+      "trees": 60,
+      "early_ap": 0.07977917795343908
+    },
+    "cat_history": {
+      "depth": 7,
+      "learning_rate": 0.06,
+      "trees": 48,
+      "early_ap": 0.1668643545689783
+    },
+    "strict_logistic": {
+      "xgb_fields": -0.051252210057229956,
+      "xgb_embeddings": 0.38644330061185916,
+      "cat_embeddings": 0.8466439083885144,
+      "xgb_history": 0.11746026450650571,
+      "cat_history": 0.2960258744493134,
+      "volume": 0.21424502841830675,
+      "habits": 0.7042845766697376,
+      "merchant": -0.6218035612949909,
+      "sector": 0.11121068270320597
+    },
+    "cat_history_timestral_24h": {
+      "depth": 7,
+      "learning_rate": 0.06,
+      "trees": 28,
+      "early_ap": 0.15879016716215488
+    },
+    "logistic_timestral_24h": {
+      "xgb_fields": 0.05375632224309497,
+      "xgb_embeddings": 0.4332898975038281,
+      "cat_embeddings": 0.7816490586726735,
+      "xgb_history": -0.015525606577067832,
+      "cat_history": 0.025014240038745993,
+      "volume": 0.25305132346307324,
+      "habits": 0.7046745977869953,
+      "merchant": -0.6385779719992687,
+      "sector": 0.11524909315473383,
+      "xgb_history_timestral_24h": 0.05721367401530901,
+      "cat_history_timestral_24h": 0.4559416661840576,
+      "timestral_24h": -0.06784687951412753
+    },
+    "cat_history_timestral_4h": {
+      "depth": 7,
+      "learning_rate": 0.06,
+      "trees": 43,
+      "early_ap": 0.14971287320168286
+    },
+    "logistic_timestral_4h": {
+      "xgb_fields": 0.06319980177489444,
+      "xgb_embeddings": 0.45982655149699353,
+      "cat_embeddings": 0.8044430136913113,
+      "xgb_history": 0.018581900269254593,
+      "cat_history": 0.03958659854351705,
+      "volume": 0.2659867446890757,
+      "habits": 0.7112339749525614,
+      "merchant": -0.6170615700270038,
+      "sector": 0.11257809939095151,
+      "xgb_history_timestral_4h": -0.010756702947539606,
+      "cat_history_timestral_4h": 0.3836607102887949,
+      "timestral_4h": -0.10747688409183863
+    }
+  }
+}

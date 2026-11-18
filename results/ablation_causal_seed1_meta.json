@@ -1,0 +1,14 @@
+{
+  "device": "cpu",
+  "architecture": "2x96 pre-norm Transformer",
+  "seed": 1,
+  "steps": 800,
+  "batch": 192,
+  "eligible_train_rows": 1000000,
+  "parameters": 788352,
+  "pca_components": 64,
+  "runtime_s": 103.19,
+  "valid_token_loss": 3.307502383804321,
+  "valid_token_accuracy": 0.30335,
+  "valid_tokens_scored": 20000
+}

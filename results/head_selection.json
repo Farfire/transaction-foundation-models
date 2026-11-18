@@ -1,0 +1,18 @@
+{
+  "criteria": "AP on validation only",
+  "selected": "boost_ap_time",
+  "candidates": {
+    "boost_ap": {
+      "val_ap": 0.10898390967438754,
+      "trees": 1
+    },
+    "boost_ap_time": {
+      "val_ap": 0.16581487007548,
+      "trees": 2
+    },
+    "catboost_native": {
+      "val_ap": 0.006758962228286616,
+      "trees": 89
+    }
+  }
+}

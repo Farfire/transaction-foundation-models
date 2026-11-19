@@ -1,0 +1,147 @@
+{
+  "best_minimum_ap": "refitted_4h_plus_personal",
+  "pragmatiq_original_xgboost_history_ap": 0.9908259157281444,
+  "shared_recipe_families": {
+    "xgb_fields": {
+      "ibm_100k_ap": 0.2256051601693402,
+      "pragmatiq_100k_ap": 0.8349082382412232,
+      "pragmatiq_full_ap": 0.8853313014598717
+    },
+    "cat_fields": {
+      "ibm_100k_ap": 0.12356148657595148,
+      "pragmatiq_100k_ap": 0.842887751151056,
+      "pragmatiq_full_ap": 0.886284615364886
+    },
+    "xgb_embeddings_only": {
+      "ibm_100k_ap": 0.012393807737465712,
+      "pragmatiq_100k_ap": 0.7742595918654188,
+      "pragmatiq_full_ap": 0.7833330472474191
+    },
+    "xgb_embeddings": {
+      "ibm_100k_ap": 0.24326608157519183,
+      "pragmatiq_100k_ap": 0.982142812937058,
+      "pragmatiq_full_ap": 0.9837128416809167
+    },
+    "cat_embeddings": {
+      "ibm_100k_ap": 0.1269138302552182,
+      "pragmatiq_100k_ap": 0.9764842008981841,
+      "pragmatiq_full_ap": 0.9812436388518917
+    },
+    "xgb_history": {
+      "ibm_100k_ap": 0.07815722490252995,
+      "pragmatiq_100k_ap": 0.9866023419463097,
+      "pragmatiq_full_ap": 0.9849961223787899
+    },
+    "cat_history": {
+      "ibm_100k_ap": 0.09569698340362182,
+      "pragmatiq_100k_ap": 0.9882980529181227,
+      "pragmatiq_full_ap": 0.987310460252219
+    },
+    "volume": {
+      "ibm_100k_ap": 0.0035213704700033407,
+      "pragmatiq_100k_ap": 0.11861187480060127,
+      "pragmatiq_full_ap": 0.08477462208184677
+    },
+    "habits": {
+      "ibm_100k_ap": 0.03339587980081507,
+      "pragmatiq_100k_ap": 0.09535699742790366,
+      "pragmatiq_full_ap": 0.11351635587218403
+    },
+    "merchant": {
+      "ibm_100k_ap": 0.004677071259908916,
+      "pragmatiq_100k_ap": 0.002868864431172844,
+      "pragmatiq_full_ap": 0.005443785469190989
+    },
+    "sector": {
+      "ibm_100k_ap": 0.010600460629807804,
+      "pragmatiq_100k_ap": 0.02420663435960674,
+      "pragmatiq_full_ap": 0.03496226100718573
+    },
+    "strict_logistic": {
+      "ibm_100k_ap": 0.31414764130112904,
+      "pragmatiq_100k_ap": 0.9947317059286176,
+      "pragmatiq_full_ap": 0.9943839719315687
+    },
+    "xgb_history_timestral_24h": {
+      "ibm_100k_ap": 0.07437963996029626,
+      "pragmatiq_100k_ap": 0.9824944319203361,
+      "pragmatiq_full_ap": 0.9859333369273815
+    },
+    "cat_history_timestral_24h": {
+      "ibm_100k_ap": 0.10932642191128635,
+      "pragmatiq_100k_ap": 0.9865640779735606,
+      "pragmatiq_full_ap": 0.9899445879231256
+    },
+    "timestral_24h": {
+      "ibm_100k_ap": 0.0016100239244344304,
+      "pragmatiq_100k_ap": 0.14501476883849282,
+      "pragmatiq_full_ap": 0.09297839195097136
+    },
+    "logistic_timestral_24h": {
+      "ibm_100k_ap": 0.32458592110716805,
+      "pragmatiq_100k_ap": 0.9963291285200186,
+      "pragmatiq_full_ap": 0.9955858394130245
+    },
+    "xgb_history_timestral_4h": {
+      "ibm_100k_ap": 0.06854165174451271,
+      "pragmatiq_100k_ap": 0.9782217449482613,
+      "pragmatiq_full_ap": 0.984036390284557
+    },
+    "cat_history_timestral_4h": {
+      "ibm_100k_ap": 0.10681851603368757,
+      "pragmatiq_100k_ap": 0.9914935270742079,
+      "pragmatiq_full_ap": 0.9885900040481911
+    },
+    "timestral_4h": {
+      "ibm_100k_ap": 0.001853392809020623,
+      "pragmatiq_100k_ap": 0.005935439660198463,
+      "pragmatiq_full_ap": 0.004450448198252975
+    },
+    "logistic_timestral_4h": {
+      "ibm_100k_ap": 0.33233212803035345,
+      "pragmatiq_100k_ap": 0.9956722205239628,
+      "pragmatiq_full_ap": 0.9944282855518373
+    },
+    "refitted_4h_plus_personal": {
+      "ibm_100k_ap": 0.35790879689345717,
+      "pragmatiq_100k_ap": 0.9946751472443157,
+      "pragmatiq_full_ap": 0.9941790709618192
+    },
+    "frozen_4h_plus_personal": {
+      "ibm_100k_ap": 0.3488271699675563,
+      "pragmatiq_100k_ap": 0.9959472977575539,
+      "pragmatiq_full_ap": 0.9946445067174707
+    },
+    "refitted_4h_plus_peers": {
+      "ibm_100k_ap": 0.32495147295530646,
+      "pragmatiq_100k_ap": 0.99591164010909,
+      "pragmatiq_full_ap": 0.994573917327375
+    },
+    "frozen_4h_plus_peers": {
+      "ibm_100k_ap": 0.32919869418309894,
+      "pragmatiq_100k_ap": 0.99588957128596,
+      "pragmatiq_full_ap": 0.9946015749806517
+    },
+    "refitted_4h_plus_both": {
+      "ibm_100k_ap": 0.35364548588582123,
+      "pragmatiq_100k_ap": 0.9951082428210268,
+      "pragmatiq_full_ap": 0.994335254639252
+    },
+    "frozen_4h_plus_both": {
+      "ibm_100k_ap": 0.344108139291817,
+      "pragmatiq_100k_ap": 0.9962282724664968,
+      "pragmatiq_full_ap": 0.9947659690297503
+    },
+    "xgb_raw_13": {
+      "ibm_100k_ap": 0.06274961894794066,
+      "pragmatiq_100k_ap": 0.8408585709215243,
+      "pragmatiq_full_ap": 0.8862098918057294
+    },
+    "xgb_combined_77": {
+      "ibm_100k_ap": 0.12229013109759759,
+      "pragmatiq_100k_ap": 0.9806922102556264,
+      "pragmatiq_full_ap": 0.9857523462163786
+    }
+  },
+  "ibm_recipes_without_literal_pragmatiq_counterpart": []
+}

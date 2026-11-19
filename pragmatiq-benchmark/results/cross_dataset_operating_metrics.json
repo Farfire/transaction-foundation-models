@@ -1,0 +1,78 @@
+{
+  "refitted_4h_plus_personal": {
+    "ibm_100k": {
+      "rows": 100000,
+      "frauds": 112,
+      "ap": 0.35790879689345717,
+      "roc_auc": 0.994653744336514,
+      "top100_frauds": 37,
+      "recall_at_100": 0.33035714285714285,
+      "false_positives_at_90pct_recall": 1831
+    },
+    "pragmatiq_100k": {
+      "rows": 100000,
+      "frauds": 112,
+      "ap": 0.9946751472443157,
+      "roc_auc": 0.999993921763804,
+      "top100_frauds": 99,
+      "recall_at_100": 0.8839285714285714,
+      "false_positives_at_90pct_recall": 1
+    },
+    "ibm_full": {
+      "rows": 2442795,
+      "frauds": 2724,
+      "ap": 0.2610830341695011,
+      "roc_auc": 0.9936557500426264,
+      "top100_frauds": 71,
+      "recall_at_100": 0.026064610866372982,
+      "false_positives_at_90pct_recall": 41767
+    },
+    "pragmatiq_full": {
+      "rows": 1368682,
+      "frauds": 1888,
+      "ap": 0.9941790709618192,
+      "roc_auc": 0.9999877070672101,
+      "top100_frauds": 100,
+      "recall_at_100": 0.05296610169491525,
+      "false_positives_at_90pct_recall": 6
+    }
+  },
+  "logistic_timestral_24h": {
+    "ibm_100k": {
+      "rows": 100000,
+      "frauds": 112,
+      "ap": 0.32458592110716805,
+      "roc_auc": 0.9941006248426809,
+      "top100_frauds": 35,
+      "recall_at_100": 0.3125,
+      "false_positives_at_90pct_recall": 1709
+    },
+    "pragmatiq_100k": {
+      "rows": 100000,
+      "frauds": 112,
+      "ap": 0.9963291285200186,
+      "roc_auc": 0.9999957988661586,
+      "top100_frauds": 100,
+      "recall_at_100": 0.8928571428571429,
+      "false_positives_at_90pct_recall": 0
+    },
+    "ibm_full": {
+      "rows": 2442795,
+      "frauds": 2724,
+      "ap": 0.23942818185143855,
+      "roc_auc": 0.993109689164572,
+      "top100_frauds": 65,
+      "recall_at_100": 0.023861967694566815,
+      "false_positives_at_90pct_recall": 45703
+    },
+    "pragmatiq_full": {
+      "rows": 1368682,
+      "frauds": 1888,
+      "ap": 0.9955858394130245,
+      "roc_auc": 0.9999914013023871,
+      "top100_frauds": 100,
+      "recall_at_100": 0.05296610169491525,
+      "false_positives_at_90pct_recall": 2
+    }
+  }
+}

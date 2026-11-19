@@ -1,0 +1,35 @@
+{
+  "seed": 87204,
+  "test_pool_rows": 2308589,
+  "test_pool_frauds": 3103,
+  "ibm_full_rows": 2442795,
+  "ibm_full_frauds": 2724,
+  "models": {
+    "refitted_4h_plus_personal": {
+      "rows": 2000000,
+      "frauds": 2230,
+      "ap": 0.9929486926002968,
+      "roc_auc": 0.9999899327211724,
+      "alerts": 2000,
+      "caught": 1988,
+      "precision_at_budget": 0.994,
+      "recall_at_budget": 0.8914798206278027,
+      "validation_threshold": 0.9413771869441611,
+      "detected_at_validation_threshold": 1993,
+      "false_positives_at_validation_threshold": 12
+    },
+    "logistic_timestral_24h": {
+      "rows": 2000000,
+      "frauds": 2230,
+      "ap": 0.9945242443976197,
+      "roc_auc": 0.9999921609904461,
+      "alerts": 2000,
+      "caught": 1988,
+      "precision_at_budget": 0.994,
+      "recall_at_budget": 0.8914798206278027,
+      "validation_threshold": 0.9867987949719543,
+      "detected_at_validation_threshold": 1994,
+      "false_positives_at_validation_threshold": 12
+    }
+  }
+}

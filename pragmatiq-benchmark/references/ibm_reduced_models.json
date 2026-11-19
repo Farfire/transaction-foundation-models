@@ -1,0 +1,690 @@
+{
+  "reference_16": {
+    "inputs": [
+      "xgb_fields",
+      "xgb_embeddings",
+      "cat_embeddings",
+      "xgb_history",
+      "cat_history",
+      "volume",
+      "habits",
+      "merchant",
+      "sector",
+      "xgb_history_timestral_4h",
+      "cat_history_timestral_4h",
+      "timestral_4h",
+      "novel",
+      "novel_amount",
+      "novel_above",
+      "novel_below"
+    ],
+    "n_inputs": 16,
+    "validation_cv_ap": 0.47302950814068295,
+    "ap_100k": 0.35790879689345717,
+    "ap_remaining": 0.25700656287537116,
+    "ap_full": 0.2610830341695011,
+    "fraud_top_2442": 789,
+    "fraud_top_100_in_100k": 37
+  },
+  "no_timestral_13": {
+    "inputs": [
+      "xgb_fields",
+      "xgb_embeddings",
+      "cat_embeddings",
+      "xgb_history",
+      "cat_history",
+      "volume",
+      "habits",
+      "merchant",
+      "sector",
+      "novel",
+      "novel_amount",
+      "novel_above",
+      "novel_below"
+    ],
+    "n_inputs": 13,
+    "validation_cv_ap": 0.4697023392572189,
+    "ap_100k": 0.3509553684018693,
+    "ap_remaining": 0.25269167454460295,
+    "ap_full": 0.25676884196851263,
+    "fraud_top_2442": 767,
+    "fraud_top_100_in_100k": 37
+  },
+  "keep_cat_timestral_only_14": {
+    "inputs": [
+      "xgb_fields",
+      "xgb_embeddings",
+      "cat_embeddings",
+      "xgb_history",
+      "cat_history",
+      "volume",
+      "habits",
+      "merchant",
+      "sector",
+      "cat_history_timestral_4h",
+      "novel",
+      "novel_amount",
+      "novel_above",
+      "novel_below"
+    ],
+    "n_inputs": 14,
+    "validation_cv_ap": 0.47023793624407006,
+    "ap_100k": 0.35893809666130955,
+    "ap_remaining": 0.2544937379429472,
+    "ap_full": 0.25859091291698466,
+    "fraud_top_2442": 785,
+    "fraud_top_100_in_100k": 40
+  },
+  "remove_duplicate_history_11": {
+    "inputs": [
+      "xgb_embeddings",
+      "cat_embeddings",
+      "volume",
+      "habits",
+      "merchant",
+      "sector",
+      "cat_history_timestral_4h",
+      "novel",
+      "novel_amount",
+      "novel_above",
+      "novel_below"
+    ],
+    "n_inputs": 11,
+    "validation_cv_ap": 0.4732723314095595,
+    "ap_100k": 0.3549659420855511,
+    "ap_remaining": 0.25335932015604395,
+    "ap_full": 0.25734313718949686,
+    "fraud_top_2442": 779,
+    "fraud_top_100_in_100k": 39
+  },
+  "embeddings_habits_timestral_8": {
+    "inputs": [
+      "xgb_embeddings",
+      "cat_embeddings",
+      "habits",
+      "cat_history_timestral_4h",
+      "novel",
+      "novel_amount",
+      "novel_above",
+      "novel_below"
+    ],
+    "n_inputs": 8,
+    "validation_cv_ap": 0.407131114519698,
+    "ap_100k": 0.27469283325082167,
+    "ap_remaining": 0.19805848622399536,
+    "ap_full": 0.20098033456841072,
+    "fraud_top_2442": 622,
+    "fraud_top_100_in_100k": 33
+  },
+  "embeddings_habits_7": {
+    "inputs": [
+      "xgb_embeddings",
+      "cat_embeddings",
+      "habits",
+      "novel",
+      "novel_amount",
+      "novel_above",
+      "novel_below"
+    ],
+    "n_inputs": 7,
+    "validation_cv_ap": 0.37618076394560146,
+    "ap_100k": 0.27515124044614375,
+    "ap_remaining": 0.18935157043850911,
+    "ap_full": 0.19269862585017664,
+    "fraud_top_2442": 639,
+    "fraud_top_100_in_100k": 35
+  },
+  "two_embedding_detectors_6": {
+    "inputs": [
+      "xgb_embeddings",
+      "cat_embeddings",
+      "novel",
+      "novel_amount",
+      "novel_above",
+      "novel_below"
+    ],
+    "n_inputs": 6,
+    "validation_cv_ap": 0.35613464807006395,
+    "ap_100k": 0.27264531899328215,
+    "ap_remaining": 0.19119844919153578,
+    "ap_full": 0.19437246597966198,
+    "fraud_top_2442": 618,
+    "fraud_top_100_in_100k": 32
+  },
+  "cat_embedding_and_habits_6": {
+    "inputs": [
+      "cat_embeddings",
+      "habits",
+      "novel",
+      "novel_amount",
+      "novel_above",
+      "novel_below"
+    ],
+    "n_inputs": 6,
+    "validation_cv_ap": 0.3813904057913413,
+    "ap_100k": 0.26566592093847785,
+    "ap_remaining": 0.16949579527061986,
+    "ap_full": 0.17314722809648897,
+    "fraud_top_2442": 605,
+    "fraud_top_100_in_100k": 33
+  },
+  "xgb_embedding_and_habits_6": {
+    "inputs": [
+      "xgb_embeddings",
+      "habits",
+      "novel",
+      "novel_amount",
+      "novel_above",
+      "novel_below"
+    ],
+    "n_inputs": 6,
+    "validation_cv_ap": 0.3785760001406233,
+    "ap_100k": 0.27957867580832907,
+    "ap_remaining": 0.20798300718936377,
+    "ap_full": 0.21081504745060242,
+    "fraud_top_2442": 816,
+    "fraud_top_100_in_100k": 35
+  },
+  "single_XGB_embedding_5": {
+    "inputs": [
+      "xgb_embeddings",
+      "novel",
+      "novel_amount",
+      "novel_above",
+      "novel_below"
+    ],
+    "n_inputs": 5,
+    "validation_cv_ap": 0.2745833313401033,
+    "ap_100k": 0.19648567240058584,
+    "ap_remaining": 0.1443904714060029,
+    "ap_full": 0.1463166327502485,
+    "fraud_top_2442": 659,
+    "fraud_top_100_in_100k": 30
+  },
+  "single_Cat_embedding_5": {
+    "inputs": [
+      "cat_embeddings",
+      "novel",
+      "novel_amount",
+      "novel_above",
+      "novel_below"
+    ],
+    "n_inputs": 5,
+    "validation_cv_ap": 0.3263279566288842,
+    "ap_100k": 0.24851912862519976,
+    "ap_remaining": 0.161554656612343,
+    "ap_full": 0.16471460260801132,
+    "fraud_top_2442": 573,
+    "fraud_top_100_in_100k": 29
+  },
+  "xgb_embedding_novel_above_below_4": {
+    "inputs": [
+      "xgb_embeddings",
+      "novel",
+      "novel_above",
+      "novel_below"
+    ],
+    "n_inputs": 4,
+    "validation_cv_ap": 0.27977993512908333,
+    "ap_100k": 0.23350871890067987,
+    "ap_remaining": 0.18517598989577902,
+    "ap_full": 0.1869888653496906,
+    "fraud_top_2442": 813,
+    "fraud_top_100_in_100k": 40
+  },
+  "cat_embedding_novel_above_below_4": {
+    "inputs": [
+      "cat_embeddings",
+      "novel",
+      "novel_above",
+      "novel_below"
+    ],
+    "n_inputs": 4,
+    "validation_cv_ap": 0.32800384699028956,
+    "ap_100k": 0.2490653232836764,
+    "ap_remaining": 0.16077985804270736,
+    "ap_full": 0.16399386901454058,
+    "fraud_top_2442": 564,
+    "fraud_top_100_in_100k": 30
+  },
+  "xgb_embedding_and_habits_novel_3": {
+    "inputs": [
+      "xgb_embeddings",
+      "habits",
+      "novel"
+    ],
+    "n_inputs": 3,
+    "validation_cv_ap": 0.3031384606542642,
+    "ap_100k": 0.2862536348886952,
+    "ap_remaining": 0.21636616374728726,
+    "ap_full": 0.21918428487488545,
+    "fraud_top_2442": 832,
+    "fraud_top_100_in_100k": 38
+  },
+  "two_embeddings_only_2": {
+    "inputs": [
+      "xgb_embeddings",
+      "cat_embeddings"
+    ],
+    "n_inputs": 2,
+    "validation_cv_ap": 0.17591155567704342,
+    "ap_100k": 0.15055954950310133,
+    "ap_remaining": 0.12869255483013098,
+    "ap_full": 0.12913575911812677,
+    "fraud_top_2442": 428,
+    "fraud_top_100_in_100k": 20
+  },
+  "without_neural_models_11": {
+    "inputs": [
+      "xgb_fields",
+      "xgb_history",
+      "cat_history",
+      "volume",
+      "habits",
+      "merchant",
+      "sector",
+      "novel",
+      "novel_amount",
+      "novel_above",
+      "novel_below"
+    ],
+    "n_inputs": 11,
+    "validation_cv_ap": 0.2953228872882295,
+    "ap_100k": 0.16984308566466091,
+    "ap_remaining": 0.14276155406031793,
+    "ap_full": 0.1436625819333541,
+    "fraud_top_2442": 532,
+    "fraud_top_100_in_100k": 27
+  },
+  "cv_all_2": {
+    "inputs": [
+      "cat_embeddings",
+      "novel"
+    ],
+    "n_inputs": 2,
+    "validation_cv_ap": 0.23865367701824272,
+    "ap_100k": 0.21235834336226242,
+    "ap_remaining": 0.15838770206854433,
+    "ap_full": 0.16026995877832417,
+    "fraud_top_2442": 658,
+    "fraud_top_100_in_100k": 32
+  },
+  "cv_all_3": {
+    "inputs": [
+      "cat_embeddings",
+      "novel",
+      "novel_amount"
+    ],
+    "n_inputs": 3,
+    "validation_cv_ap": 0.3161724153606657,
+    "ap_100k": 0.25366339137113836,
+    "ap_remaining": 0.1722448032773022,
+    "ap_full": 0.17538313874467176,
+    "fraud_top_2442": 615,
+    "fraud_top_100_in_100k": 33
+  },
+  "cv_all_4": {
+    "inputs": [
+      "cat_embeddings",
+      "volume",
+      "novel",
+      "novel_amount"
+    ],
+    "n_inputs": 4,
+    "validation_cv_ap": 0.4115075806327874,
+    "ap_100k": 0.29754090363670155,
+    "ap_remaining": 0.20955861124341604,
+    "ap_full": 0.21320510638451154,
+    "fraud_top_2442": 703,
+    "fraud_top_100_in_100k": 32
+  },
+  "cv_all_5": {
+    "inputs": [
+      "cat_embeddings",
+      "volume",
+      "habits",
+      "novel",
+      "novel_amount"
+    ],
+    "n_inputs": 5,
+    "validation_cv_ap": 0.42628467745300697,
+    "ap_100k": 0.3013501568800613,
+    "ap_remaining": 0.2124947215544642,
+    "ap_full": 0.2162629051201644,
+    "fraud_top_2442": 712,
+    "fraud_top_100_in_100k": 34
+  },
+  "cv_all_6": {
+    "inputs": [
+      "cat_embeddings",
+      "volume",
+      "habits",
+      "merchant",
+      "novel",
+      "novel_amount"
+    ],
+    "n_inputs": 6,
+    "validation_cv_ap": 0.46270579598389405,
+    "ap_100k": 0.3226071256780013,
+    "ap_remaining": 0.22084983381084214,
+    "ap_full": 0.2250152485279002,
+    "fraud_top_2442": 735,
+    "fraud_top_100_in_100k": 34
+  },
+  "cv_all_8": {
+    "inputs": [
+      "cat_embeddings",
+      "volume",
+      "habits",
+      "merchant",
+      "sector",
+      "novel",
+      "novel_amount",
+      "novel_above"
+    ],
+    "n_inputs": 8,
+    "validation_cv_ap": 0.49128238621161474,
+    "ap_100k": 0.3760543995086464,
+    "ap_remaining": 0.24453161312512,
+    "ap_full": 0.2498152317851436,
+    "fraud_top_2442": 769,
+    "fraud_top_100_in_100k": 38
+  },
+  "cv_all_10": {
+    "inputs": [
+      "cat_embeddings",
+      "cat_history",
+      "volume",
+      "habits",
+      "merchant",
+      "sector",
+      "cat_history_timestral_4h",
+      "novel",
+      "novel_amount",
+      "novel_above"
+    ],
+    "n_inputs": 10,
+    "validation_cv_ap": 0.48966602521742936,
+    "ap_100k": 0.35547175747349097,
+    "ap_remaining": 0.24343836791194257,
+    "ap_full": 0.24799923928815942,
+    "fraud_top_2442": 763,
+    "fraud_top_100_in_100k": 40
+  },
+  "cv_all_12": {
+    "inputs": [
+      "xgb_fields",
+      "cat_embeddings",
+      "cat_history",
+      "volume",
+      "habits",
+      "merchant",
+      "sector",
+      "cat_history_timestral_4h",
+      "timestral_4h",
+      "novel",
+      "novel_amount",
+      "novel_above"
+    ],
+    "n_inputs": 12,
+    "validation_cv_ap": 0.4846467765887579,
+    "ap_100k": 0.3562676428743028,
+    "ap_remaining": 0.24367202394915088,
+    "ap_full": 0.2481568111693638,
+    "fraud_top_2442": 764,
+    "fraud_top_100_in_100k": 37
+  },
+  "cv_no_time_2": {
+    "inputs": [
+      "cat_embeddings",
+      "novel"
+    ],
+    "n_inputs": 2,
+    "validation_cv_ap": 0.23865367701824272,
+    "ap_100k": 0.21235834336226242,
+    "ap_remaining": 0.15838770206854433,
+    "ap_full": 0.16026995877832417,
+    "fraud_top_2442": 658,
+    "fraud_top_100_in_100k": 32
+  },
+  "cv_no_time_3": {
+    "inputs": [
+      "cat_embeddings",
+      "novel",
+      "novel_amount"
+    ],
+    "n_inputs": 3,
+    "validation_cv_ap": 0.3161724153606657,
+    "ap_100k": 0.25366339137113836,
+    "ap_remaining": 0.1722448032773022,
+    "ap_full": 0.17538313874467176,
+    "fraud_top_2442": 615,
+    "fraud_top_100_in_100k": 33
+  },
+  "cv_no_time_4": {
+    "inputs": [
+      "cat_embeddings",
+      "volume",
+      "novel",
+      "novel_amount"
+    ],
+    "n_inputs": 4,
+    "validation_cv_ap": 0.4115075806327874,
+    "ap_100k": 0.29754090363670155,
+    "ap_remaining": 0.20955861124341604,
+    "ap_full": 0.21320510638451154,
+    "fraud_top_2442": 703,
+    "fraud_top_100_in_100k": 32
+  },
+  "cv_no_time_5": {
+    "inputs": [
+      "cat_embeddings",
+      "volume",
+      "habits",
+      "novel",
+      "novel_amount"
+    ],
+    "n_inputs": 5,
+    "validation_cv_ap": 0.42628467745300697,
+    "ap_100k": 0.3013501568800613,
+    "ap_remaining": 0.2124947215544642,
+    "ap_full": 0.2162629051201644,
+    "fraud_top_2442": 712,
+    "fraud_top_100_in_100k": 34
+  },
+  "cv_no_time_6": {
+    "inputs": [
+      "cat_embeddings",
+      "volume",
+      "habits",
+      "merchant",
+      "novel",
+      "novel_amount"
+    ],
+    "n_inputs": 6,
+    "validation_cv_ap": 0.46270579598389405,
+    "ap_100k": 0.3226071256780013,
+    "ap_remaining": 0.22084983381084214,
+    "ap_full": 0.2250152485279002,
+    "fraud_top_2442": 735,
+    "fraud_top_100_in_100k": 34
+  },
+  "cv_no_time_8": {
+    "inputs": [
+      "cat_embeddings",
+      "volume",
+      "habits",
+      "merchant",
+      "sector",
+      "novel",
+      "novel_amount",
+      "novel_above"
+    ],
+    "n_inputs": 8,
+    "validation_cv_ap": 0.49128238621161474,
+    "ap_100k": 0.3760543995086464,
+    "ap_remaining": 0.24453161312512,
+    "ap_full": 0.2498152317851436,
+    "fraud_top_2442": 769,
+    "fraud_top_100_in_100k": 38
+  },
+  "cv_no_time_10": {
+    "inputs": [
+      "xgb_fields",
+      "cat_embeddings",
+      "cat_history",
+      "volume",
+      "habits",
+      "merchant",
+      "sector",
+      "novel",
+      "novel_amount",
+      "novel_above"
+    ],
+    "n_inputs": 10,
+    "validation_cv_ap": 0.48251263313461124,
+    "ap_100k": 0.35608384821790007,
+    "ap_remaining": 0.2458208107342424,
+    "ap_full": 0.2503152606911517,
+    "fraud_top_2442": 761,
+    "fraud_top_100_in_100k": 38
+  },
+  "cv_no_time_12": {
+    "inputs": [
+      "xgb_fields",
+      "xgb_embeddings",
+      "cat_embeddings",
+      "xgb_history",
+      "cat_history",
+      "volume",
+      "habits",
+      "merchant",
+      "sector",
+      "novel",
+      "novel_amount",
+      "novel_above"
+    ],
+    "n_inputs": 12,
+    "validation_cv_ap": 0.4797582537119169,
+    "ap_100k": 0.36148375355101436,
+    "ap_remaining": 0.25567439992704766,
+    "ap_full": 0.26004363530830715,
+    "fraud_top_2442": 778,
+    "fraud_top_100_in_100k": 37
+  },
+  "cv_no_neural_2": {
+    "inputs": [
+      "cat_history",
+      "novel_below"
+    ],
+    "n_inputs": 2,
+    "validation_cv_ap": 0.23125624277195667,
+    "ap_100k": 0.10292755216160718,
+    "ap_remaining": 0.11036604717640439,
+    "ap_full": 0.1095391173504932,
+    "fraud_top_2442": 455,
+    "fraud_top_100_in_100k": 15
+  },
+  "cv_no_neural_3": {
+    "inputs": [
+      "cat_history",
+      "habits",
+      "novel_below"
+    ],
+    "n_inputs": 3,
+    "validation_cv_ap": 0.2555416545871331,
+    "ap_100k": 0.10462265593422143,
+    "ap_remaining": 0.11212850015845621,
+    "ap_full": 0.11152416369117839,
+    "fraud_top_2442": 434,
+    "fraud_top_100_in_100k": 15
+  },
+  "cv_no_neural_4": {
+    "inputs": [
+      "cat_history",
+      "habits",
+      "merchant",
+      "novel_below"
+    ],
+    "n_inputs": 4,
+    "validation_cv_ap": 0.26149198345734653,
+    "ap_100k": 0.10128871505434274,
+    "ap_remaining": 0.1089933932998793,
+    "ap_full": 0.108232633903295,
+    "fraud_top_2442": 441,
+    "fraud_top_100_in_100k": 15
+  },
+  "cv_no_neural_5": {
+    "inputs": [
+      "xgb_fields",
+      "cat_history",
+      "habits",
+      "merchant",
+      "novel_below"
+    ],
+    "n_inputs": 5,
+    "validation_cv_ap": 0.2906170883146915,
+    "ap_100k": 0.12910348078389822,
+    "ap_remaining": 0.1328266497619942,
+    "ap_full": 0.1323466213573402,
+    "fraud_top_2442": 496,
+    "fraud_top_100_in_100k": 19
+  },
+  "cv_no_neural_6": {
+    "inputs": [
+      "xgb_fields",
+      "cat_history",
+      "habits",
+      "merchant",
+      "sector",
+      "novel_below"
+    ],
+    "n_inputs": 6,
+    "validation_cv_ap": 0.31836553550742624,
+    "ap_100k": 0.15574847481776216,
+    "ap_remaining": 0.14776027168265446,
+    "ap_full": 0.14794167777166245,
+    "fraud_top_2442": 548,
+    "fraud_top_100_in_100k": 22
+  },
+  "cv_no_neural_8": {
+    "inputs": [
+      "xgb_fields",
+      "cat_history",
+      "volume",
+      "habits",
+      "merchant",
+      "sector",
+      "novel_above",
+      "novel_below"
+    ],
+    "n_inputs": 8,
+    "validation_cv_ap": 0.33063266205687886,
+    "ap_100k": 0.17422894425140958,
+    "ap_remaining": 0.1401251526423257,
+    "ap_full": 0.14135353162121103,
+    "fraud_top_2442": 539,
+    "fraud_top_100_in_100k": 25
+  },
+  "cv_no_neural_10": {
+    "inputs": [
+      "xgb_fields",
+      "cat_history",
+      "volume",
+      "habits",
+      "merchant",
+      "sector",
+      "novel",
+      "novel_amount",
+      "novel_above",
+      "novel_below"
+    ],
+    "n_inputs": 10,
+    "validation_cv_ap": 0.3095265726790116,
+    "ap_100k": 0.17290705342509388,
+    "ap_remaining": 0.14522012446126337,
+    "ap_full": 0.14604932092387027,
+    "fraud_top_2442": 543,
+    "fraud_top_100_in_100k": 26
+  }
+}

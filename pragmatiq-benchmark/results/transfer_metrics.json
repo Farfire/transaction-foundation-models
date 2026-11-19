@@ -1,0 +1,834 @@
+{
+  "xgb_fields": {
+    "validation": {
+      "rows": 209080,
+      "frauds": 229,
+      "ap": 0.8575883624335688,
+      "roc_auc": 0.9992893640415048,
+      "alerts": 209,
+      "caught": 179,
+      "precision_at_budget": 0.8564593301435407,
+      "recall_at_budget": 0.7816593886462883
+    },
+    "test_100k": {
+      "rows": 100000,
+      "frauds": 112,
+      "ap": 0.8349082382412232,
+      "roc_auc": 0.9994155060810965,
+      "alerts": 100,
+      "caught": 80,
+      "precision_at_budget": 0.8,
+      "recall_at_budget": 0.7142857142857143
+    },
+    "test_full": {
+      "rows": 1368682,
+      "frauds": 1888,
+      "ap": 0.8853313014598717,
+      "roc_auc": 0.9994886576695264,
+      "alerts": 1368,
+      "caught": 1315,
+      "precision_at_budget": 0.9612573099415205,
+      "recall_at_budget": 0.6965042372881356
+    }
+  },
+  "cat_fields": {
+    "validation": {
+      "rows": 209080,
+      "frauds": 229,
+      "ap": 0.8564107979366086,
+      "roc_auc": 0.9992510801300666,
+      "alerts": 209,
+      "caught": 177,
+      "precision_at_budget": 0.84688995215311,
+      "recall_at_budget": 0.7729257641921398
+    },
+    "test_100k": {
+      "rows": 100000,
+      "frauds": 112,
+      "ap": 0.842887751151056,
+      "roc_auc": 0.9994391039392692,
+      "alerts": 100,
+      "caught": 82,
+      "precision_at_budget": 0.82,
+      "recall_at_budget": 0.7321428571428571
+    },
+    "test_full": {
+      "rows": 1368682,
+      "frauds": 1888,
+      "ap": 0.886284615364886,
+      "roc_auc": 0.9993543617771569,
+      "alerts": 1368,
+      "caught": 1328,
+      "precision_at_budget": 0.9707602339181286,
+      "recall_at_budget": 0.7033898305084746
+    }
+  },
+  "xgb_embeddings_only": {
+    "validation": {
+      "rows": 209080,
+      "frauds": 229,
+      "ap": 0.7668448865944413,
+      "roc_auc": 0.9901735486440585,
+      "alerts": 209,
+      "caught": 162,
+      "precision_at_budget": 0.7751196172248804,
+      "recall_at_budget": 0.7074235807860262
+    },
+    "test_100k": {
+      "rows": 100000,
+      "frauds": 112,
+      "ap": 0.7742595918654188,
+      "roc_auc": 0.9898027755371731,
+      "alerts": 100,
+      "caught": 81,
+      "precision_at_budget": 0.81,
+      "recall_at_budget": 0.7232142857142857
+    },
+    "test_full": {
+      "rows": 1368682,
+      "frauds": 1888,
+      "ap": 0.7833330472474191,
+      "roc_auc": 0.9869582504286971,
+      "alerts": 1368,
+      "caught": 1236,
+      "precision_at_budget": 0.9035087719298246,
+      "recall_at_budget": 0.6546610169491526
+    }
+  },
+  "xgb_embeddings": {
+    "validation": {
+      "rows": 209080,
+      "frauds": 229,
+      "ap": 0.9810558109433319,
+      "roc_auc": 0.9999516380736447,
+      "alerts": 209,
+      "caught": 208,
+      "precision_at_budget": 0.9952153110047847,
+      "recall_at_budget": 0.9082969432314411
+    },
+    "test_100k": {
+      "rows": 100000,
+      "frauds": 112,
+      "ap": 0.982142812937058,
+      "roc_auc": 0.9999738993386879,
+      "alerts": 100,
+      "caught": 98,
+      "precision_at_budget": 0.98,
+      "recall_at_budget": 0.875
+    },
+    "test_full": {
+      "rows": 1368682,
+      "frauds": 1888,
+      "ap": 0.9837128416809167,
+      "roc_auc": 0.9999517172414089,
+      "alerts": 1368,
+      "caught": 1364,
+      "precision_at_budget": 0.9970760233918129,
+      "recall_at_budget": 0.722457627118644
+    }
+  },
+  "cat_embeddings": {
+    "validation": {
+      "rows": 209080,
+      "frauds": 229,
+      "ap": 0.9799557880542674,
+      "roc_auc": 0.9999313356825981,
+      "alerts": 209,
+      "caught": 208,
+      "precision_at_budget": 0.9952153110047847,
+      "recall_at_budget": 0.9082969432314411
+    },
+    "test_100k": {
+      "rows": 100000,
+      "frauds": 112,
+      "ap": 0.9764842008981841,
+      "roc_auc": 0.9999625473387337,
+      "alerts": 100,
+      "caught": 98,
+      "precision_at_budget": 0.98,
+      "recall_at_budget": 0.875
+    },
+    "test_full": {
+      "rows": 1368682,
+      "frauds": 1888,
+      "ap": 0.9812436388518917,
+      "roc_auc": 0.9998725858946222,
+      "alerts": 1368,
+      "caught": 1367,
+      "precision_at_budget": 0.9992690058479532,
+      "recall_at_budget": 0.7240466101694916
+    }
+  },
+  "xgb_history": {
+    "validation": {
+      "rows": 209080,
+      "frauds": 229,
+      "ap": 0.9785429135428512,
+      "roc_auc": 0.9999694941415683,
+      "alerts": 209,
+      "caught": 202,
+      "precision_at_budget": 0.9665071770334929,
+      "recall_at_budget": 0.8820960698689956
+    },
+    "test_100k": {
+      "rows": 100000,
+      "frauds": 112,
+      "ap": 0.9866023419463097,
+      "roc_auc": 0.9999850725669893,
+      "alerts": 100,
+      "caught": 96,
+      "precision_at_budget": 0.96,
+      "recall_at_budget": 0.8571428571428571
+    },
+    "test_full": {
+      "rows": 1368682,
+      "frauds": 1888,
+      "ap": 0.9849961223787899,
+      "roc_auc": 0.9999713637676867,
+      "alerts": 1368,
+      "caught": 1361,
+      "precision_at_budget": 0.9948830409356725,
+      "recall_at_budget": 0.7208686440677966
+    }
+  },
+  "cat_history": {
+    "validation": {
+      "rows": 209080,
+      "frauds": 229,
+      "ap": 0.9850208953744619,
+      "roc_auc": 0.9999797603351872,
+      "alerts": 209,
+      "caught": 205,
+      "precision_at_budget": 0.9808612440191388,
+      "recall_at_budget": 0.8951965065502183
+    },
+    "test_100k": {
+      "rows": 100000,
+      "frauds": 112,
+      "ap": 0.9882980529181227,
+      "roc_auc": 0.9999861451969063,
+      "alerts": 100,
+      "caught": 97,
+      "precision_at_budget": 0.97,
+      "recall_at_budget": 0.8660714285714286
+    },
+    "test_full": {
+      "rows": 1368682,
+      "frauds": 1888,
+      "ap": 0.987310460252219,
+      "roc_auc": 0.9999756160327237,
+      "alerts": 1368,
+      "caught": 1367,
+      "precision_at_budget": 0.9992690058479532,
+      "recall_at_budget": 0.7240466101694916
+    }
+  },
+  "volume": {
+    "validation": {
+      "rows": 209080,
+      "frauds": 229,
+      "ap": 0.0457977552999605,
+      "roc_auc": 0.851771877065196,
+      "alerts": 209,
+      "caught": 28,
+      "precision_at_budget": 0.1339712918660287,
+      "recall_at_budget": 0.1222707423580786
+    },
+    "test_100k": {
+      "rows": 100000,
+      "frauds": 112,
+      "ap": 0.11861187480060127,
+      "roc_auc": 0.8346835509341892,
+      "alerts": 100,
+      "caught": 24,
+      "precision_at_budget": 0.24,
+      "recall_at_budget": 0.21428571428571427
+    },
+    "test_full": {
+      "rows": 1368682,
+      "frauds": 1888,
+      "ap": 0.08477462208184677,
+      "roc_auc": 0.8145075707430575,
+      "alerts": 1368,
+      "caught": 312,
+      "precision_at_budget": 0.22807017543859648,
+      "recall_at_budget": 0.1652542372881356
+    }
+  },
+  "habits": {
+    "validation": {
+      "rows": 209080,
+      "frauds": 229,
+      "ap": 0.09452509107230353,
+      "roc_auc": 0.8576083754074775,
+      "alerts": 209,
+      "caught": 30,
+      "precision_at_budget": 0.14354066985645933,
+      "recall_at_budget": 0.13100436681222707
+    },
+    "test_100k": {
+      "rows": 100000,
+      "frauds": 112,
+      "ap": 0.09535699742790366,
+      "roc_auc": 0.7969409220469784,
+      "alerts": 100,
+      "caught": 17,
+      "precision_at_budget": 0.17,
+      "recall_at_budget": 0.15178571428571427
+    },
+    "test_full": {
+      "rows": 1368682,
+      "frauds": 1888,
+      "ap": 0.11351635587218403,
+      "roc_auc": 0.8160980093217897,
+      "alerts": 1368,
+      "caught": 287,
+      "precision_at_budget": 0.2097953216374269,
+      "recall_at_budget": 0.1520127118644068
+    }
+  },
+  "merchant": {
+    "validation": {
+      "rows": 209080,
+      "frauds": 229,
+      "ap": 0.0012747744897794503,
+      "roc_auc": 0.5327710072823276,
+      "alerts": 209,
+      "caught": 0,
+      "precision_at_budget": 0.0,
+      "recall_at_budget": 0.0
+    },
+    "test_100k": {
+      "rows": 100000,
+      "frauds": 112,
+      "ap": 0.002868864431172844,
+      "roc_auc": 0.5356248551949612,
+      "alerts": 100,
+      "caught": 4,
+      "precision_at_budget": 0.04,
+      "recall_at_budget": 0.03571428571428571
+    },
+    "test_full": {
+      "rows": 1368682,
+      "frauds": 1888,
+      "ap": 0.005443785469190989,
+      "roc_auc": 0.5323309208896444,
+      "alerts": 1368,
+      "caught": 91,
+      "precision_at_budget": 0.06652046783625731,
+      "recall_at_budget": 0.048199152542372885
+    }
+  },
+  "sector": {
+    "validation": {
+      "rows": 209080,
+      "frauds": 229,
+      "ap": 0.024377669361909438,
+      "roc_auc": 0.9612284966367971,
+      "alerts": 209,
+      "caught": 19,
+      "precision_at_budget": 0.09090909090909091,
+      "recall_at_budget": 0.08296943231441048
+    },
+    "test_100k": {
+      "rows": 100000,
+      "frauds": 112,
+      "ap": 0.02420663435960674,
+      "roc_auc": 0.9592174485423673,
+      "alerts": 100,
+      "caught": 3,
+      "precision_at_budget": 0.03,
+      "recall_at_budget": 0.026785714285714284
+    },
+    "test_full": {
+      "rows": 1368682,
+      "frauds": 1888,
+      "ap": 0.03496226100718573,
+      "roc_auc": 0.9635410855793228,
+      "alerts": 1368,
+      "caught": 85,
+      "precision_at_budget": 0.062134502923976605,
+      "recall_at_budget": 0.045021186440677964
+    }
+  },
+  "strict_logistic": {
+    "validation": {
+      "rows": 209080,
+      "frauds": 229,
+      "ap": 0.9938468513252046,
+      "roc_auc": 0.9999909046960811,
+      "alerts": 209,
+      "caught": 208,
+      "precision_at_budget": 0.9952153110047847,
+      "recall_at_budget": 0.9082969432314411
+    },
+    "test_100k": {
+      "rows": 100000,
+      "frauds": 112,
+      "ap": 0.9947317059286176,
+      "roc_auc": 0.9999940111496304,
+      "alerts": 100,
+      "caught": 99,
+      "precision_at_budget": 0.99,
+      "recall_at_budget": 0.8839285714285714
+    },
+    "test_full": {
+      "rows": 1368682,
+      "frauds": 1888,
+      "ap": 0.9943839719315687,
+      "roc_auc": 0.9999878620755045,
+      "alerts": 1368,
+      "caught": 1368,
+      "precision_at_budget": 1.0,
+      "recall_at_budget": 0.7245762711864406
+    }
+  },
+  "xgb_history_timestral_24h": {
+    "validation": {
+      "rows": 209080,
+      "frauds": 229,
+      "ap": 0.9799874385573774,
+      "roc_auc": 0.9999715641072878,
+      "alerts": 209,
+      "caught": 199,
+      "precision_at_budget": 0.9521531100478469,
+      "recall_at_budget": 0.868995633187773
+    },
+    "test_100k": {
+      "rows": 100000,
+      "frauds": 112,
+      "ap": 0.9824944319203361,
+      "roc_auc": 0.9999822122205442,
+      "alerts": 100,
+      "caught": 97,
+      "precision_at_budget": 0.97,
+      "recall_at_budget": 0.8660714285714286
+    },
+    "test_full": {
+      "rows": 1368682,
+      "frauds": 1888,
+      "ap": 0.9859333369273815,
+      "roc_auc": 0.9999761841381227,
+      "alerts": 1368,
+      "caught": 1355,
+      "precision_at_budget": 0.9904970760233918,
+      "recall_at_budget": 0.7176906779661016
+    }
+  },
+  "cat_history_timestral_24h": {
+    "validation": {
+      "rows": 209080,
+      "frauds": 229,
+      "ap": 0.9855486164437393,
+      "roc_auc": 0.9999809521336318,
+      "alerts": 209,
+      "caught": 203,
+      "precision_at_budget": 0.9712918660287081,
+      "recall_at_budget": 0.8864628820960698
+    },
+    "test_100k": {
+      "rows": 100000,
+      "frauds": 112,
+      "ap": 0.9865640779735606,
+      "roc_auc": 0.9999797988032312,
+      "alerts": 100,
+      "caught": 98,
+      "precision_at_budget": 0.98,
+      "recall_at_budget": 0.875
+    },
+    "test_full": {
+      "rows": 1368682,
+      "frauds": 1888,
+      "ap": 0.9899445879231256,
+      "roc_auc": 0.9999816508931466,
+      "alerts": 1368,
+      "caught": 1366,
+      "precision_at_budget": 0.9985380116959064,
+      "recall_at_budget": 0.7235169491525424
+    }
+  },
+  "timestral_24h": {
+    "validation": {
+      "rows": 209080,
+      "frauds": 229,
+      "ap": 0.04378165262566266,
+      "roc_auc": 0.854924633489047,
+      "alerts": 209,
+      "caught": 21,
+      "precision_at_budget": 0.10047846889952153,
+      "recall_at_budget": 0.09170305676855896
+    },
+    "test_100k": {
+      "rows": 100000,
+      "frauds": 112,
+      "ap": 0.14501476883849282,
+      "roc_auc": 0.8733335800382143,
+      "alerts": 100,
+      "caught": 27,
+      "precision_at_budget": 0.27,
+      "recall_at_budget": 0.24107142857142858
+    },
+    "test_full": {
+      "rows": 1368682,
+      "frauds": 1888,
+      "ap": 0.09297839195097136,
+      "roc_auc": 0.8704930024698648,
+      "alerts": 1368,
+      "caught": 325,
+      "precision_at_budget": 0.23757309941520469,
+      "recall_at_budget": 0.1721398305084746
+    }
+  },
+  "logistic_timestral_24h": {
+    "validation": {
+      "rows": 209080,
+      "frauds": 229,
+      "ap": 0.9938736713190982,
+      "roc_auc": 0.9999913646884632,
+      "alerts": 209,
+      "caught": 208,
+      "precision_at_budget": 0.9952153110047847,
+      "recall_at_budget": 0.9082969432314411
+    },
+    "test_100k": {
+      "rows": 100000,
+      "frauds": 112,
+      "ap": 0.9963291285200186,
+      "roc_auc": 0.9999957988661586,
+      "alerts": 100,
+      "caught": 100,
+      "precision_at_budget": 1.0,
+      "recall_at_budget": 0.8928571428571429
+    },
+    "test_full": {
+      "rows": 1368682,
+      "frauds": 1888,
+      "ap": 0.9955858394130245,
+      "roc_auc": 0.9999914013023871,
+      "alerts": 1368,
+      "caught": 1368,
+      "precision_at_budget": 1.0,
+      "recall_at_budget": 0.7245762711864406
+    }
+  },
+  "xgb_history_timestral_4h": {
+    "validation": {
+      "rows": 209080,
+      "frauds": 229,
+      "ap": 0.9779053767002117,
+      "roc_auc": 0.9999631378831975,
+      "alerts": 209,
+      "caught": 202,
+      "precision_at_budget": 0.9665071770334929,
+      "recall_at_budget": 0.8820960698689956
+    },
+    "test_100k": {
+      "rows": 100000,
+      "frauds": 112,
+      "ap": 0.9782217449482613,
+      "roc_auc": 0.9999752401260841,
+      "alerts": 100,
+      "caught": 97,
+      "precision_at_budget": 0.97,
+      "recall_at_budget": 0.8660714285714286
+    },
+    "test_full": {
+      "rows": 1368682,
+      "frauds": 1888,
+      "ap": 0.984036390284557,
+      "roc_auc": 0.9999694044628451,
+      "alerts": 1368,
+      "caught": 1353,
+      "precision_at_budget": 0.9890350877192983,
+      "recall_at_budget": 0.7166313559322034
+    }
+  },
+  "cat_history_timestral_4h": {
+    "validation": {
+      "rows": 209080,
+      "frauds": 229,
+      "ap": 0.9850814949590189,
+      "roc_auc": 0.9999815584872265,
+      "alerts": 209,
+      "caught": 201,
+      "precision_at_budget": 0.9617224880382775,
+      "recall_at_budget": 0.8777292576419214
+    },
+    "test_100k": {
+      "rows": 100000,
+      "frauds": 112,
+      "ap": 0.9914935270742079,
+      "roc_auc": 0.9999896312441362,
+      "alerts": 100,
+      "caught": 99,
+      "precision_at_budget": 0.99,
+      "recall_at_budget": 0.8839285714285714
+    },
+    "test_full": {
+      "rows": 1368682,
+      "frauds": 1888,
+      "ap": 0.9885900040481911,
+      "roc_auc": 0.9999772459449396,
+      "alerts": 1368,
+      "caught": 1368,
+      "precision_at_budget": 1.0,
+      "recall_at_budget": 0.7245762711864406
+    }
+  },
+  "timestral_4h": {
+    "validation": {
+      "rows": 209080,
+      "frauds": 229,
+      "ap": 0.002737578600326642,
+      "roc_auc": 0.6552113300138191,
+      "alerts": 209,
+      "caught": 4,
+      "precision_at_budget": 0.019138755980861243,
+      "recall_at_budget": 0.017467248908296942
+    },
+    "test_100k": {
+      "rows": 100000,
+      "frauds": 112,
+      "ap": 0.005935439660198463,
+      "roc_auc": 0.6801914125963937,
+      "alerts": 100,
+      "caught": 4,
+      "precision_at_budget": 0.04,
+      "recall_at_budget": 0.03571428571428571
+    },
+    "test_full": {
+      "rows": 1368682,
+      "frauds": 1888,
+      "ap": 0.004450448198252975,
+      "roc_auc": 0.672300685522012,
+      "alerts": 1368,
+      "caught": 45,
+      "precision_at_budget": 0.03289473684210526,
+      "recall_at_budget": 0.023834745762711863
+    }
+  },
+  "logistic_timestral_4h": {
+    "validation": {
+      "rows": 209080,
+      "frauds": 229,
+      "ap": 0.993858070195586,
+      "roc_auc": 0.9999911765097614,
+      "alerts": 209,
+      "caught": 208,
+      "precision_at_budget": 0.9952153110047847,
+      "recall_at_budget": 0.9082969432314411
+    },
+    "test_100k": {
+      "rows": 100000,
+      "frauds": 112,
+      "ap": 0.9956722205239628,
+      "roc_auc": 0.9999950837795474,
+      "alerts": 100,
+      "caught": 99,
+      "precision_at_budget": 0.99,
+      "recall_at_budget": 0.8839285714285714
+    },
+    "test_full": {
+      "rows": 1368682,
+      "frauds": 1888,
+      "ap": 0.9944282855518373,
+      "roc_auc": 0.9999878888144352,
+      "alerts": 1368,
+      "caught": 1368,
+      "precision_at_budget": 1.0,
+      "recall_at_budget": 0.7245762711864406
+    }
+  },
+  "refitted_4h_plus_personal": {
+    "validation": {
+      "rows": 209080,
+      "frauds": 229,
+      "ap": 0.9940681392452052,
+      "roc_auc": 0.9999915110496757,
+      "alerts": 209,
+      "caught": 208,
+      "precision_at_budget": 0.9952153110047847,
+      "recall_at_budget": 0.9082969432314411
+    },
+    "test_100k": {
+      "rows": 100000,
+      "frauds": 112,
+      "ap": 0.9946751472443157,
+      "roc_auc": 0.999993921763804,
+      "alerts": 100,
+      "caught": 99,
+      "precision_at_budget": 0.99,
+      "recall_at_budget": 0.8839285714285714
+    },
+    "test_full": {
+      "rows": 1368682,
+      "frauds": 1888,
+      "ap": 0.9941790709618192,
+      "roc_auc": 0.9999877070672101,
+      "alerts": 1368,
+      "caught": 1368,
+      "precision_at_budget": 1.0,
+      "recall_at_budget": 0.7245762711864406
+    }
+  },
+  "frozen_4h_plus_personal": {
+    "validation": {
+      "rows": 209080,
+      "frauds": 229,
+      "ap": 0.9939787349976895,
+      "roc_auc": 0.9999913855972078,
+      "alerts": 209,
+      "caught": 208,
+      "precision_at_budget": 0.9952153110047847,
+      "recall_at_budget": 0.9082969432314411
+    },
+    "test_100k": {
+      "rows": 100000,
+      "frauds": 112,
+      "ap": 0.9959472977575539,
+      "roc_auc": 0.9999953519370266,
+      "alerts": 100,
+      "caught": 99,
+      "precision_at_budget": 0.99,
+      "recall_at_budget": 0.8839285714285714
+    },
+    "test_full": {
+      "rows": 1368682,
+      "frauds": 1888,
+      "ap": 0.9946445067174707,
+      "roc_auc": 0.9999885208607558,
+      "alerts": 1368,
+      "caught": 1368,
+      "precision_at_budget": 1.0,
+      "recall_at_budget": 0.7245762711864406
+    }
+  },
+  "refitted_4h_plus_peers": {
+    "validation": {
+      "rows": 209080,
+      "frauds": 229,
+      "ap": 0.9944560009907193,
+      "roc_auc": 0.9999923892169507,
+      "alerts": 209,
+      "caught": 208,
+      "precision_at_budget": 0.9952153110047847,
+      "recall_at_budget": 0.9082969432314411
+    },
+    "test_100k": {
+      "rows": 100000,
+      "frauds": 112,
+      "ap": 0.99591164010909,
+      "roc_auc": 0.9999952625512002,
+      "alerts": 100,
+      "caught": 99,
+      "precision_at_budget": 0.99,
+      "recall_at_budget": 0.8839285714285714
+    },
+    "test_full": {
+      "rows": 1368682,
+      "frauds": 1888,
+      "ap": 0.994573917327375,
+      "roc_auc": 0.9999882805978995,
+      "alerts": 1368,
+      "caught": 1368,
+      "precision_at_budget": 1.0,
+      "recall_at_budget": 0.7245762711864406
+    }
+  },
+  "frozen_4h_plus_peers": {
+    "validation": {
+      "rows": 209080,
+      "frauds": 229,
+      "ap": 0.9944190267483594,
+      "roc_auc": 0.9999923264907167,
+      "alerts": 209,
+      "caught": 208,
+      "precision_at_budget": 0.9952153110047847,
+      "recall_at_budget": 0.9082969432314411
+    },
+    "test_100k": {
+      "rows": 100000,
+      "frauds": 112,
+      "ap": 0.99588957128596,
+      "roc_auc": 0.9999951731653738,
+      "alerts": 100,
+      "caught": 99,
+      "precision_at_budget": 0.99,
+      "recall_at_budget": 0.8839285714285714
+    },
+    "test_full": {
+      "rows": 1368682,
+      "frauds": 1888,
+      "ap": 0.9946015749806517,
+      "roc_auc": 0.9999883205125352,
+      "alerts": 1368,
+      "caught": 1368,
+      "precision_at_budget": 1.0,
+      "recall_at_budget": 0.7245762711864406
+    }
+  },
+  "refitted_4h_plus_both": {
+    "validation": {
+      "rows": 209080,
+      "frauds": 229,
+      "ap": 0.9945230821794735,
+      "roc_auc": 0.9999924101256952,
+      "alerts": 209,
+      "caught": 208,
+      "precision_at_budget": 0.9952153110047847,
+      "recall_at_budget": 0.9082969432314411
+    },
+    "test_100k": {
+      "rows": 100000,
+      "frauds": 112,
+      "ap": 0.9951082428210268,
+      "roc_auc": 0.999994368692936,
+      "alerts": 100,
+      "caught": 99,
+      "precision_at_budget": 0.99,
+      "recall_at_budget": 0.8839285714285714
+    },
+    "test_full": {
+      "rows": 1368682,
+      "frauds": 1888,
+      "ap": 0.994335254639252,
+      "roc_auc": 0.999988094587946,
+      "alerts": 1368,
+      "caught": 1368,
+      "precision_at_budget": 1.0,
+      "recall_at_budget": 0.7245762711864406
+    }
+  },
+  "frozen_4h_plus_both": {
+    "validation": {
+      "rows": 209080,
+      "frauds": 229,
+      "ap": 0.9945078316653239,
+      "roc_auc": 0.9999924310344399,
+      "alerts": 209,
+      "caught": 208,
+      "precision_at_budget": 0.9952153110047847,
+      "recall_at_budget": 0.9082969432314411
+    },
+    "test_100k": {
+      "rows": 100000,
+      "frauds": 112,
+      "ap": 0.9962282724664968,
+      "roc_auc": 0.9999955307086794,
+      "alerts": 100,
+      "caught": 100,
+      "precision_at_budget": 1.0,
+      "recall_at_budget": 0.8928571428571429
+    },
+    "test_full": {
+      "rows": 1368682,
+      "frauds": 1888,
+      "ap": 0.9947659690297503,
+      "roc_auc": 0.9999888223518885,
+      "alerts": 1368,
+      "caught": 1368,
+      "precision_at_budget": 1.0,
+      "recall_at_budget": 0.7245762711864406
+    }
+  }
+}

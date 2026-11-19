@@ -1,0 +1,96 @@
+{
+  "eligible_first_frauds": 208,
+  "seed": 2026,
+  "metrics": {
+    "xgboost_transaction": {
+      "rows": 100000,
+      "frauds": 112,
+      "ap": 0.9654610450273232,
+      "roc_auc": 0.9998557312761722,
+      "alerts": 100,
+      "caught": 100,
+      "precision_at_budget": 1.0,
+      "recall_at_budget": 0.8928571428571429
+    },
+    "catboost_transaction": {
+      "rows": 100000,
+      "frauds": 112,
+      "ap": 0.9020529358519143,
+      "roc_auc": 0.9996673953399235,
+      "alerts": 100,
+      "caught": 89,
+      "precision_at_budget": 0.89,
+      "recall_at_budget": 0.7946428571428571
+    },
+    "logistic_history": {
+      "rows": 100000,
+      "frauds": 112,
+      "ap": 0.4306355759267463,
+      "roc_auc": 0.9885865025971946,
+      "alerts": 100,
+      "caught": 42,
+      "precision_at_budget": 0.42,
+      "recall_at_budget": 0.375
+    },
+    "xgboost_history": {
+      "rows": 100000,
+      "frauds": 112,
+      "ap": 0.9828484974373053,
+      "roc_auc": 0.9999755976693897,
+      "alerts": 100,
+      "caught": 98,
+      "precision_at_budget": 0.98,
+      "recall_at_budget": 0.875
+    },
+    "catboost_history": {
+      "rows": 100000,
+      "frauds": 112,
+      "ap": 0.970621051246451,
+      "roc_auc": 0.9999634411969978,
+      "alerts": 100,
+      "caught": 95,
+      "precision_at_budget": 0.95,
+      "recall_at_budget": 0.8482142857142857
+    },
+    "logistic_behavior_only": {
+      "rows": 100000,
+      "frauds": 112,
+      "ap": 0.0007981491247743481,
+      "roc_auc": 0.32009073376467356,
+      "alerts": 100,
+      "caught": 0,
+      "precision_at_budget": 0.0,
+      "recall_at_budget": 0.0
+    },
+    "xgboost_behavior_only": {
+      "rows": 100000,
+      "frauds": 112,
+      "ap": 0.042217274093862785,
+      "roc_auc": 0.9602810951837486,
+      "alerts": 100,
+      "caught": 4,
+      "precision_at_budget": 0.04,
+      "recall_at_budget": 0.03571428571428571
+    },
+    "rank_blend": {
+      "rows": 100000,
+      "frauds": 112,
+      "ap": 0.7227910453731696,
+      "roc_auc": 0.9983660270932015,
+      "alerts": 100,
+      "caught": 69,
+      "precision_at_budget": 0.69,
+      "recall_at_budget": 0.6160714285714286
+    },
+    "neural": {
+      "rows": 100000,
+      "frauds": 112,
+      "ap": 0.9294428498154539,
+      "roc_auc": 0.9997985243472689,
+      "alerts": 100,
+      "caught": 92,
+      "precision_at_budget": 0.92,
+      "recall_at_budget": 0.8214285714285714
+    }
+  }
+}

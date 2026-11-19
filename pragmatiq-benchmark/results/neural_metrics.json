@@ -1,0 +1,43 @@
+{
+  "epoch": 10,
+  "validation": {
+    "rows": 410417,
+    "frauds": 565,
+    "ap": 0.9629308039946186,
+    "roc_auc": 0.9999217416621532,
+    "alerts": 410,
+    "caught": 406,
+    "precision_at_budget": 0.9902439024390244,
+    "recall_at_budget": 0.7185840707964601
+  },
+  "test_natural": {
+    "rows": 1368682,
+    "frauds": 1888,
+    "ap": 0.9652528021545189,
+    "roc_auc": 0.999912505568208,
+    "alerts": 1368,
+    "caught": 1352,
+    "precision_at_budget": 0.9883040935672515,
+    "recall_at_budget": 0.7161016949152542
+  },
+  "test_100k_112": {
+    "rows": 100000,
+    "frauds": 112,
+    "ap": 0.9677023510948932,
+    "roc_auc": 0.9999523573545228,
+    "alerts": 100,
+    "caught": 95,
+    "precision_at_budget": 0.95,
+    "recall_at_budget": 0.8482142857142857
+  },
+  "test_online_shared_mcc": {
+    "rows": 126966,
+    "frauds": 1804,
+    "ap": 0.9680252377201367,
+    "roc_auc": 0.9992361960982824,
+    "alerts": 126,
+    "caught": 126,
+    "precision_at_budget": 1.0,
+    "recall_at_budget": 0.06984478935698447
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "name": "G_T0_tokens_cat_defaults_ordinal",
+  "model": "cat",
+  "categories": "ordinal",
+  "columns": [
+    "t_amount_bin",
+    "t_merchant_hash",
+    "t_industry",
+    "t_mcc",
+    "t_hour",
+    "t_weekday",
+    "t_month",
+    "t_card",
+    "t_chip",
+    "t_zip3",
+    "t_state",
+    "t_user"
+  ],
+  "budget": 1,
+  "chosen": {
+    "params": {
+      "iterations": 1000,
+      "depth": 6
+    },
+    "trees": 1000
+  },
+  "trials": [
+    {
+      "params": {
+        "iterations": 1000,
+        "depth": 6
+      },
+      "trees": 1000,
+      "val_ap": 0.016587479272121678,
+      "seconds": 216.8
+    }
+  ],
+  "cohorts": {
+    "train": {
+      "rows": 1000000,
+      "frauds": 24924,
+      "id_sha": "f82901f9f6f37dc8"
+    },
+    "val": {
+      "rows": 500000,
+      "frauds": 415,
+      "id_sha": "18a441d442071179"
+    },
+    "test100k": {
+      "rows": 100000,
+      "frauds": 112,
+      "id_sha": "6f4c13c9765df4b3"
+    },
+    "test_full": {
+      "rows": 2442795,
+      "frauds": 2724,
+      "id_sha": "aaa9fb34a6a63301"
+    }
+  },
+  "val": {
+    "ap": 0.016587479272121678,
+    "roc_auc": 0.833705016127241,
+    "alert_budget": 500,
+    "fraud_caught": 23,
+    "fraud_total": 415
+  },
+  "test": {
+    "ap": 0.01605572914804109,
+    "roc_auc": 0.8030083872508639,
+    "alert_budget": 100,
+    "fraud_caught": 7,
+    "fraud_total": 112
+  },
+  "test_full": {
+    "ap": 0.06724578514701332,
+    "roc_auc": 0.8369047995149603,
+    "alert_budget": 2442,
+    "fraud_caught": 257,
+    "fraud_total": 2724
+  },
+  "seed": 42,
+  "seconds": 257.9
+}

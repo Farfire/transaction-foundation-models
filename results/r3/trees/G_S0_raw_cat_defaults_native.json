@@ -1,0 +1,82 @@
+{
+  "name": "G_S0_raw_cat_defaults_native",
+  "model": "cat",
+  "categories": "native",
+  "columns": [
+    "User",
+    "Card",
+    "Use Chip",
+    "Merchant Name",
+    "Merchant City",
+    "Merchant State",
+    "Zip",
+    "MCC",
+    "Amount",
+    "Hour",
+    "Weekday"
+  ],
+  "budget": 1,
+  "chosen": {
+    "params": {
+      "iterations": 1000,
+      "depth": 6
+    },
+    "trees": 1000
+  },
+  "trials": [
+    {
+      "params": {
+        "iterations": 1000,
+        "depth": 6
+      },
+      "trees": 1000,
+      "val_ap": 0.006988875493150547,
+      "seconds": 457.4
+    }
+  ],
+  "cohorts": {
+    "train": {
+      "rows": 1000000,
+      "frauds": 24924,
+      "id_sha": "f82901f9f6f37dc8"
+    },
+    "val": {
+      "rows": 500000,
+      "frauds": 415,
+      "id_sha": "18a441d442071179"
+    },
+    "test100k": {
+      "rows": 100000,
+      "frauds": 112,
+      "id_sha": "6f4c13c9765df4b3"
+    },
+    "test_full": {
+      "rows": 2442795,
+      "frauds": 2724,
+      "id_sha": "aaa9fb34a6a63301"
+    }
+  },
+  "val": {
+    "ap": 0.006988875493150547,
+    "roc_auc": 0.8122796089428925,
+    "alert_budget": 500,
+    "fraud_caught": 10,
+    "fraud_total": 415
+  },
+  "test": {
+    "ap": 0.007836568994556009,
+    "roc_auc": 0.8117488909006659,
+    "alert_budget": 100,
+    "fraud_caught": 3,
+    "fraud_total": 112
+  },
+  "test_full": {
+    "ap": 0.04531146255942682,
+    "roc_auc": 0.8194913210894863,
+    "alert_budget": 2442,
+    "fraud_caught": 149,
+    "fraud_total": 2724
+  },
+  "seed": 42,
+  "seconds": 488.0
+}

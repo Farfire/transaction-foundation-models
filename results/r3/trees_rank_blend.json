@@ -1,0 +1,28 @@
+{
+ "val": {
+  "ap": 0.2783811342066104,
+  "roc_auc": 0.9924088294489245,
+  "alert_budget": 500,
+  "fraud_caught": 159,
+  "fraud_total": 415
+ },
+ "test": {
+  "ap": 0.25193809405996564,
+  "roc_auc": 0.9916489057029587,
+  "alert_budget": 100,
+  "fraud_caught": 34,
+  "fraud_total": 112
+ },
+ "test_full": {
+  "ap": 0.30278814990636516,
+  "roc_auc": 0.9912983191966783,
+  "alert_budget": 2442,
+  "fraud_caught": 992,
+  "fraud_total": 2724
+ },
+ "inputs": [
+  "H_T2_minus_rates_xgb",
+  "F_T0_tokens_cat_native"
+ ],
+ "rule": "mean of within-cohort ranks, chosen only if validation AP beats both inputs"
+}

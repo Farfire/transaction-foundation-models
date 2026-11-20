@@ -1,0 +1,10 @@
+{
+  "method": "CatBoost champs + embeddings client et commer\u00e7ant",
+  "test_rows": 100000,
+  "test_fraud": 112,
+  "train_rows": 35000,
+  "val_ap": 0.47959216582352154,
+  "test_ap": 0.27314047132516234,
+  "top100_fraud": 38,
+  "trees": 35
+}

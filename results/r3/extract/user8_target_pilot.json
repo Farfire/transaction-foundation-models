@@ -1,0 +1,30 @@
+{
+  "tag": "user8_target",
+  "args": {
+    "context": "user",
+    "length": 8,
+    "window": 0,
+    "mode": "target",
+    "cohort": "pilot",
+    "batch": 128
+  },
+  "device": "mps",
+  "splits": {
+    "train": {
+      "rows": 35000,
+      "mean_events": 7.997,
+      "seconds": 171.2
+    },
+    "val": {
+      "rows": 25000,
+      "mean_events": 7.99948,
+      "seconds": 140.1
+    },
+    "test": {
+      "rows": 100000,
+      "mean_events": 7.99441,
+      "seconds": 639.2
+    }
+  },
+  "seconds": 951.2
+}

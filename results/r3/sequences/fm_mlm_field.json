@@ -1,0 +1,81 @@
+{
+  "variant": "fm_mlm_field",
+  "branches": [
+    "fm_mlm_field_user16_target",
+    "fm_mlm_field_merchant16_target"
+  ],
+  "extras": [],
+  "features": 140,
+  "cohorts": {
+    "train": {
+      "rows": 35000,
+      "frauds": 872,
+      "id_sha": "d7a12aadfa96e224"
+    },
+    "val": {
+      "rows": 25000,
+      "frauds": 22,
+      "id_sha": "308db62ba337b48d"
+    },
+    "test": {
+      "rows": 100000,
+      "frauds": 112,
+      "id_sha": "6f4c13c9765df4b3"
+    }
+  },
+  "seed": 42,
+  "xgb": {
+    "val": {
+      "ap": 0.29472626779458466,
+      "roc_auc": 0.9958954789305497,
+      "alert_budget": 25,
+      "fraud_caught": 10,
+      "fraud_total": 22
+    },
+    "test": {
+      "ap": 0.24896136891536486,
+      "roc_auc": 0.9971615530823094,
+      "alert_budget": 100,
+      "fraud_caught": 36,
+      "fraud_total": 112
+    }
+  },
+  "cat": {
+    "val": {
+      "ap": 0.14679775462520128,
+      "roc_auc": 0.9955051354282678,
+      "alert_budget": 25,
+      "fraud_caught": 5,
+      "fraud_total": 22
+    },
+    "test": {
+      "ap": 0.1092165917944323,
+      "roc_auc": 0.9949989523981144,
+      "alert_budget": 100,
+      "fraud_caught": 8,
+      "fraud_total": 112
+    }
+  },
+  "catn": {
+    "val": {
+      "ap": 0.20735821997695592,
+      "roc_auc": 0.994660756010744,
+      "alert_budget": 25,
+      "fraud_caught": 4,
+      "fraud_total": 22
+    },
+    "test": {
+      "ap": 0.1646759832761513,
+      "roc_auc": 0.9962904882039313,
+      "alert_budget": 100,
+      "fraud_caught": 12,
+      "fraud_total": 112
+    }
+  },
+  "trees": {
+    "xgb": 17,
+    "cat": 15,
+    "catn": 71
+  },
+  "seconds": 8.7
+}

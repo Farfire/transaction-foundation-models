@@ -1,0 +1,31 @@
+{
+  "tag": "card16_target",
+  "args": {
+    "context": "card",
+    "length": 16,
+    "window": 0,
+    "mode": "target",
+    "cohort": "pilot",
+    "batch": 128,
+    "nomcc": false
+  },
+  "device": "mps",
+  "splits": {
+    "train": {
+      "rows": 35000,
+      "mean_events": 15.969371428571428,
+      "seconds": 354.0
+    },
+    "val": {
+      "rows": 25000,
+      "mean_events": 15.99236,
+      "seconds": 241.7
+    },
+    "test": {
+      "rows": 100000,
+      "mean_events": 15.93453,
+      "seconds": 965.0
+    }
+  },
+  "seconds": 1561.7
+}

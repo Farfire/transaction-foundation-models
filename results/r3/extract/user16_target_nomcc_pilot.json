@@ -1,0 +1,31 @@
+{
+  "tag": "user16_target_nomcc",
+  "args": {
+    "context": "user",
+    "length": 16,
+    "window": 0,
+    "mode": "target",
+    "cohort": "pilot",
+    "batch": 128,
+    "nomcc": true
+  },
+  "device": "mps",
+  "splits": {
+    "train": {
+      "rows": 35000,
+      "mean_events": 15.9904,
+      "seconds": 186.9
+    },
+    "val": {
+      "rows": 25000,
+      "mean_events": 15.9988,
+      "seconds": 129.5
+    },
+    "test": {
+      "rows": 100000,
+      "mean_events": 15.97982,
+      "seconds": 526.7
+    }
+  },
+  "seconds": 843.4
+}

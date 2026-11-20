@@ -1,0 +1,14 @@
+{
+  "user_train": {
+    "rows": 35000,
+    "seconds": 49.9
+  },
+  "user_val": {
+    "rows": 25000,
+    "seconds": 34.9
+  },
+  "user_test": {
+    "rows": 100000,
+    "seconds": 155.2
+  }
+}

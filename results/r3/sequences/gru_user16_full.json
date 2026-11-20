@@ -1,0 +1,106 @@
+{
+  "variant": "gru_user16",
+  "branches": [
+    "fm_gru_user16_target"
+  ],
+  "extras": [],
+  "features": 76,
+  "cohorts": {
+    "train": {
+      "rows": 35000,
+      "frauds": 872,
+      "id_sha": "d7a12aadfa96e224"
+    },
+    "val": {
+      "rows": 25000,
+      "frauds": 22,
+      "id_sha": "308db62ba337b48d"
+    },
+    "test": {
+      "rows": 100000,
+      "frauds": 112,
+      "id_sha": "6f4c13c9765df4b3"
+    },
+    "extension": {
+      "rows": 2342795,
+      "frauds": 2612,
+      "id_sha": "7d4b69f1d8161caf"
+    }
+  },
+  "seed": 42,
+  "xgb": {
+    "val": {
+      "ap": 0.11978788399469573,
+      "roc_auc": 0.9909320201777564,
+      "alert_budget": 25,
+      "fraud_caught": 5,
+      "fraud_total": 22
+    },
+    "test": {
+      "ap": 0.1387266255398372,
+      "roc_auc": 0.993065715744491,
+      "alert_budget": 100,
+      "fraud_caught": 23,
+      "fraud_total": 112
+    },
+    "test_full": {
+      "ap": 0.11128062129845133,
+      "roc_auc": 0.9871559411323093,
+      "alert_budget": 2442,
+      "fraud_caught": 448,
+      "fraud_total": 2724
+    }
+  },
+  "cat": {
+    "val": {
+      "ap": 0.1478042662091412,
+      "roc_auc": 0.9881168155249347,
+      "alert_budget": 25,
+      "fraud_caught": 3,
+      "fraud_total": 22
+    },
+    "test": {
+      "ap": 0.14477194149648073,
+      "roc_auc": 0.9902208330472987,
+      "alert_budget": 100,
+      "fraud_caught": 17,
+      "fraud_total": 112
+    },
+    "test_full": {
+      "ap": 0.11287536263313494,
+      "roc_auc": 0.9849756139681815,
+      "alert_budget": 2442,
+      "fraud_caught": 396,
+      "fraud_total": 2724
+    }
+  },
+  "catn": {
+    "val": {
+      "ap": 0.12634940148145193,
+      "roc_auc": 0.9804573479207156,
+      "alert_budget": 25,
+      "fraud_caught": 7,
+      "fraud_total": 22
+    },
+    "test": {
+      "ap": 0.0776405079895867,
+      "roc_auc": 0.9852953164687306,
+      "alert_budget": 100,
+      "fraud_caught": 16,
+      "fraud_total": 112
+    },
+    "test_full": {
+      "ap": 0.08676777485998957,
+      "roc_auc": 0.980496121170678,
+      "alert_budget": 2442,
+      "fraud_caught": 506,
+      "fraud_total": 2724
+    }
+  },
+  "trees": {
+    "xgb": 54,
+    "cat": 35,
+    "catn": 91
+  },
+  "seconds": 41.6
+}

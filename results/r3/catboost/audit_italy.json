@@ -1,0 +1,1 @@
+{"val_late": {"ap_state_is_italy": 0.8971, "italy_rows": 1701, "italy_frauds": 1526, "frauds": 1526}, "test": {"ap_state_is_italy": 0.7641, "italy_rows": 3181, "italy_frauds": 2573, "frauds": 2724}, "test100k": {"ap_state_is_italy": 0.7773, "frauds": 112, "italy_frauds": 110}}

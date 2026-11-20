@@ -1,0 +1,246 @@
+{
+  "name": "A_S0_raw_xgb_ordinal",
+  "model": "xgb",
+  "categories": "ordinal",
+  "columns": [
+    "User",
+    "Card",
+    "Use Chip",
+    "Merchant Name",
+    "Merchant City",
+    "Merchant State",
+    "Zip",
+    "MCC",
+    "Amount",
+    "Hour",
+    "Weekday"
+  ],
+  "budget": 12,
+  "chosen": {
+    "params": {
+      "n_estimators": 1000,
+      "max_depth": 4,
+      "learning_rate": 0.020341935148380442,
+      "min_child_weight": 20.0,
+      "subsample": 0.8659403426368129,
+      "colsample_bytree": 0.8525826893131676,
+      "reg_lambda": 10.0
+    },
+    "trees": 1000
+  },
+  "trials": [
+    {
+      "params": {
+        "n_estimators": 200,
+        "max_depth": 10,
+        "learning_rate": 0.05494250234853497,
+        "min_child_weight": 5.0,
+        "subsample": 0.8789472116237456,
+        "colsample_bytree": 0.5470886739438248,
+        "reg_lambda": 10.0
+      },
+      "trees": 200,
+      "val_ap": 0.010422352242259585,
+      "seconds": 4.7
+    },
+    {
+      "params": {
+        "n_estimators": 500,
+        "max_depth": 10,
+        "learning_rate": 0.1153904050007251,
+        "min_child_weight": 20.0,
+        "subsample": 0.6512454530702183,
+        "colsample_bytree": 0.7251929689477836,
+        "reg_lambda": 10.0
+      },
+      "trees": 500,
+      "val_ap": 0.012779550759753119,
+      "seconds": 10.6
+    },
+    {
+      "params": {
+        "n_estimators": 500,
+        "max_depth": 6,
+        "learning_rate": 0.16896431209461932,
+        "min_child_weight": 20.0,
+        "subsample": 0.929104645308332,
+        "colsample_bytree": 0.7217070994136656,
+        "reg_lambda": 1.0
+      },
+      "trees": 500,
+      "val_ap": 0.019271904803504058,
+      "seconds": 5.6
+    },
+    {
+      "params": {
+        "n_estimators": 500,
+        "max_depth": 4,
+        "learning_rate": 0.07171578931338528,
+        "min_child_weight": 20.0,
+        "subsample": 0.9310524687970329,
+        "colsample_bytree": 0.8158321995610325,
+        "reg_lambda": 0.1
+      },
+      "trees": 500,
+      "val_ap": 0.015198433248427883,
+      "seconds": 4.9
+    },
+    {
+      "params": {
+        "n_estimators": 200,
+        "max_depth": 10,
+        "learning_rate": 0.04524347599516919,
+        "min_child_weight": 1.0,
+        "subsample": 0.957248448528879,
+        "colsample_bytree": 0.889191748536881,
+        "reg_lambda": 10.0
+      },
+      "trees": 200,
+      "val_ap": 0.017192617538528458,
+      "seconds": 4.1
+    },
+    {
+      "params": {
+        "n_estimators": 1000,
+        "max_depth": 4,
+        "learning_rate": 0.05858022013957175,
+        "min_child_weight": 5.0,
+        "subsample": 0.6617157968270191,
+        "colsample_bytree": 0.8415244766212273,
+        "reg_lambda": 0.1
+      },
+      "trees": 1000,
+      "val_ap": 0.015617537791136988,
+      "seconds": 9.5
+    },
+    {
+      "params": {
+        "n_estimators": 1000,
+        "max_depth": 8,
+        "learning_rate": 0.18558365686369302,
+        "min_child_weight": 5.0,
+        "subsample": 0.7481838824139475,
+        "colsample_bytree": 0.734777905637904,
+        "reg_lambda": 0.1
+      },
+      "trees": 1000,
+      "val_ap": 0.006785054360406061,
+      "seconds": 16.2
+    },
+    {
+      "params": {
+        "n_estimators": 1000,
+        "max_depth": 4,
+        "learning_rate": 0.026974381844060636,
+        "min_child_weight": 20.0,
+        "subsample": 0.6907637396203536,
+        "colsample_bytree": 0.8349069973412552,
+        "reg_lambda": 1.0
+      },
+      "trees": 1000,
+      "val_ap": 0.02524442783629843,
+      "seconds": 10.3
+    },
+    {
+      "params": {
+        "n_estimators": 1000,
+        "max_depth": 6,
+        "learning_rate": 0.1360530216807481,
+        "min_child_weight": 5.0,
+        "subsample": 0.7249466565528164,
+        "colsample_bytree": 0.9161299006976005,
+        "reg_lambda": 10.0
+      },
+      "trees": 1000,
+      "val_ap": 0.0050617065253916165,
+      "seconds": 13.0
+    },
+    {
+      "params": {
+        "n_estimators": 500,
+        "max_depth": 10,
+        "learning_rate": 0.04880995133973972,
+        "min_child_weight": 20.0,
+        "subsample": 0.8729982015899902,
+        "colsample_bytree": 0.5698762418046549,
+        "reg_lambda": 0.1
+      },
+      "trees": 500,
+      "val_ap": 0.008077467974120385,
+      "seconds": 9.1
+    },
+    {
+      "params": {
+        "n_estimators": 1000,
+        "max_depth": 4,
+        "learning_rate": 0.020341935148380442,
+        "min_child_weight": 20.0,
+        "subsample": 0.8659403426368129,
+        "colsample_bytree": 0.8525826893131676,
+        "reg_lambda": 10.0
+      },
+      "trees": 1000,
+      "val_ap": 0.02539982332116159,
+      "seconds": 11.4
+    },
+    {
+      "params": {
+        "n_estimators": 200,
+        "max_depth": 10,
+        "learning_rate": 0.05753680886974317,
+        "min_child_weight": 5.0,
+        "subsample": 0.655918799251063,
+        "colsample_bytree": 0.5572650367679868,
+        "reg_lambda": 1.0
+      },
+      "trees": 200,
+      "val_ap": 0.006468074944133702,
+      "seconds": 5.7
+    }
+  ],
+  "cohorts": {
+    "train": {
+      "rows": 1000000,
+      "frauds": 24924,
+      "id_sha": "f82901f9f6f37dc8"
+    },
+    "val": {
+      "rows": 500000,
+      "frauds": 415,
+      "id_sha": "18a441d442071179"
+    },
+    "test100k": {
+      "rows": 100000,
+      "frauds": 112,
+      "id_sha": "6f4c13c9765df4b3"
+    },
+    "test_full": {
+      "rows": 2442795,
+      "frauds": 2724,
+      "id_sha": "aaa9fb34a6a63301"
+    }
+  },
+  "val": {
+    "ap": 0.02539982332116159,
+    "roc_auc": 0.9669515143352115,
+    "alert_budget": 500,
+    "fraud_caught": 20,
+    "fraud_total": 415
+  },
+  "test": {
+    "ap": 0.04245988465353718,
+    "roc_auc": 0.9634168840529965,
+    "alert_budget": 100,
+    "fraud_caught": 7,
+    "fraud_total": 112
+  },
+  "test_full": {
+    "ap": 0.06069169811040245,
+    "roc_auc": 0.963306644812003,
+    "alert_budget": 2442,
+    "fraud_caught": 220,
+    "fraud_total": 2724
+  },
+  "seed": 42,
+  "seconds": 129.4
+}

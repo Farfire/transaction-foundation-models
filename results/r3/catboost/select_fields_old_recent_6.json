@@ -1,0 +1,33 @@
+{
+  "variant": "fields",
+  "train_on": "old_recent",
+  "params": {
+    "depth": 6,
+    "learning_rate": 0.08,
+    "l2_leaf_reg": 3
+  },
+  "best_iteration": 210,
+  "fit_rows": 2374357,
+  "fit_frauds": 25507,
+  "val_late": {
+    "ap": 0.9253069740768749,
+    "roc_auc": 0.9998120232933512,
+    "alert_budget": 1061,
+    "fraud_caught": 1006,
+    "fraud_total": 1526
+  },
+  "importance_top20": {
+    "familiarity": 43.32,
+    "chip": 27.49,
+    "hour": 10.53,
+    "amount": 4.94,
+    "mcc": 4.65,
+    "merchant_bucket": 2.97,
+    "state": 2.57,
+    "zip3": 1.54,
+    "card": 1.08,
+    "weekday": 0.65,
+    "errors": 0.27
+  },
+  "seconds": 478.4
+}

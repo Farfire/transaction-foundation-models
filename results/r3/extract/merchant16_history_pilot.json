@@ -1,0 +1,31 @@
+{
+  "tag": "merchant16_history",
+  "args": {
+    "context": "merchant",
+    "length": 16,
+    "window": 0,
+    "mode": "history",
+    "cohort": "pilot",
+    "batch": 128,
+    "nomcc": false
+  },
+  "device": "mps",
+  "splits": {
+    "train": {
+      "rows": 35000,
+      "mean_events": 15.64557142857143,
+      "seconds": 164.4
+    },
+    "val": {
+      "rows": 25000,
+      "mean_events": 15.8374,
+      "seconds": 112.6
+    },
+    "test": {
+      "rows": 100000,
+      "mean_events": 15.84253,
+      "seconds": 482.4
+    }
+  },
+  "seconds": 760.2
+}

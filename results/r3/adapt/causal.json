@@ -1,0 +1,118 @@
+{
+  "model": "causal",
+  "seed": 42,
+  "frozen": {
+    "logistic_probe": {
+      "C": 1,
+      "val": {
+        "ap": 0.07135983936213378,
+        "roc_auc": 0.8132320078032305,
+        "alert_budget": 25,
+        "fraud_caught": 3,
+        "fraud_total": 22
+      },
+      "test": {
+        "ap": 0.026886007444802705,
+        "roc_auc": 0.8723121681998124,
+        "alert_budget": 100,
+        "fraud_caught": 9,
+        "fraud_total": 112
+      }
+    },
+    "linear_svm": {
+      "C": 0.1,
+      "val": {
+        "ap": 0.06900945394190618,
+        "roc_auc": 0.8188387599269175,
+        "alert_budget": 25,
+        "fraud_caught": 4,
+        "fraud_total": 22
+      },
+      "test": {
+        "ap": 0.03145836789069989,
+        "roc_auc": 0.8819545748381044,
+        "alert_budget": 100,
+        "fraud_caught": 8,
+        "fraud_total": 112
+      }
+    },
+    "rbf_svm_nystroem": {
+      "gamma": 0.001953125,
+      "C": 0.1,
+      "val": {
+        "ap": 0.01331353847498652,
+        "roc_auc": 0.8408453984961312,
+        "alert_budget": 25,
+        "fraud_caught": 0,
+        "fraud_total": 22
+      },
+      "test": {
+        "ap": 0.006282451708076635,
+        "roc_auc": 0.8058502308299582,
+        "alert_budget": 100,
+        "fraud_caught": 0,
+        "fraud_total": 112
+      }
+    }
+  },
+  "lora": {
+    "trainable_parameters": 150017,
+    "log": [
+      {
+        "rows_seen": 17536,
+        "val_ap": 0.33603652528285743,
+        "seconds": 398.4
+      },
+      {
+        "rows_seen": 35000,
+        "val_ap": 0.0922787006643877,
+        "seconds": 821.5
+      }
+    ],
+    "val": {
+      "ap": 0.33603652528285743,
+      "roc_auc": 0.9830396203204274,
+      "alert_budget": 25,
+      "fraud_caught": 7,
+      "fraud_total": 22
+    },
+    "test": {
+      "ap": 0.14410122285661928,
+      "roc_auc": 0.9824545455195534,
+      "alert_budget": 100,
+      "fraud_caught": 22,
+      "fraud_total": 112
+    },
+    "seconds": 1228.6
+  },
+  "full": {
+    "trainable_parameters": 6152961,
+    "log": [
+      {
+        "rows_seen": 17536,
+        "val_ap": 0.5644273769954881,
+        "seconds": 267.0
+      },
+      {
+        "rows_seen": 35000,
+        "val_ap": 0.34526049478348425,
+        "seconds": 536.8
+      }
+    ],
+    "val": {
+      "ap": 0.5644273769954881,
+      "roc_auc": 0.9735385320900575,
+      "alert_budget": 25,
+      "fraud_caught": 13,
+      "fraud_total": 22
+    },
+    "test": {
+      "ap": 0.2516641911347741,
+      "roc_auc": 0.9719532304752752,
+      "alert_budget": 100,
+      "fraud_caught": 38,
+      "fraud_total": 112
+    },
+    "seconds": 816.7
+  }
+}

@@ -1,0 +1,237 @@
+{
+  "name": "F_T1_tokens_emb_cat_native",
+  "model": "cat",
+  "categories": "native",
+  "columns": [
+    "t_amount_bin",
+    "t_merchant_hash",
+    "t_industry",
+    "t_mcc",
+    "t_hour",
+    "t_weekday",
+    "t_month",
+    "t_card",
+    "t_chip",
+    "t_zip3",
+    "t_state",
+    "t_user",
+    "e0",
+    "e1",
+    "e2",
+    "e3",
+    "e4",
+    "e5",
+    "e6",
+    "e7",
+    "e8",
+    "e9",
+    "e10",
+    "e11",
+    "e12",
+    "e13",
+    "e14",
+    "e15",
+    "e16",
+    "e17",
+    "e18",
+    "e19",
+    "e20",
+    "e21",
+    "e22",
+    "e23",
+    "e24",
+    "e25",
+    "e26",
+    "e27",
+    "e28",
+    "e29",
+    "e30",
+    "e31",
+    "e32",
+    "e33",
+    "e34",
+    "e35",
+    "e36",
+    "e37",
+    "e38",
+    "e39",
+    "e40",
+    "e41",
+    "e42",
+    "e43",
+    "e44",
+    "e45",
+    "e46",
+    "e47",
+    "e48",
+    "e49",
+    "e50",
+    "e51",
+    "e52",
+    "e53",
+    "e54",
+    "e55",
+    "e56",
+    "e57",
+    "e58",
+    "e59",
+    "e60",
+    "e61",
+    "e62",
+    "e63"
+  ],
+  "budget": 8,
+  "chosen": {
+    "params": {
+      "iterations": 100,
+      "depth": 8,
+      "learning_rate": 0.08143869617865095,
+      "l2_leaf_reg": 3.0,
+      "random_strength": 0.5
+    },
+    "trees": 100
+  },
+  "trials": [
+    {
+      "params": {
+        "iterations": 3,
+        "depth": 8,
+        "learning_rate": 0.01894940060465219,
+        "l2_leaf_reg": 3.0,
+        "random_strength": 2.0
+      },
+      "trees": 3,
+      "val_ap": 0.0015547741335021343,
+      "seconds": 11.0
+    },
+    {
+      "params": {
+        "iterations": 3,
+        "depth": 8,
+        "learning_rate": 0.004455455831700126,
+        "l2_leaf_reg": 3.0,
+        "random_strength": 2.0
+      },
+      "trees": 3,
+      "val_ap": 0.0015516524936467465,
+      "seconds": 7.3
+    },
+    {
+      "params": {
+        "iterations": 100,
+        "depth": 8,
+        "learning_rate": 0.08143869617865095,
+        "l2_leaf_reg": 3.0,
+        "random_strength": 0.5
+      },
+      "trees": 100,
+      "val_ap": 0.2188032869001717,
+      "seconds": 41.1
+    },
+    {
+      "params": {
+        "iterations": 300,
+        "depth": 6,
+        "learning_rate": 0.014237148411161289,
+        "l2_leaf_reg": 1.0,
+        "random_strength": 2.0
+      },
+      "trees": 300,
+      "val_ap": 0.08165693984736529,
+      "seconds": 187.4
+    },
+    {
+      "params": {
+        "iterations": 100,
+        "depth": 6,
+        "learning_rate": 0.09500869500743371,
+        "l2_leaf_reg": 3.0,
+        "random_strength": 1.0
+      },
+      "trees": 100,
+      "val_ap": 0.1690324674628219,
+      "seconds": 44.0
+    },
+    {
+      "params": {
+        "iterations": 30,
+        "depth": 4,
+        "learning_rate": 0.03080585701770853,
+        "l2_leaf_reg": 10.0,
+        "random_strength": 0.5
+      },
+      "trees": 30,
+      "val_ap": 0.004011143087340021,
+      "seconds": 16.3
+    },
+    {
+      "params": {
+        "iterations": 300,
+        "depth": 8,
+        "learning_rate": 0.04258135464939163,
+        "l2_leaf_reg": 1.0,
+        "random_strength": 2.0
+      },
+      "trees": 300,
+      "val_ap": 0.06472607225440435,
+      "seconds": 300.9
+    },
+    {
+      "params": {
+        "iterations": 100,
+        "depth": 6,
+        "learning_rate": 0.17684218254610834,
+        "l2_leaf_reg": 3.0,
+        "random_strength": 2.0
+      },
+      "trees": 100,
+      "val_ap": 0.20020836624222269,
+      "seconds": 45.8
+    }
+  ],
+  "cohorts": {
+    "train": {
+      "rows": 1000000,
+      "frauds": 24924,
+      "id_sha": "f82901f9f6f37dc8"
+    },
+    "val": {
+      "rows": 500000,
+      "frauds": 415,
+      "id_sha": "18a441d442071179"
+    },
+    "test100k": {
+      "rows": 100000,
+      "frauds": 112,
+      "id_sha": "6f4c13c9765df4b3"
+    },
+    "test_full": {
+      "rows": 2442795,
+      "frauds": 2724,
+      "id_sha": "aaa9fb34a6a63301"
+    }
+  },
+  "val": {
+    "ap": 0.2188032869001717,
+    "roc_auc": 0.9861923661699451,
+    "alert_budget": 500,
+    "fraud_caught": 141,
+    "fraud_total": 415
+  },
+  "test": {
+    "ap": 0.19032955211803268,
+    "roc_auc": 0.983942283214343,
+    "alert_budget": 100,
+    "fraud_caught": 33,
+    "fraud_total": 112
+  },
+  "test_full": {
+    "ap": 0.28255360463421214,
+    "roc_auc": 0.9836800509351347,
+    "alert_budget": 2442,
+    "fraud_caught": 933,
+    "fraud_total": 2724
+  },
+  "seed": 42,
+  "seconds": 715.4
+}

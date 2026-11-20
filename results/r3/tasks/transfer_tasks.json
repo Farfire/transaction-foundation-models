@@ -1,0 +1,182 @@
+{
+  "cohorts": {
+    "train": 35000,
+    "val": 25000,
+    "test": 100000
+  },
+  "classes": 109,
+  "merchant_to_mcc": {
+    "merchants": 100343,
+    "merchants_with_one_mcc": 99689,
+    "max_mccs_per_merchant": 2,
+    "note": "full IBM file, raw Merchant Name"
+  },
+  "categorisation": {
+    "majority": {
+      "accuracy": 0.11964,
+      "macro_f1": 0.0019606564233129982,
+      "rare_accuracy": 0.0,
+      "rare_rows": 7870
+    },
+    "merchant_id_lookup": {
+      "coverage": 0.99518,
+      "accuracy_on_seen": 0.9996181595289294,
+      "accuracy_all_unseen_wrong": 0.9948
+    },
+    "client_habit": {
+      "accuracy": 0.2241,
+      "macro_f1": 0.03648232510392648,
+      "rare_accuracy": 0.0067344345616264295,
+      "rare_rows": 7870
+    },
+    "user16_target_nomcc": {
+      "accuracy": 0.22353,
+      "macro_f1": 0.026520595723956094,
+      "rare_accuracy": 0.0010165184243964421,
+      "rare_rows": 7870,
+      "C": 0.1
+    },
+    "fm_causal_nomcc_user16_target": {
+      "accuracy": 0.2541,
+      "macro_f1": 0.05741748321274039,
+      "rare_accuracy": 0.030749682337992378,
+      "rare_rows": 7870,
+      "C": 0.1
+    },
+    "fm_pragma_mask_nomcc_nomerch_user16_target": {
+      "accuracy": 0.30801,
+      "macro_f1": 0.07282402913431381,
+      "rare_accuracy": 0.04866581956797967,
+      "rare_rows": 7870,
+      "C": 0.1
+    },
+    "fm_pragma_mask_nomcc_user16_target": {
+      "accuracy": 0.71811,
+      "macro_f1": 0.2998635322930584,
+      "rare_accuracy": 0.3374841168996188,
+      "rare_rows": 7870,
+      "C": 0.1
+    }
+  },
+  "recommendation": {
+    "popularity": {
+      "hr@1": 0.11964,
+      "hr@5": 0.46105,
+      "hr@10": 0.68349,
+      "ndcg@10": 0.36382592337206704
+    },
+    "client_habit": {
+      "hr@1": 0.22378,
+      "hr@5": 0.54719,
+      "hr@10": 0.73471,
+      "ndcg@10": 0.45205582557498264
+    },
+    "user16_history": {
+      "hr@1": 0.20543,
+      "hr@5": 0.54302,
+      "hr@10": 0.728,
+      "ndcg@10": 0.4388552645710719,
+      "C": 0.1
+    },
+    "user16_history_plus_habit": {
+      "hr@1": 0.22544,
+      "hr@5": 0.58383,
+      "hr@10": 0.75146,
+      "ndcg@10": 0.4653412280773872
+    },
+    "fm_pragma_mask_next_user16_target": {
+      "hr@1": 0.24664,
+      "hr@5": 0.57981,
+      "hr@10": 0.75343,
+      "ndcg@10": 0.4750674257879587,
+      "C": 0.01
+    },
+    "fm_pragma_mask_next_user16_target_plus_habit": {
+      "hr@1": 0.25036,
+      "hr@5": 0.5972,
+      "hr@10": 0.76676,
+      "ndcg@10": 0.4850820945510307
+    }
+  },
+  "segmentation": {
+    "rfm": {
+      "clients": 1523,
+      "ari_A_vs_B": 0.5850078969554916,
+      "ari_A_centroids_on_B": 0.7935456297103628,
+      "eta2_next_half_spend": 0.588795565589368,
+      "eta2_next_half_fraud": 0.001972360887552522
+    },
+    "user16_target": {
+      "clients": 1523,
+      "ari_A_vs_B": 0.18556760613471787,
+      "ari_A_centroids_on_B": 0.1975324475965002,
+      "eta2_next_half_spend": 0.03010824848210415,
+      "eta2_next_half_fraud": 0.0035089272839149135
+    },
+    "user16_target_rfm_same_clients": {
+      "clients": 1523,
+      "ari_A_vs_B": 0.5850078969554916,
+      "ari_A_centroids_on_B": 0.7935456297103628,
+      "eta2_next_half_spend": 0.588795565589368,
+      "eta2_next_half_fraud": 0.001972360887552522
+    },
+    "fm_causal_user16_target": {
+      "clients": 1523,
+      "ari_A_vs_B": 0.427372044094787,
+      "ari_A_centroids_on_B": 0.45464772035360196,
+      "eta2_next_half_spend": 0.06254424302790564,
+      "eta2_next_half_fraud": 0.007999959944787685
+    },
+    "fm_causal_user16_target_rfm_same_clients": {
+      "clients": 1523,
+      "ari_A_vs_B": 0.5850078969554916,
+      "ari_A_centroids_on_B": 0.7935456297103628,
+      "eta2_next_half_spend": 0.588795565589368,
+      "eta2_next_half_fraud": 0.001972360887552522
+    },
+    "fm_mlm_event_user16_target": {
+      "clients": 1523,
+      "ari_A_vs_B": 0.43204704672465577,
+      "ari_A_centroids_on_B": 0.4815435064263671,
+      "eta2_next_half_spend": 0.04633622837450339,
+      "eta2_next_half_fraud": 0.009595027766070395
+    },
+    "fm_mlm_event_user16_target_rfm_same_clients": {
+      "clients": 1523,
+      "ari_A_vs_B": 0.5850078969554916,
+      "ari_A_centroids_on_B": 0.7935456297103628,
+      "eta2_next_half_spend": 0.588795565589368,
+      "eta2_next_half_fraud": 0.001972360887552522
+    },
+    "fm_mlm_field_user16_target": {
+      "clients": 1523,
+      "ari_A_vs_B": 0.6733374772230197,
+      "ari_A_centroids_on_B": 0.7786459508163988,
+      "eta2_next_half_spend": 0.033856585087077215,
+      "eta2_next_half_fraud": 0.0104780275514959
+    },
+    "fm_mlm_field_user16_target_rfm_same_clients": {
+      "clients": 1523,
+      "ari_A_vs_B": 0.5850078969554916,
+      "ari_A_centroids_on_B": 0.7935456297103628,
+      "eta2_next_half_spend": 0.588795565589368,
+      "eta2_next_half_fraud": 0.001972360887552522
+    },
+    "fm_pragma_mask_user16_target": {
+      "clients": 1523,
+      "ari_A_vs_B": 0.6085068162179121,
+      "ari_A_centroids_on_B": 0.7125106043445529,
+      "eta2_next_half_spend": 0.05354931883505188,
+      "eta2_next_half_fraud": 0.008041947553545752
+    },
+    "fm_pragma_mask_user16_target_rfm_same_clients": {
+      "clients": 1523,
+      "ari_A_vs_B": 0.5850078969554916,
+      "ari_A_centroids_on_B": 0.7935456297103628,
+      "eta2_next_half_spend": 0.588795565589368,
+      "eta2_next_half_fraud": 0.001972360887552522
+    },
+    "split_date": "2019-06-27",
+    "missing_label": "no external client label in the IBM card file; the Kaggle release (ealtman2019/credit-card-transactions) ships sd254_users.csv (age, income, FICO) which would give a supervised check"
+  }
+}

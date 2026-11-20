@@ -1,0 +1,31 @@
+{
+  "tag": "user16_history",
+  "args": {
+    "context": "user",
+    "length": 16,
+    "window": 0,
+    "mode": "history",
+    "cohort": "pilot",
+    "batch": 128,
+    "nomcc": false
+  },
+  "device": "mps",
+  "splits": {
+    "train": {
+      "rows": 35000,
+      "mean_events": 15.9904,
+      "seconds": 389.8
+    },
+    "val": {
+      "rows": 25000,
+      "mean_events": 15.9988,
+      "seconds": 474.3
+    },
+    "test": {
+      "rows": 100000,
+      "mean_events": 15.97982,
+      "seconds": 642.6
+    }
+  },
+  "seconds": 1509.9
+}

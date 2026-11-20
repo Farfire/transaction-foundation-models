@@ -1,0 +1,173 @@
+{
+  "name": "F_T0_tokens_cat_native",
+  "model": "cat",
+  "categories": "native",
+  "columns": [
+    "t_amount_bin",
+    "t_merchant_hash",
+    "t_industry",
+    "t_mcc",
+    "t_hour",
+    "t_weekday",
+    "t_month",
+    "t_card",
+    "t_chip",
+    "t_zip3",
+    "t_state",
+    "t_user"
+  ],
+  "budget": 8,
+  "chosen": {
+    "params": {
+      "iterations": 100,
+      "depth": 8,
+      "learning_rate": 0.08143869617865095,
+      "l2_leaf_reg": 3.0,
+      "random_strength": 0.5
+    },
+    "trees": 100
+  },
+  "trials": [
+    {
+      "params": {
+        "iterations": 3,
+        "depth": 8,
+        "learning_rate": 0.01894940060465219,
+        "l2_leaf_reg": 3.0,
+        "random_strength": 2.0
+      },
+      "trees": 3,
+      "val_ap": 0.0008887878337152765,
+      "seconds": 4.5
+    },
+    {
+      "params": {
+        "iterations": 3,
+        "depth": 8,
+        "learning_rate": 0.004455455831700126,
+        "l2_leaf_reg": 3.0,
+        "random_strength": 2.0
+      },
+      "trees": 3,
+      "val_ap": 0.0009110325455427293,
+      "seconds": 4.6
+    },
+    {
+      "params": {
+        "iterations": 100,
+        "depth": 8,
+        "learning_rate": 0.08143869617865095,
+        "l2_leaf_reg": 3.0,
+        "random_strength": 0.5
+      },
+      "trees": 100,
+      "val_ap": 0.2319439689262867,
+      "seconds": 29.1
+    },
+    {
+      "params": {
+        "iterations": 300,
+        "depth": 6,
+        "learning_rate": 0.014237148411161289,
+        "l2_leaf_reg": 1.0,
+        "random_strength": 2.0
+      },
+      "trees": 300,
+      "val_ap": 0.08628132083666676,
+      "seconds": 185.1
+    },
+    {
+      "params": {
+        "iterations": 100,
+        "depth": 6,
+        "learning_rate": 0.09500869500743371,
+        "l2_leaf_reg": 3.0,
+        "random_strength": 1.0
+      },
+      "trees": 100,
+      "val_ap": 0.20713652490339685,
+      "seconds": 24.7
+    },
+    {
+      "params": {
+        "iterations": 30,
+        "depth": 4,
+        "learning_rate": 0.03080585701770853,
+        "l2_leaf_reg": 10.0,
+        "random_strength": 0.5
+      },
+      "trees": 30,
+      "val_ap": 0.0010305786784704704,
+      "seconds": 8.9
+    },
+    {
+      "params": {
+        "iterations": 300,
+        "depth": 8,
+        "learning_rate": 0.04258135464939163,
+        "l2_leaf_reg": 1.0,
+        "random_strength": 2.0
+      },
+      "trees": 300,
+      "val_ap": 0.0646039490280079,
+      "seconds": 259.2
+    },
+    {
+      "params": {
+        "iterations": 100,
+        "depth": 6,
+        "learning_rate": 0.17684218254610834,
+        "l2_leaf_reg": 3.0,
+        "random_strength": 2.0
+      },
+      "trees": 100,
+      "val_ap": 0.14800702492439538,
+      "seconds": 26.9
+    }
+  ],
+  "cohorts": {
+    "train": {
+      "rows": 1000000,
+      "frauds": 24924,
+      "id_sha": "f82901f9f6f37dc8"
+    },
+    "val": {
+      "rows": 500000,
+      "frauds": 415,
+      "id_sha": "18a441d442071179"
+    },
+    "test100k": {
+      "rows": 100000,
+      "frauds": 112,
+      "id_sha": "6f4c13c9765df4b3"
+    },
+    "test_full": {
+      "rows": 2442795,
+      "frauds": 2724,
+      "id_sha": "aaa9fb34a6a63301"
+    }
+  },
+  "val": {
+    "ap": 0.2319439689262867,
+    "roc_auc": 0.9839455977376885,
+    "alert_budget": 500,
+    "fraud_caught": 148,
+    "fraud_total": 415
+  },
+  "test": {
+    "ap": 0.21116177977213252,
+    "roc_auc": 0.9808666510062699,
+    "alert_budget": 100,
+    "fraud_caught": 34,
+    "fraud_total": 112
+  },
+  "test_full": {
+    "ap": 0.30530361176933196,
+    "roc_auc": 0.981101615952172,
+    "alert_budget": 2442,
+    "fraud_caught": 936,
+    "fraud_total": 2724
+  },
+  "seed": 42,
+  "seconds": 565.8
+}

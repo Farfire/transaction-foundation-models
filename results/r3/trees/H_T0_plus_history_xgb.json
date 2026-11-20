@@ -1,0 +1,118 @@
+{
+  "name": "H_T0_plus_history_xgb",
+  "model": "xgb",
+  "categories": "ordinal",
+  "columns": [
+    "t_amount_bin",
+    "t_merchant_hash",
+    "t_industry",
+    "t_mcc",
+    "t_hour",
+    "t_weekday",
+    "t_month",
+    "t_card",
+    "t_chip",
+    "t_zip3",
+    "t_state",
+    "t_user",
+    "card_n1h",
+    "card_n24h",
+    "card_n7d",
+    "card_n30d",
+    "card_gap",
+    "card_amt30",
+    "user_n1h",
+    "user_n24h",
+    "user_n7d",
+    "user_n30d",
+    "user_gap",
+    "user_amt30",
+    "merchant_n1h",
+    "merchant_n24h",
+    "merchant_n7d",
+    "merchant_n30d",
+    "merchant_gap",
+    "merchant_amt30",
+    "familiarity",
+    "merchant_rate",
+    "merchant_history",
+    "sector_rate",
+    "sector_history",
+    "clock_rate",
+    "clock_history"
+  ],
+  "budget": 1,
+  "chosen": {
+    "params": {
+      "n_estimators": 100,
+      "max_depth": 4,
+      "learning_rate": 0.021299910226192504,
+      "min_child_weight": 5.0,
+      "subsample": 0.6617157968270191,
+      "colsample_bytree": 0.8415244766212273,
+      "reg_lambda": 0.1
+    },
+    "trees": 100
+  },
+  "trials": [
+    {
+      "params": {
+        "n_estimators": 100,
+        "max_depth": 4,
+        "learning_rate": 0.021299910226192504,
+        "min_child_weight": 5.0,
+        "subsample": 0.6617157968270191,
+        "colsample_bytree": 0.8415244766212273,
+        "reg_lambda": 0.1
+      },
+      "trees": 100,
+      "val_ap": 0.10703327334337052,
+      "seconds": 7.7
+    }
+  ],
+  "cohorts": {
+    "train": {
+      "rows": 1000000,
+      "frauds": 24924,
+      "id_sha": "f82901f9f6f37dc8"
+    },
+    "val": {
+      "rows": 500000,
+      "frauds": 415,
+      "id_sha": "18a441d442071179"
+    },
+    "test100k": {
+      "rows": 100000,
+      "frauds": 112,
+      "id_sha": "6f4c13c9765df4b3"
+    },
+    "test_full": {
+      "rows": 2442795,
+      "frauds": 2724,
+      "id_sha": "aaa9fb34a6a63301"
+    }
+  },
+  "val": {
+    "ap": 0.10703327334337052,
+    "roc_auc": 0.9883016325236694,
+    "alert_budget": 500,
+    "fraud_caught": 70,
+    "fraud_total": 415
+  },
+  "test": {
+    "ap": 0.09693004425156028,
+    "roc_auc": 0.985363830704675,
+    "alert_budget": 100,
+    "fraud_caught": 13,
+    "fraud_total": 112
+  },
+  "test_full": {
+    "ap": 0.1267663713574625,
+    "roc_auc": 0.9858565685702395,
+    "alert_budget": 2442,
+    "fraud_caught": 462,
+    "fraud_total": 2724
+  },
+  "seed": 42,
+  "seconds": 17.7
+}

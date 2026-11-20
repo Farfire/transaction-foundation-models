@@ -1,0 +1,33 @@
+{
+  "causal": {
+    "parameters": 6152448,
+    "seq_per_s": 530.7
+  },
+  "gru": {
+    "parameters": 6094080,
+    "seq_per_s": 10523.7
+  },
+  "gemma_local": {
+    "parameters": 6152448,
+    "seq_per_s": 532.6
+  },
+  "lfm_conv": {
+    "parameters": 6285056,
+    "seq_per_s": 547.7
+  },
+  "pragma_hier": {
+    "parameters": 6420992,
+    "seq_per_s": 999.7
+  },
+  "pragma_mask": {
+    "parameters": 6156032,
+    "seq_per_s": 518.7
+  },
+  "nvidia_llama_29m_fp16": {
+    "parameters": 28954112,
+    "seq_per_s": 195.4
+  },
+  "device": "mps",
+  "sequences": 4096,
+  "events_per_sequence": 17
+}

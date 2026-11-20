@@ -1,0 +1,30 @@
+{
+  "tag": "merchant4_target",
+  "args": {
+    "context": "merchant",
+    "length": 4,
+    "window": 0,
+    "mode": "target",
+    "cohort": "pilot",
+    "batch": 128
+  },
+  "device": "mps",
+  "splits": {
+    "train": {
+      "rows": 35000,
+      "mean_events": 3.958942857142857,
+      "seconds": 72.9
+    },
+    "val": {
+      "rows": 25000,
+      "mean_events": 3.98324,
+      "seconds": 42.4
+    },
+    "test": {
+      "rows": 100000,
+      "mean_events": 3.98314,
+      "seconds": 296.8
+    }
+  },
+  "seconds": 412.5
+}

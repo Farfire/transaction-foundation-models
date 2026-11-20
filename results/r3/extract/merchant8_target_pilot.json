@@ -1,0 +1,30 @@
+{
+  "tag": "merchant8_target",
+  "args": {
+    "context": "merchant",
+    "length": 8,
+    "window": 0,
+    "mode": "target",
+    "cohort": "pilot",
+    "batch": 128
+  },
+  "device": "mps",
+  "splits": {
+    "train": {
+      "rows": 35000,
+      "mean_events": 7.8798571428571424,
+      "seconds": 192.3
+    },
+    "val": {
+      "rows": 25000,
+      "mean_events": 7.94828,
+      "seconds": 142.7
+    },
+    "test": {
+      "rows": 100000,
+      "mean_events": 7.94865,
+      "seconds": 776.0
+    }
+  },
+  "seconds": 1111.3
+}

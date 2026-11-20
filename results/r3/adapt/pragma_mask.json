@@ -1,0 +1,88 @@
+{
+  "model": "pragma_mask",
+  "seed": 42,
+  "frozen": {
+    "logistic_probe": {
+      "C": 1,
+      "val": {
+        "ap": 0.06839716228388883,
+        "roc_auc": 0.9550240575342666,
+        "alert_budget": 25,
+        "fraud_caught": 3,
+        "fraud_total": 22
+      },
+      "test": {
+        "ap": 0.05053071024330678,
+        "roc_auc": 0.96850615546555,
+        "alert_budget": 100,
+        "fraud_caught": 9,
+        "fraud_total": 112
+      }
+    },
+    "linear_svm": {
+      "C": 0.001,
+      "val": {
+        "ap": 0.18771343940534585,
+        "roc_auc": 0.9759279074676624,
+        "alert_budget": 25,
+        "fraud_caught": 5,
+        "fraud_total": 22
+      },
+      "test": {
+        "ap": 0.11402811692142517,
+        "roc_auc": 0.9859863582927164,
+        "alert_budget": 100,
+        "fraud_caught": 13,
+        "fraud_total": 112
+      }
+    },
+    "rbf_svm_nystroem": {
+      "gamma": 0.001953125,
+      "C": 0.1,
+      "val": {
+        "ap": 0.16473380766821447,
+        "roc_auc": 0.9852561162914273,
+        "alert_budget": 25,
+        "fraud_caught": 7,
+        "fraud_total": 22
+      },
+      "test": {
+        "ap": 0.13916723094022146,
+        "roc_auc": 0.992313980944372,
+        "alert_budget": 100,
+        "fraud_caught": 23,
+        "fraud_total": 112
+      }
+    }
+  },
+  "lora": {
+    "trainable_parameters": 150017,
+    "log": [
+      {
+        "rows_seen": 17536,
+        "val_ap": 0.42751077210637034,
+        "seconds": 337.4
+      },
+      {
+        "rows_seen": 35000,
+        "val_ap": 0.1982640105966104,
+        "seconds": 673.8
+      }
+    ],
+    "val": {
+      "ap": 0.42751077210637034,
+      "roc_auc": 0.9920803033942597,
+      "alert_budget": 25,
+      "fraud_caught": 11,
+      "fraud_total": 22
+    },
+    "test": {
+      "ap": 0.21307511105611132,
+      "roc_auc": 0.9899780611427657,
+      "alert_budget": 100,
+      "fraud_caught": 30,
+      "fraud_total": 112
+    },
+    "seconds": 1060.5
+  }
+}

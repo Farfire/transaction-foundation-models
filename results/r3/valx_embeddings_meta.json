@@ -1,0 +1,7 @@
+{
+  "device": "mps",
+  "dtype": "torch.float16",
+  "parameters": 28954112,
+  "runtime_s": 335.88,
+  "checkpoint_sha256": "71c5899c2ab0146c209207d67efc65dda882f4966ae09877b2580c14bcb62cbe"
+}

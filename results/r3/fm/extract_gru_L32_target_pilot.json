@@ -1,0 +1,26 @@
+{
+  "user_train": {
+    "rows": 35000,
+    "seconds": 8.9
+  },
+  "user_val": {
+    "rows": 25000,
+    "seconds": 5.3
+  },
+  "user_test": {
+    "rows": 100000,
+    "seconds": 20.8
+  },
+  "merchant_train": {
+    "rows": 35000,
+    "seconds": 7.3
+  },
+  "merchant_val": {
+    "rows": 25000,
+    "seconds": 6.0
+  },
+  "merchant_test": {
+    "rows": 100000,
+    "seconds": 20.8
+  }
+}

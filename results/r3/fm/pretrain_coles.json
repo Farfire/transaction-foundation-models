@@ -1,0 +1,100 @@
+{
+  "variant": "coles",
+  "config": {
+    "objective": "coles",
+    "typed": false,
+    "time": false,
+    "arch": "gru",
+    "layers": [
+      "attn",
+      "attn",
+      "attn",
+      "attn"
+    ],
+    "mask": [
+      0,
+      0,
+      0
+    ],
+    "d": 256,
+    "heads": 4,
+    "kv": 2,
+    "ffn": 704,
+    "window": 26
+  },
+  "parameters": 6094080,
+  "steps": 1200,
+  "batch": 64,
+  "events_per_window": 17,
+  "corpus": "IBM events before 2017-05-14, windows 50/50 client/merchant",
+  "seed": 42,
+  "device": "mps",
+  "seconds": 209.3,
+  "log": [
+    {
+      "step": 0,
+      "loss": 1.5823581218719482,
+      "seconds": 2.6
+    },
+    {
+      "step": 100,
+      "loss": 0.09897688031196594,
+      "seconds": 28.3
+    },
+    {
+      "step": 200,
+      "loss": 0.11515964567661285,
+      "seconds": 47.7
+    },
+    {
+      "step": 300,
+      "loss": 0.11096326261758804,
+      "seconds": 65.7
+    },
+    {
+      "step": 400,
+      "loss": 0.06543110311031342,
+      "seconds": 83.1
+    },
+    {
+      "step": 500,
+      "loss": 0.04817861318588257,
+      "seconds": 99.2
+    },
+    {
+      "step": 600,
+      "loss": 0.043177634477615356,
+      "seconds": 114.4
+    },
+    {
+      "step": 700,
+      "loss": 0.054445941001176834,
+      "seconds": 129.8
+    },
+    {
+      "step": 800,
+      "loss": 0.047164227813482285,
+      "seconds": 145.4
+    },
+    {
+      "step": 900,
+      "loss": 0.031107652932405472,
+      "seconds": 161.5
+    },
+    {
+      "step": 1000,
+      "loss": 0.09400102496147156,
+      "seconds": 177.1
+    },
+    {
+      "step": 1100,
+      "loss": 0.04194885492324829,
+      "seconds": 193.4
+    },
+    {
+      "step": 1199,
+      "loss": 0.03177965432405472,
+      "seconds": 209.1
+    }
+  ]
+}

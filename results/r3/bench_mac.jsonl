@@ -1,0 +1,3 @@
+{"run": 1, "device": "mps", "name": "arm", "train_s_per_step_b64": 0.07912604270999964, "train_s_per_step_b256": 0.6794472687500002, "infer_seq_per_s": 34376.48429424748, "xgb_cpu_s": 7.120999500000153}
+{"run": 2, "device": "mps", "name": "arm", "train_s_per_step_b64": 0.0844830474999992, "train_s_per_step_b256": 0.6828148418749993, "infer_seq_per_s": 35253.44735907554, "xgb_cpu_s": 6.857056416999967}
+{"run": 3, "device": "mps", "name": "arm", "train_s_per_step_b64": 0.08624733666500106, "train_s_per_step_b256": 0.6679395516649993, "infer_seq_per_s": 33204.960680077995, "xgb_cpu_s": 7.835027416999765}

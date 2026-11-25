@@ -1,0 +1,6 @@
+{"run": 1, "device": "cuda", "name": "Tesla T4", "train_s_per_step_b64": 0.0514, "train_s_per_step_b256": 0.2111, "infer_seq_per_s": 61466, "xgb_cpu_s": 58.51, "xgb_cuda_s": 12.35}
+{"run": 2, "device": "cuda", "name": "Tesla T4", "train_s_per_step_b64": 0.0570, "train_s_per_step_b256": 0.2463, "infer_seq_per_s": 49718, "xgb_cpu_s": 58.26, "xgb_cuda_s": 12.16}
+{"run": 3, "device": "cuda", "name": "Tesla T4", "train_s_per_step_b64": 0.0627, "train_s_per_step_b256": 0.2490, "infer_seq_per_s": 53672, "xgb_cpu_s": 58.02, "xgb_cuda_s": 12.06}
+{"run": 1, "device": "cuda", "name": "NVIDIA L4", "train_s_per_step_b64": 0.0284, "train_s_per_step_b256": 0.1073, "infer_seq_per_s": 290324, "xgb_cpu_s": 12.21, "xgb_cuda_s": 3.43}
+{"run": 2, "device": "cuda", "name": "NVIDIA L4", "train_s_per_step_b64": 0.0287, "train_s_per_step_b256": 0.1087, "infer_seq_per_s": 291760, "xgb_cpu_s": 12.09, "xgb_cuda_s": 3.26}
+{"run": 3, "device": "cuda", "name": "NVIDIA L4", "train_s_per_step_b64": 0.0290, "train_s_per_step_b256": 0.1101, "infer_seq_per_s": 290818, "xgb_cpu_s": 12.05, "xgb_cuda_s": 3.25}

@@ -1,0 +1,152 @@
+{
+ "label_not_in_tokens": {
+  "fields": [
+   "User",
+   "Card",
+   "Year",
+   "Month",
+   "Day",
+   "Time",
+   "Amount",
+   "Use Chip",
+   "Merchant Name",
+   "Merchant State",
+   "Zip",
+   "MCC"
+  ],
+  "ok": true
+ },
+ "test_digests": {
+  "100k": "6f4c13c9765df4b3",
+  "2.44M": "aaa9fb34a6a63301",
+  "ok": true
+ },
+ "disjoint_ids": {
+  "ok": true
+ },
+ "time_order": {
+  "fit_max_minute": 25331038,
+  "cut": 25331040,
+  "val_range": [
+   25331042,
+   25655039
+  ],
+  "test_min_minute": 25655040,
+  "test_start": 25655040,
+  "ok": 1
+ },
+ "test_rows_are_all_post_cutoff_rows": {
+  "ok": true
+ },
+ "pretraining_corpus": {
+  "last_event_minute": 25331038,
+  "fit_cutoff": 25331040,
+  "early_stop_windows": [
+   25331042,
+   25655039
+  ],
+  "windows": {
+   "user": 20857038,
+   "merchant": 20225868
+  },
+  "ok": true
+ },
+ "history_strictly_earlier_same_entity": {
+  "train_user": true,
+  "train_merchant": true,
+  "val_user": true,
+  "val_merchant": true,
+  "test_user": true,
+  "test_merchant": true,
+  "ok": true
+ },
+ "counts": {
+  "train": [
+   1424357,
+   1902
+  ],
+  "val": [
+   1061625,
+   1526
+  ],
+  "test": [
+   2442795,
+   2724
+  ]
+ },
+ "group_5_0": {
+  "users": [
+   1437,
+   160,
+   400
+  ],
+  "rows": {
+   "train": 1500000,
+   "val": 1000000,
+   "test": 4857209
+  },
+  "pretrain_has_test_users": false,
+  "shared_merchants_test_vs_train": 0.9464968462341233,
+  "ok": true
+ },
+ "rolling_2010": {
+  "train": [
+   1120713,
+   1073
+  ],
+  "val": [
+   234721,
+   67
+  ],
+  "test": [
+   1491225,
+   3835
+  ],
+  "touches_official_test_ids": false
+ },
+ "rolling_2013": {
+  "train": [
+   1340584,
+   1333
+  ],
+  "val": [
+   270245,
+   0
+  ],
+  "test": [
+   1650917,
+   2018
+  ],
+  "touches_official_test_ids": false
+ },
+ "rolling_2016": {
+  "train": [
+   1414657,
+   2286
+  ],
+  "val": [
+   286714,
+   995
+  ],
+  "test": [
+   1708924,
+   3579
+  ],
+  "touches_official_test_ids": false
+ },
+ "rolling_2019": {
+  "train": [
+   1433509,
+   1962
+  ],
+  "val": [
+   288106,
+   529
+  ],
+  "test": [
+   1723938,
+   2087
+  ],
+  "touches_official_test_ids": true
+ }
+}

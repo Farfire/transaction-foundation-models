@@ -1,6 +1,6 @@
 # 09. Causal transformer vs GRU
 
-**Dates:** Nov 27, 2026 (Colab L4) · **Status:** **kept: current best model (0.946 AP)**
+**Dates:** Nov 27, 2026 (Colab L4) · **Status:** **kept: current best model (0.946 AP; 3-seed mean 0.948 ± 0.002, Nov 28)**
 
 ## What was tested
 The small transformer of approach 04, now pretrained 20k steps and fine-tuned end to end, against the same-size GRU, with identical windows, batch and fine-tuning.

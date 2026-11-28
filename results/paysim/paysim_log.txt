@@ -1,0 +1,93 @@
+{"t": "10:50:03", "msg": "split", "split": "window:2016:24", "train": 3364326, "val": 286714, "test": 1708924, "train_frauds": 3962, "val_frauds": 995, "test_frauds": 3579, "pretrain_events": 16885849}
+{"t": "10:50:08", "msg": "data ready", "device": "cuda", "split": "window:2016:24", "train": 3364326, "val": 286714, "test": 1708924, "train_frauds": 3962, "val_frauds": 995, "test_frauds": 3579}
+[W1128 10:50:17.638684281 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1845493760 bytes (free: 744226816, total: 15637086208).
+[W1128 10:50:17.735493609 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1845493760 bytes (free: 746323968, total: 15637086208).
+Traceback (most recent call last):
+  File "/content/r3_colab_train.py", line 435, in <module>
+    main()
+    ~~~~^^
+  File "/content/r3_colab_train.py", line 426, in main
+    pretrain(D, name, spec, steps, A.batch)
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/r3_colab_train.py", line 269, in pretrain
+    loss.backward()
+    ~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/_tensor.py", line 623, in backward
+    torch.autograd.backward(
+    ~~~~~~~~~~~~~~~~~~~~~~~^
+        self, gradient, retain_graph, create_graph, inputs=inputs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/torch/autograd/__init__.py", line 395, in backward
+    _engine_run_backward(
+    ~~~~~~~~~~~~~~~~~~~~^
+        tensors,
+        ^^^^^^^^
+    ...<5 lines>...
+        accumulate_grad=True,
+        ^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/dist-packages/torch/autograd/graph.py", line 1072, in _engine_run_backward
+    return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        t_outputs, *args, **kwargs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )  # Calls into the C++ engine to run the backward pass
+    ^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.72 GiB. GPU 0 has a total capacity of 14.56 GiB of which 711.75 MiB is free. Process 1298 has 4.04 GiB memory in use. Including non-PyTorch memory, this process has 5.78 GiB memory in use. Process 1299 has 4.04 GiB memory in use. Of the allocated memory 3.80 GiB is allocated by PyTorch, and 1.84 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+{
+ "rows": 6362620,
+ "frauds": 8213,
+ "fraud_rate": 0.001290820448180152,
+ "steps": 743,
+ "fraud_by_type": {
+  "CASH_OUT": 4116,
+  "TRANSFER": 4097
+ },
+ "rows_by_type": {
+  "CASH_OUT": 2237500,
+  "PAYMENT": 2151495,
+  "CASH_IN": 1399284,
+  "TRANSFER": 532909,
+  "DEBIT": 41432
+ },
+ "isFlaggedFraud": {
+  "flagged": 16,
+  "flagged_and_fraud": 16,
+  "recall": 0.0019481310118105442
+ },
+ "fraud_empties_origin": 0.9817362717642761,
+ "legit_TRANSFER_CASHOUT_empties_origin": 0.9009509100729999,
+ "fraud_dest_balances_both_zero": 0.4955558261293072,
+ "legit_dest_balances_both_zero": 0.36356186602374496,
+ "orig_balance_error_nonzero": {
+  "fraud": 0.005479118470717156,
+  "legit": 0.7990747208984254
+ },
+ "origin_accounts": 6353307,
+ "origin_accounts_seen_once": 0.998536510198547,
+ "rows_whose_origin_seen_once": 0.9970749471129817,
+ "dest_accounts": 2722362,
+ "rows_whose_dest_seen_more_than_once": 0.644375430247288,
+ "merchant_dest_share": 0.3381460781879163,
+ "frauds_per_step": {
+  "mean": 11.083670715249662,
+  "rows_per_step_min": 2,
+  "rows_per_step_max": 51352
+ }
+}
+{'fit_steps': [1, 322], 'val_steps': [323, 354], 'test_steps': [355, 743], 'fit_rows': 4433703, 'val_rows': 635394, 'test_rows': 1293523, 'fit_fraud_rate': 0.0008194053593576295, 'val_fraud_rate': 0.00050677217600418, 'test_fraud_rate': 0.003291785302619281}
+/usr/local/lib/python3.13/dist-packages/xgboost/core.py:569: UserWarning: [10:52:56] WARNING: /__w/xgboost/xgboost/src/common/error_msg.cc:62: Falling back to prediction using DMatrix due to mismatched devices. This might lead to higher memory usage and slower performance. XGBoost is running on: cuda:0, while the input data is on: cpu.
+Potential solutions:
+- Use a data structure that matches the device ordinal in the booster.
+- Set the device for booster before call to inplace_predict.
+
+This warning will only be shown once.
+
+  return func(**kwargs)
+xgb_raw_with_balances {"trees": 298, "val": {"ap": 0.9125264613188835, "rows": 635394, "frauds": 322, "top_0.1pct": 300, "budget": 635}, "test": {"ap": 0.9787582663560714, "rows": 1293523, "frauds": 4258, "top_0.1pct": 1293, "budget": 1293}}
+xgb_raw_no_balances {"trees": 206, "val": {"ap": 0.3006531611642085, "rows": 635394, "frauds": 322, "top_0.1pct": 109, "budget": 635}, "test": {"ap": 0.40974542263185115, "rows": 1293523, "frauds": 4258, "top_0.1pct": 1071, "budget": 1293}}
+xgb_no_balances_plus_history {"trees": 80, "val": {"ap": 0.34031585568823886, "rows": 635394, "frauds": 322, "top_0.1pct": 126, "budget": 635}, "test": {"ap": 0.4229621814061037, "rows": 1293523, "frauds": 4258, "top_0.1pct": 913, "budget": 1293}}
+ALL_DONE

@@ -1,0 +1,148 @@
+{
+ "checks": {
+  "rows": 6362620,
+  "frauds": 8213,
+  "fraud_rate": 0.001290820448180152,
+  "steps": 743,
+  "fraud_by_type": {
+   "CASH_OUT": 4116,
+   "TRANSFER": 4097
+  },
+  "rows_by_type": {
+   "CASH_OUT": 2237500,
+   "PAYMENT": 2151495,
+   "CASH_IN": 1399284,
+   "TRANSFER": 532909,
+   "DEBIT": 41432
+  },
+  "isFlaggedFraud": {
+   "flagged": 16,
+   "flagged_and_fraud": 16,
+   "recall": 0.0019481310118105442
+  },
+  "fraud_empties_origin": 0.9817362717642761,
+  "legit_TRANSFER_CASHOUT_empties_origin": 0.9009509100729999,
+  "fraud_dest_balances_both_zero": 0.4955558261293072,
+  "legit_dest_balances_both_zero": 0.36356186602374496,
+  "orig_balance_error_nonzero": {
+   "fraud": 0.005479118470717156,
+   "legit": 0.7990747208984254
+  },
+  "origin_accounts": 6353307,
+  "origin_accounts_seen_once": 0.998536510198547,
+  "rows_whose_origin_seen_once": 0.9970749471129817,
+  "dest_accounts": 2722362,
+  "rows_whose_dest_seen_more_than_once": 0.644375430247288,
+  "merchant_dest_share": 0.3381460781879163,
+  "frauds_per_step": {
+   "mean": 11.083670715249662,
+   "rows_per_step_min": 2,
+   "rows_per_step_max": 51352
+  },
+  "split": {
+   "fit_steps": [
+    1,
+    322
+   ],
+   "val_steps": [
+    323,
+    354
+   ],
+   "test_steps": [
+    355,
+    743
+   ],
+   "fit_rows": 4433703,
+   "val_rows": 635394,
+   "test_rows": 1293523,
+   "fit_fraud_rate": 0.0008194053593576295,
+   "val_fraud_rate": 0.00050677217600418,
+   "test_fraud_rate": 0.003291785302619281
+  }
+ },
+ "models": {
+  "isFlaggedFraud_rule": {
+   "test": {
+    "ap": 0.006334811791831575
+   }
+  },
+  "xgb_raw_with_balances": {
+   "trees": 298,
+   "features": [
+    "type",
+    "amount",
+    "hour",
+    "oldbalanceOrg",
+    "newbalanceOrig",
+    "oldbalanceDest",
+    "newbalanceDest"
+   ],
+   "val": {
+    "ap": 0.9125264613188835,
+    "rows": 635394,
+    "frauds": 322,
+    "top_0.1pct": 300,
+    "budget": 635
+   },
+   "test": {
+    "ap": 0.9787582663560714,
+    "rows": 1293523,
+    "frauds": 4258,
+    "top_0.1pct": 1293,
+    "budget": 1293
+   }
+  },
+  "xgb_raw_no_balances": {
+   "trees": 206,
+   "features": [
+    "type",
+    "amount",
+    "hour"
+   ],
+   "val": {
+    "ap": 0.3006531611642085,
+    "rows": 635394,
+    "frauds": 322,
+    "top_0.1pct": 109,
+    "budget": 635
+   },
+   "test": {
+    "ap": 0.40974542263185115,
+    "rows": 1293523,
+    "frauds": 4258,
+    "top_0.1pct": 1071,
+    "budget": 1293
+   }
+  },
+  "xgb_no_balances_plus_history": {
+   "trees": 80,
+   "features": [
+    "type",
+    "amount",
+    "hour",
+    "orig_n",
+    "orig_amt",
+    "orig_mean",
+    "orig_since",
+    "dest_n",
+    "dest_amt",
+    "dest_mean",
+    "dest_since"
+   ],
+   "val": {
+    "ap": 0.34031585568823886,
+    "rows": 635394,
+    "frauds": 322,
+    "top_0.1pct": 126,
+    "budget": 635
+   },
+   "test": {
+    "ap": 0.4229621814061037,
+    "rows": 1293523,
+    "frauds": 4258,
+    "top_0.1pct": 913,
+    "budget": 1293
+   }
+  }
+ }
+}

@@ -294,3 +294,73 @@ Findings:
 - Compared self-supervised pretraining objectives (causal next-event, field and event masked modeling, contrastive CoLES, PRAGMA-style) and backbones (GRU, Llama-like transformer, Gemma-style local attention, LFM2-style convolutions, Timestral-5M).
 - Raised fraud-detection AP on the 2.44M-transaction test from **0.21 (XGBoost on fields) to 0.946** (frauds caught in the top 0.1% of alerts: 715 → 2,288 of 2,724). The steps: event-level sequence models, end-to-end fine-tuning, longer pretraining, and a causal transformer.
 - Ran the training on Colab GPUs (L4/T4), steered remotely through Google Drive.
+
+# GRU vs causal transformer: the trade-off (Nov 28)
+
+Same inputs, pretraining (next-transaction prediction) and fine-tuning; only the backbone differs.
+
+| | GRU h512 L2 | Causal transformer (Llama-like, d 256, 4 blocks) |
+|---|---|---|
+| Parameters | 6.09M | 6.15M |
+| AP 2.44M, 20k pretraining steps | 0.856 | **0.946** (1 seed) |
+| AP 2.44M, best run | 0.889 (40k steps, 3 seeds) | **0.946** |
+| Fine-tuning time (L4) | ~10 min per epoch | ~75 min per epoch (8× slower) |
+| Inference | ~20× faster (10.5k vs 531 sequences/s) | slower |
+
+- **Accuracy:** the transformer gains +0.09 AP at equal size and steps, more than any GRU size change and far above seed noise (±0.02).
+- **Cost:** 8× slower fine-tuning, 20× slower inference.
+- **Working rule:** test ideas on the GRU (cheap), then move only the winners to the transformer.
+- **Still needed:** 2 more transformer seeds (done below, Nov 28).
+
+# Nov 28, 2026: PaySim as a second fraud benchmark (Colab)
+
+Script: [scripts/r4_paysim.py](scripts/r4_paysim.py). Result: [results/paysim/paysim_result.json](results/paysim/paysim_result.json), log [paysim_log.txt](results/paysim/paysim_log.txt). Data: Kaggle `ealaxi/paysim1`, 6.36M rows, 8,213 frauds (0.13%), 743 hourly steps, downloaded on Colab only.
+
+Protocol: rows ordered by `step`, cut at the step boundaries nearest the 70% / 80% row quantiles. Fit = steps 1–322 (4.43M rows), validation = 323–354 (635k, 322 frauds), test = 355–743 (1.29M, 4,258 frauds). XGBoost (depth 8, lr 0.05), number of trees by early stopping on validation AP. Test = record.
+
+| Model | Inputs | Val AP | Test AP | Frauds in top 0.1% (1,293 alerts) |
+|---|---|---|---|---|
+| `isFlaggedFraud` rule (PaySim's own flag) | — | — | 0.006 | — |
+| XGBoost, raw columns **with** balances | type, amount, hour of day, 4 balance columns | 0.913 | **0.979** | 1,293 / 1,293 |
+| XGBoost, raw columns **without** balances | type, amount, hour of day | 0.301 | 0.410 | 1,071 |
+| XGBoost, no balances + account history | + per origin / destination account: earlier-step count, amount sum, mean, hours since last | 0.340 | 0.423 | 913 |
+
+Known issues, checked on the full file:
+- **Fraud only in TRANSFER (4,097) and CASH_OUT (4,116).** PAYMENT, CASH_IN and DEBIT (3.6M rows) never contain fraud, so `type` alone removes 57% of rows.
+- **Balance columns leak the label.** The origin balance equation (old − amount − new) breaks on 80% of legitimate rows but on only 0.5% of frauds, and 98% of frauds empty the origin account. That is why balances give 0.98 AP; the "realistic" number is 0.41.
+- **`isFlaggedFraud` is near useless**: 16 flags in 6.36M rows, all frauds, recall 0.2%.
+- **Almost no history per customer**: 99.85% of origin accounts appear once, so a per-customer sequence model (our GRU / transformer) has nothing to read. The r3 GRU was not reused for this reason; destination accounts recur (64% of rows), and their history adds only +0.01 AP.
+- **Fraud is uniform in time, legitimate volume is not**: about 11 frauds every hour, while legitimate rows per hour range from 2 to 51k. Under a chronological split the test fraud rate is 4× the fit rate (0.33% vs 0.08%), which inflates test AP over validation AP.
+
+Verdict: PaySim is **not** a better benchmark for sequence models. Its fraud signal is a simulator artefact (balance bookkeeping), and its customers have no history. It is at most a sanity check for tabular models, with balance columns removed.
+
+# Nov 28, 2026: fixed 24-month window vs 10-month rolling origin (Colab, L4)
+
+Script: [scripts/r3_colab_train.py](scripts/r3_colab_train.py) with `--split window:T:24` (new flag value), scored by [scripts/r4_window_collect.py](scripts/r4_window_collect.py). Result: [results/r4/window_summary.json](results/r4/window_summary.json). Model: GRU h512, 2 layers, d256, 20k next-event pretraining steps, end-to-end fine-tuning, seed 42.
+
+Protocol per test year T: **fine-tuning set = the 24 months before Nov 1 of T−1** (same length every year), validation = Nov–Dec of T−1, test = all of year T (record). Pretraining uses events before Nov 1 of T−1, which is the same set and seed as the rolling split, so 2011 and 2014 reused the rolling pretrained checkpoints; **only the fine-tuning window changes**. The rolling baseline fine-tunes on Jan 1 to Nov 1 of T−1 (10 months). First-fraud AP: each user's first fraud of year T is the only positive, and that user's later frauds are dropped. 2007 and 2013 were replaced by 2008 and 2014 because their validation months (Nov–Dec 2006 and Nov–Dec 2012) contain no fraud.
+
+| Test year | Fine-tuning rows / frauds (24 m vs 10 m) | Val AP 24 m / 10 m | Test AP 24 m / 10 m | Top 0.1% 24 m / 10 m | First-fraud AP 24 m / 10 m |
+|---|---|---|---|---|---|
+| 2004 | 780k / 463 vs — | 0.505 / — | **0.286** / — | 198 / 597 | 0.025 (57 users) |
+| 2008 | 1.92M / 2,546 vs 876k / 1,282 | 0.702 / 0.755 | **0.633** / 0.630 | 1,221 / 1,214 (of 1,223) | **0.394** / 0.353 (474 users) |
+| 2011 | 2.80M / 5,144 vs 1.23M / 3,265 | 0.955 / 0.964 | **0.833** / 0.799 | 51 / 50 (55 frauds) | 0.615 / 0.605 (8 users) |
+| 2014 | 3.25M / 2,727 vs 1.37M / 1,394 | 0.915 / 0.919 | **0.915** / 0.855 | 967 / 904 (of 1,672) | **0.570** / 0.373 (108 users) |
+| 2016 | 3.36M / 3,962 vs 1.41M / 2,286 | 0.883 / 0.845 | **0.804** / 0.759 | 1,707 / 1,697 (of 1,708) | **0.622** / 0.541 (787 users) |
+
+- **The 24-month window beats the 10-month window on test AP every year** (+0.003, +0.034, +0.060, +0.045) and on first-fraud AP every year (+0.04 to +0.20). Single seed; seed noise is about ±0.02 AP, so 2008 and 2011 are ties, 2014 and 2016 are real gains.
+- **Validation AP does not track this**: it is lower for 24 m in 2008, 2011 and 2014. Two months of validation is too small to choose the window length; this comparison is a record, not a selection.
+- **The weak years stay weak.** 2008 stays at 0.63 and 2004 (smallest fit set, 463 frauds) is 0.29. More fine-tuning data helps, but it does not fix the drop in those years.
+
+# Nov 28, 2026: causal transformer, 3 fine-tuning seeds (Colab, L4)
+
+Same protocol as the Nov 27 row (split `recent`, old-row fraction 0.05, end-to-end fine-tuning). All 3 seeds start from the **same pretrained checkpoint** (`out4a/tf/pre_tcausal_best.pt`), so the spread is fine-tuning noise only, not pretraining noise. Script: [scripts/r3_colab_train.py](scripts/r3_colab_train.py) `--seed 1|2 --plans tcausal:0:20000:4:256:causal`. Results: Drive `$COLAB_DRIVE_DIR/out4b/tc_s1`, `tc_s2` (`result_ft2_pre_tcausal.json`); seed 42 in `out4a/tf`.
+
+| Seed | Val AP | 100k test AP | 2.44M test AP | Frauds in top 2,442 (of 2,724) |
+|---|---|---|---|---|
+| 42 | 0.966 | 0.937 | 0.946 | 2,288 |
+| 1 | 0.962 | 0.937 | 0.947 | 2,256 |
+| 2 | 0.967 | 0.944 | 0.949 | 2,286 |
+| **Mean ± std** | **0.965 ± 0.003** | **0.939 ± 0.004** | **0.948 ± 0.002** | **2,277** |
+
+- The 0.946 single-seed result holds: the 3-seed mean is 0.948, with a spread of ±0.002, 10× smaller than the GRU's ±0.02. The +0.09 AP gain over the GRU is far outside the noise.

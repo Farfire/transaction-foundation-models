@@ -1,0 +1,110 @@
+{
+ "window24_2004": {
+  "rows": 597003,
+  "frauds": 620,
+  "fraud_users": 57,
+  "ap": 0.28596717955929724,
+  "top_0.1pct": 198,
+  "budget": 597,
+  "first_fraud_ap": 0.024841266250115745,
+  "val_ap": 0.5049550490092192,
+  "fit_rows": 779782,
+  "fit_frauds": 463
+ },
+ "window24_2008": {
+  "rows": 1223460,
+  "frauds": 3710,
+  "fraud_users": 474,
+  "ap": 0.6332467592631198,
+  "top_0.1pct": 1221,
+  "budget": 1223,
+  "first_fraud_ap": 0.39352292888004636,
+  "val_ap": 0.7016785462750998,
+  "fit_rows": 1918946,
+  "fit_frauds": 2546
+ },
+ "window24_2011": {
+  "rows": 1570551,
+  "frauds": 55,
+  "fraud_users": 8,
+  "ap": 0.8325775747155347,
+  "top_0.1pct": 51,
+  "budget": 1570,
+  "first_fraud_ap": 0.6148742403240768,
+  "val_ap": 0.9545464002230628,
+  "fit_rows": 2804430,
+  "fit_frauds": 5144
+ },
+ "window24_2014": {
+  "rows": 1672343,
+  "frauds": 1052,
+  "fraud_users": 108,
+  "ap": 0.9151972461804252,
+  "top_0.1pct": 967,
+  "budget": 1672,
+  "first_fraud_ap": 0.5696821040988499,
+  "val_ap": 0.9153966321699408,
+  "fit_rows": 3250146,
+  "fit_frauds": 2727
+ },
+ "window24_2016": {
+  "rows": 1708924,
+  "frauds": 3579,
+  "fraud_users": 787,
+  "ap": 0.8036228984003102,
+  "top_0.1pct": 1707,
+  "budget": 1708,
+  "first_fraud_ap": 0.6215553769621747,
+  "val_ap": 0.8825454282663531,
+  "fit_rows": 3364326,
+  "fit_frauds": 3962
+ },
+ "rolling10_2008": {
+  "rows": 1223460,
+  "frauds": 3710,
+  "fraud_users": 474,
+  "ap": 0.6301443169163108,
+  "top_0.1pct": 1214,
+  "budget": 1223,
+  "first_fraud_ap": 0.3526175426878416,
+  "val_ap": 0.7550835487907626,
+  "fit_rows": 875751,
+  "fit_frauds": 1282
+ },
+ "rolling10_2011": {
+  "rows": 1570551,
+  "frauds": 55,
+  "fraud_users": 8,
+  "ap": 0.7993364155535861,
+  "top_0.1pct": 50,
+  "budget": 1570,
+  "first_fraud_ap": 0.6053183932157317,
+  "val_ap": 0.9638810679815618,
+  "fit_rows": 1234765,
+  "fit_frauds": 3265
+ },
+ "rolling10_2014": {
+  "rows": 1672343,
+  "frauds": 1052,
+  "fraud_users": 108,
+  "ap": 0.8546226268165787,
+  "top_0.1pct": 904,
+  "budget": 1672,
+  "first_fraud_ap": 0.3730361265067859,
+  "val_ap": 0.918625130263529,
+  "fit_rows": 1373591,
+  "fit_frauds": 1394
+ },
+ "rolling10_2016": {
+  "rows": 1708924,
+  "frauds": 3579,
+  "fraud_users": 787,
+  "ap": 0.7588332315567786,
+  "top_0.1pct": 1697,
+  "budget": 1708,
+  "first_fraud_ap": 0.5406246929020229,
+  "val_ap": 0.8448311431472985,
+  "fit_rows": 1414657,
+  "fit_frauds": 2286
+ }
+}

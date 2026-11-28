@@ -1,3 +1,3 @@
-# Instructions for AI assistants
+@AGENTS.md
 
-Read and follow [AGENTS.md](AGENTS.md): it holds every rule for this repository.
+All rules are in AGENTS.md (imported above), on top of the global rules in ~/.agents/AGENTS.md. Follow both strictly in every chat and every answer, with no exceptions.

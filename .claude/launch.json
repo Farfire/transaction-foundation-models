@@ -1,0 +1,25 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "dashboard",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8765",
+        "--directory",
+        "results/r3/dashboard"
+      ],
+      "port": 8765
+    },
+    {
+      "name": "timestral-playground",
+      "runtimeExecutable": ".venv/bin/python",
+      "runtimeArgs": [
+        "tools/timestral_playground/server.py"
+      ],
+      "port": 8770
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overnight Training</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  :root { --bg:#0d1117; --card:#161b22; --line:#30363d; --text:#e6edf3; --muted:#8b949e; --accent:#58a6ff; --good:#3fb950; --warn:#d29922; --bad:#f85149; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; padding:20px 16px; }
+  .wrap { max-width:1200px; margin:0 auto; }
+  header { display:flex; flex-wrap:wrap; align-items:baseline; gap:12px; margin-bottom:16px; }
+  h1 { font-size:22px; margin:0; }
+  .pill { padding:3px 10px; border-radius:999px; font-weight:600; font-size:12px; background:var(--line); }
+  .pill.run { background:rgba(63,185,80,.15); color:var(--good); } .pill.stale { background:rgba(210,153,34,.15); color:var(--warn); } .pill.done { background:rgba(88,166,255,.15); color:var(--accent); }
+  .muted { color:var(--muted); }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; margin-bottom:16px; }
+  .kpi, .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px; }
+  .kpi .v { font-size:24px; font-weight:700; margin-top:4px; font-variant-numeric:tabular-nums; }
+  .kpi .l { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.04em; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:12px; margin-bottom:16px; }
+  .card h2 { font-size:14px; margin:0 0 10px; color:var(--muted); font-weight:600; }
+  .chart { position:relative; height:260px; }
+  table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
+  th, td { text-align:right; padding:7px 8px; border-bottom:1px solid var(--line); white-space:nowrap; }
+  th:first-child, td:first-child { text-align:left; }
+  th { color:var(--muted); font-weight:600; font-size:12px; }
+  tr.best td { color:var(--good); font-weight:700; }
+  .scroll { overflow-x:auto; }
+  #log { font:12px/1.5 ui-monospace, Menlo, monospace; color:var(--muted); max-height:220px; overflow:auto; white-space:pre-wrap; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Overnight training · GRU fraud model</h1>
+    <span id="status" class="pill">loading</span>
+    <span id="updated" class="muted"></span>
+  </header>
+  <div class="kpis">
+    <div class="kpi"><div class="l">Current stage</div><div class="v" id="k-stage">—</div></div>
+    <div class="kpi"><div class="l">Best val AP</div><div class="v" id="k-val">—</div></div>
+    <div class="kpi"><div class="l">Its AP · 2.44M test</div><div class="v" id="k-test">—</div></div>
+    <div class="kpi"><div class="l">Record to beat (2.44M)</div><div class="v">0.4719</div></div>
+  </div>
+  <div class="grid">
+    <div class="card"><h2>Pretraining · train vs validation loss (next-event prediction)</h2><div class="chart"><canvas id="c-pre"></canvas></div></div>
+    <div class="card"><h2>Fine-tuning · train vs validation loss (BCE)</h2><div class="chart"><canvas id="c-ftl"></canvas></div></div>
+    <div class="card"><h2>Fine-tuning · validation AP (early stopping metric)</h2><div class="chart"><canvas id="c-ft"></canvas></div></div>
+  </div>
+  <div class="card" style="margin-bottom:16px"><h2>Candidates (best on validation in green)</h2>
+    <div class="scroll"><table><thead><tr><th>candidate</th><th>val AP</th><th>AP 100k</th><th>AP 2.44M</th><th>top 100</th><th>top 2,442</th></tr></thead><tbody id="tbl"></tbody></table></div>
+  </div>
+  <div class="card"><h2>Latest log lines</h2><div id="log"></div></div>
+</div>
+<script>
+const COLORS = ["#58a6ff", "#3fb950", "#d29922", "#f85149", "#bc8cff", "#39c5cf"];
+Chart.defaults.color = "#8b949e"; Chart.defaults.borderColor = "#30363d";
+const mk = (id, ytitle) => new Chart(document.getElementById(id), {type: "line", data: {datasets: []},
+  options: {animation: false, maintainAspectRatio: false, parsing: false, interaction: {mode: "nearest", intersect: false},
+    scales: {x: {type: "linear", title: {display: true, text: "step"}}, y: {title: {display: true, text: ytitle}}},
+    plugins: {legend: {labels: {boxWidth: 10}}}}});
+const cPre = mk("c-pre", "cross-entropy"), cFt = mk("c-ft", "AP"), cFtl = mk("c-ftl", "BCE loss");
+const fmt = v => v == null ? "—" : Number(v).toFixed(4);
+
+async function refresh() {
+  // two protocols: classic (fit 1991-2016) in out/, recent (fit up to 2018-02) in out/recent/
+  const rows = [];
+  for (const [proto, path] of [["classic", "out/progress.log"], ["recent", "out/recent/progress.log"], ["recent_o05", "out/recent_o05/progress.log"], ["recent_c512", "out/recent_c512/progress.log"], ["c512_old0", "out/recent_c512_o00/progress.log"], ["c512_old20", "out/recent_c512_o02/progress.log"], ["c512_o05_seed1", "out/recent_c512_o05_s1/progress.log"], ["c512_o05_seed2", "out/recent_c512_o05_s2/progress.log"], ["c512_o05_hist16", "out/recent_c512_o05_h16/progress.log"], ["c512_o00_seed1", "out/recent_c512_o00_s1/progress.log"], ["c512_o00_seed2", "out/recent_c512_o00_s2/progress.log"], ["c512_o05_seed3", "out/recent_c512_o05_s3/progress.log"], ["r512_o05_seed1", "out/recent_r512_o05_s1/progress.log"], ["r512_o05_seed2", "out/recent_r512_o05_s2/progress.log"], ["r512_o00", "out/recent_r512_o00_s42/progress.log"]]) {
+    let text = "";
+    try { const r = await fetch(path + "?" + Date.now()); if (r.ok) text = await r.text(); } catch (e) {}
+    for (const l of text.trim().split("\n").filter(Boolean)) {
+      try { const r = JSON.parse(l); r.proto = proto; ["name", "tag", "candidate"].forEach(k => { if (r[k]) r[k] = proto + ": " + r[k]; }); rows.push(r); } catch {}
+    }
+  }
+  if (!rows.length) { document.getElementById("status").textContent = "waiting for first save"; return; }
+  const pre = {}, ft = {}, res = {};
+  for (const r of rows) {
+    if (r.msg === "pretrain") (pre[r.name] ||= []).push(r);
+    if (r.msg === "finetune") (ft[r.tag] ||= []).push(r);
+    if (r.msg === "RESULT") res[r.candidate] = r;
+  }
+  const ds = [];
+  Object.entries(pre).forEach(([n, a], i) => {
+    ds.push({label: n + " train", data: a.map(r => ({x: r.step, y: r.train_loss})), borderColor: COLORS[i * 2 % 6], borderDash: [4, 3], pointRadius: 2});
+    ds.push({label: n + " val", data: a.map(r => ({x: r.step, y: r.val_loss})), borderColor: COLORS[(i * 2 + 1) % 6], pointRadius: 2});
+  });
+  cPre.data.datasets = ds; cPre.update();
+  const fl = [];
+  Object.entries(ft).forEach(([n, a], i) => {
+    const b = a.filter(r => r.val_loss != null);
+    if (!b.length) return;
+    fl.push({label: n + " train", data: b.map(r => ({x: r.step, y: r.train_loss})), borderColor: COLORS[i * 2 % 6], borderDash: [4, 3], pointRadius: 2});
+    fl.push({label: n + " val", data: b.map(r => ({x: r.step, y: r.val_loss})), borderColor: COLORS[(i * 2 + 1) % 6], pointRadius: 2});
+  });
+  cFtl.data.datasets = fl; cFtl.update();
+  cFt.data.datasets = Object.entries(ft).map(([n, a], i) => ({label: n, data: a.map(r => ({x: r.step, y: r.val_ap})), borderColor: COLORS[i % 6], pointRadius: 2}));
+  cFt.update();
+  const cands = Object.values(res).sort((a, b) => b.val - a.val);
+  const best = cands[0];
+  document.getElementById("tbl").innerHTML = cands.map(r => `<tr class="${r === best ? "best" : ""}"><td>${r.candidate}</td><td>${fmt(r.val)}</td><td>${fmt(r.test100k)}</td><td>${fmt(r.test_full)}</td><td>${r.top100 ?? "—"}</td><td>${r.top2442 ?? "—"}</td></tr>`).join("") || `<tr><td colspan="6" class="muted">no finished candidate yet</td></tr>`;
+  document.getElementById("k-val").textContent = best ? fmt(best.val) : "—";
+  document.getElementById("k-test").textContent = best ? fmt(best.test_full) : "—";
+  const sec = t => { const [h, m, s] = t.split(":").map(Number); return h * 3600 + m * 60 + s + (h < 12 ? 86400 : 0); };  // run started ~23:00 UTC
+  const last = rows.reduce((a, b) => (sec(b.t) > sec(a.t) ? b : a));
+  const stage = [...rows].sort((a, b) => sec(a.t) - sec(b.t)).reverse().find(r => ["pretrain", "finetune", "embedded", "data ready"].includes(r.msg));
+  document.getElementById("k-stage").textContent = stage ? (stage.msg === "pretrain" ? `pretrain ${stage.name} · ${stage.step}` : stage.msg === "finetune" ? `fine-tune · ep ${stage.epoch}` : stage.msg) : "—";
+  const protos = new Set(rows.filter(r => r.proto !== "classic").map(r => r.proto));  // classic was stopped on purpose
+  const done = [...protos].every(p => rows.some(r => r.proto === p && r.msg === "ALL_DONE"));
+  // Colab logs in UTC
+  const [h, m, s] = last.t.split(":").map(Number), now = new Date();
+  let age = (now.getUTCHours() * 3600 + now.getUTCMinutes() * 60 + now.getUTCSeconds()) - (h * 3600 + m * 60 + s);
+  if (age < 0) age += 86400;
+  const local = new Date(Date.now() - age * 1000).toLocaleTimeString([], {hour: "2-digit", minute: "2-digit"});
+  const st = document.getElementById("status");
+  st.className = "pill " + (done ? "done" : age > 2700 ? "stale" : "run");
+  st.textContent = done ? "finished" : age > 2700 ? "no update for " + Math.round(age / 60) + " min" : "running";
+  document.getElementById("updated").textContent = `last event ${local} (${Math.round(age / 60)} min ago, Colab saves every 5 min)`;
+  document.getElementById("log").textContent = rows.slice(-25).reverse().map(r => JSON.stringify(r)).join("\n");
+}
+refresh(); setInterval(refresh, 20000);
+</script>
+</body>
+</html>

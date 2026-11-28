@@ -8,7 +8,7 @@ Status values: **tested** (done, conclusion reached), **not tested** (planned, n
 |---|---|---|---|---|---|---|
 | 01 | NVIDIA recipe reproduction (28.95M decoder embedding + XGBoost) | Nov 18 | 0.2455 (2.34M subset) | tested | dropped; baseline only | [01_nvidia_recipe](approaches/01_nvidia_recipe/README.md) |
 | 02 | Hand-made detectors and a learned logistic blend | Nov 18 | 0.317 | tested | dropped | [02_handmade_detectors_blend](approaches/02_handmade_detectors_blend/README.md) |
-| 03 | Trees: XGBoost vs CatBoost | Nov 20 | 0.305 (CatBoost) | tested | kept as tree baseline | [03_trees_xgboost_vs_catboost](approaches/03_trees_xgboost_vs_catboost/README.md) |
+| 03 | Trees: XGBoost vs CatBoost | Nov 20, Nov 25 | 0.860 (CatBoost + past-only features, recent rows; 0.305 on the Nov 20 trees protocol) | tested | kept as tree baseline | [03_trees_xgboost_vs_catboost](approaches/03_trees_xgboost_vs_catboost/README.md) |
 | 04 | Small foundation models and pretraining objectives (frozen embeddings) | Nov 20 | 0.316 (100k test, Gemma-style) | tested | causal decoder revived in 09 | [04_small_foundation_models](approaches/04_small_foundation_models/README.md) |
 | 05 | History context with a GRU (frozen embeddings + XGBoost) | Nov 20, Nov 25 | 0.472 | tested | superseded by 06 | [05_gru_history_context](approaches/05_gru_history_context/README.md) |
 | 06 | End-to-end fine-tuned GRU | Nov 25–26 | 0.889 (3 seeds) | tested | kept: best GRU | [06_end_to_end_gru](approaches/06_end_to_end_gru/README.md) |
@@ -31,4 +31,5 @@ Status values: **tested** (done, conclusion reached), **not tested** (planned, n
 ## How to find things
 
 - Search by approach number (`approaches/NN_*`), by script name (each README lists its scripts), or by result file (`results/r3/`, `results/r4/`).
+- Work by supervisor-meeting period, with weekly agent reports: [meetings/](meetings/README.md).
 - Script prefixes map to periods: `nvidia_*` / `fraud_*` = Nov 18, `pragmatiq-benchmark/` = Nov 19, `r3_*` = Nov 20–26, `r4_*` = Nov 26–28.

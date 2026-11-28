@@ -1,6 +1,6 @@
 # Foundation Models for Financial Transaction Fraud Detection
 
-Self-supervised **transaction foundation models** for credit-card fraud detection on IBM TabFormer (24.4M synthetic transactions, 1991–2020). The project starts by reproducing NVIDIA's transaction foundation-model blueprint, then beats it. The best model is a **6.15M-parameter causal transformer**, pretrained by next-event prediction and fine-tuned end to end. It reaches **0.946 average precision** on a 2.44M-row chronological test, against 0.21 for XGBoost on the raw fields.
+Self-supervised **transaction foundation models** for credit-card fraud detection on IBM TabFormer (24.4M synthetic transactions, 1991–2020). The project starts by reproducing NVIDIA's transaction foundation-model blueprint, then beats it. The best model is a **6.15M-parameter causal transformer**, pretrained by next-event prediction and fine-tuned end to end. It reaches **0.948 ± 0.002 average precision** (3 seeds) on a 2.44M-row chronological test. For comparison, XGBoost on the raw fields gets 0.21, and the best CatBoost with past-only behaviour features gets 0.86.
 
 ![Architecture](docs/architecture.svg)
 
@@ -21,8 +21,9 @@ Test: every transaction from 2018-10-12 to Feb 2020, **2,442,795 rows, 2,724 fra
 
 | Model | Parameters | Test AP | Frauds in top 2,442 alerts (0.1%) |
 |---|---|---|---|
-| **Causal transformer, pretrained + end-to-end fine-tuned** ([09](approaches/09_transformer_vs_gru/README.md)) | 6.15M | **0.946** | **2,288** |
+| **Causal transformer, pretrained + end-to-end fine-tuned, 3 seeds** ([09](approaches/09_transformer_vs_gru/README.md)) | 6.15M | **0.948 ± 0.002** | **2,256–2,288** |
 | GRU, 40k pretraining steps, end-to-end fine-tuned, 3 seeds ([06](approaches/06_end_to_end_gru/README.md)) | 6.09M | 0.889 (0.886–0.892) | 2,098–2,133 |
+| CatBoost, 12 fields + past-only behaviour features, recent rows ([03](approaches/03_trees_xgboost_vs_catboost/README.md)) | | 0.860 | 2,134 |
 | Masked-modeling transformer, same size and steps ([09](approaches/09_transformer_vs_gru/README.md)) | 6.15M | 0.848 | 2,031 |
 | Frozen GRU history embeddings + XGBoost ([05](approaches/05_gru_history_context/README.md)) | 6.09M | 0.472 | |
 | Logistic blend of 8 hand-made and tree detectors ([02](approaches/02_handmade_detectors_blend/README.md)) | | 0.317 | 893 |
@@ -30,7 +31,7 @@ Test: every transaction from 2018-10-12 to Feb 2020, **2,442,795 rows, 2,724 fra
 | XGBoost, 12 encoded fields ([02](approaches/02_handmade_detectors_blend/README.md)) | | 0.210 | 715 |
 | NVIDIA recipe: 28.95M decoder embedding + XGBoost ([01](approaches/01_nvidia_recipe/README.md)) | 28.95M | 0.2455 (on the 2.34M subset) | |
 
-Caveats: the transformer result is 1 seed so far. On unseen customers (grouped-by-user split) the GRU drops to 0.753 AP. TabFormer is synthetic, and its fraud comes in bursts on the same card, which favours sequence models. See [approach 10](approaches/10_evaluation_and_leakage/README.md).
+Caveats: the 3 transformer seeds share one pretrained checkpoint (fine-tuning noise only). The rule "merchant state = Italy" alone scores 0.764 AP on this test (2,573 of the 2,724 frauds), so the dataset rewards a simulator artefact. On unseen customers (grouped-by-user split) the GRU drops to 0.753 AP. TabFormer is synthetic, and its fraud comes in bursts on the same card, which favours sequence models. See [approach 10](approaches/10_evaluation_and_leakage/README.md).
 
 Every experiment is indexed in [EXPERIMENTS.md](EXPERIMENTS.md); every score with its script is in [RESULTS.md](RESULTS.md).
 
@@ -64,6 +65,7 @@ Runs are resumable (each stage is skipped when its output exists). Point `COLAB_
 
 ```
 approaches/NN_<name>/README.md   one folder per approach, in chronological order
+meetings/NN_<start>_to_<end>/    one folder per period between supervisor meetings, with weekly agent reports
 scripts/                         all experiment code (flat, shared imports; prefixes: nvidia_, fraud_, r3_, r4_)
 pragmatiq-benchmark/             benchmark on the PRAGMATIQ synthetic simulator
 tools/timestral_playground/      browser demo of zero-shot Timestral-5M forecasts

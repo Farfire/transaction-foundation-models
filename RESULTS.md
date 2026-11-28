@@ -364,3 +364,44 @@ Same protocol as the Nov 27 row (split `recent`, old-row fraction 0.05, end-to-e
 | **Mean ± std** | **0.965 ± 0.003** | **0.939 ± 0.004** | **0.948 ± 0.002** | **2,277** |
 
 - The 0.946 single-seed result holds: the 3-seed mean is 0.948, with a spread of ±0.002, 10× smaller than the GRU's ±0.02. The +0.09 AP gain over the GRU is far outside the noise.
+
+# Nov 25, 2026: CatBoost rebuild with past-only behaviour features (Mac), logged on Nov 28
+
+This run was made on Nov 25 and only logged on Nov 28, when the old working folder was merged into the repo. Script: [scripts/r3_catboost.py](scripts/r3_catboost.py), with features from [r3_cat_features.py](scripts/r3_cat_features.py) and checks in [r3_cat_audit.py](scripts/r3_cat_audit.py), [r3_cat_shuffle.py](scripts/r3_cat_shuffle.py), [r3_cat_bruteforce.py](scripts/r3_cat_bruteforce.py) and [r3_cat_finals.py](scripts/r3_cat_finals.py). Results are in [results/r3/catboost/](results/r3/catboost/).
+
+**Features.** The 12 encoded fields, plus counts built only from strictly earlier events, per card, user and merchant:
+- first visit to this merchant or city, over 1 h, 24 h, 7 d or all time;
+- online and error counts;
+- counts, gaps and 30-day amounts;
+- the previous state.
+
+**Protocol.**
+- Fitting set: the 1M training sample plus the validation-period rows before 2018-03-01 (1,374,357 rows, 583 frauds).
+- Selection: variant and tree count chosen on 2018-03-01 → 2018-10-12 (1,526 frauds).
+- Final model: refit on the training sample plus the whole validation period (2,435,982 rows, 2,109 frauds), then scored once on the tests. Seed 42.
+
+| Pick | Model | Val AP | 100k AP (top 100) | 2.44M AP (top 2,442) | Result file |
+|---|---|---|---|---|---|
+| **Best on validation** | CatBoost, all history features, depth 6, lr 0.08, 86 trees | 0.991 | 0.879 (88) | **0.860** (2,134) | `final_best_on_validation.json` |
+| Fields-only reference (best `fields` variant on validation) | CatBoost, encoded fields + familiarity, depth 6, 62 trees | 0.984 | 0.906 (87) | 0.899 (2,213) | `final_best_fields_reference.json` |
+
+**Checks.**
+- Label shuffle: val AP 0.004.
+- Brute-force recomputation of 40 rows × 8 features: 0 mismatches.
+- Dropping the hour / MCC / state / zip3 / chip / errors group lowers val AP to 0.558.
+- **Merchant-state artefact** (`audit_italy.json`): the single rule "merchant state = Italy" scores AP **0.764** on the 2.44M test. That subset is 3,181 rows and holds 2,573 of the 2,724 frauds. On validation it scores 0.897: 1,701 rows hold all 1,526 frauds.
+
+**What this means.**
+- With recent training rows and past-only features, the tree baseline reaches 0.86–0.90 on the 2.44M test, not 0.305 (the Nov 20 trees protocol).
+- The causal transformer (0.948) still leads, by +0.05 to +0.09 AP.
+- Much of the recent fraud in TabFormer sits in one foreign merchant "state", which every model can exploit.
+
+# Note (Nov 28): the full numbers of Nov 18–20 live in the meeting folders
+
+Meeting folders: [meetings/](meetings/README.md). The French reports presented at or written for meeting 3 hold every table behind the Nov 18–20 rows above:
+- [COMPTE-RENDU](meetings/02_2026-10-28_to_2026-11-19/presented_at_meeting3/COMPTE-RENDU.md)
+- [RAPPORT-FRAUDE](meetings/02_2026-10-28_to_2026-11-19/presented_at_meeting3/RAPPORT-FRAUDE.md)
+- [dossier-pdf](meetings/02_2026-10-28_to_2026-11-19/presented_at_meeting3/dossier-pdf.md)
+- [RAPPORT-REUNION3](meetings/03_2026-11-19_to_2026-12-03/reports/RAPPORT-REUNION3.md)
+
+The weekly reports also map every Colab score to its Drive folder.

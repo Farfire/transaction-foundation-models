@@ -1,0 +1,296 @@
+# Results log: every experiment, in date order
+
+Log of every scored experiment (Nov 18 – Nov 28, 2026). Append new rows at the bottom of the matching section; never rewrite old rows (see [`AGENTS.md`](AGENTS.md)). The per-approach summaries live in [`approaches/`](approaches/) and the index in [`EXPERIMENTS.md`](EXPERIMENTS.md).
+
+Best result so far: **causal transformer, end-to-end fine-tuned: 0.946 AP on the 2.44M test** (Nov 27, 1 seed).
+
+# How to read this file
+
+**Dataset.** Unless stated otherwise, **IBM TabFormer**: 24.4M synthetic credit-card transactions, 1991–2020, 29,757 frauds.
+
+**Test sets.** The test sets never change.
+
+| Name | Rows | Frauds | Period | Id digest |
+|---|---|---|---|---|
+| **100k** | 100,000 | 112 | Oct 2018 – Feb 2020 (sample) | `6f4c13c9765df4b3` |
+| **2.44M** | 2,442,795 | 2,724 | every transaction from 2018-10-12 to Feb 2020 (includes the 100k) | `aaa9fb34a6a63301` |
+| 2.34M | 2,342,795 | 2,612 | the 2.44M minus the 100k | `7d4b69f1d8161caf` |
+
+The 2.44M test spans **2 calendar years**: Oct–Dec 2018 (382k rows, 637 frauds) and 2019 (1.72M rows, 2,087 frauds). Jan–Feb 2020 has no frauds.
+
+**Protocols.** These set how training and validation rows are chosen.
+
+| Protocol | Training rows | Validation rows | Used from |
+|---|---|---|---|
+| **NVIDIA** (official notebook cut dates) | 1M sample before 2017-05-14, enriched to 2.5% fraud | 100k (87 frauds) from 2017-05-14 to 2018-10-12 | Nov 18 |
+| **Pilot** | 35k (872 frauds) | 25k (22 frauds) | Nov 20 |
+| **Trees** | 1M | 500k (415 frauds) | Nov 20 |
+| **Recent** | all rows to 2018-02 plus a fraction of the 1M old sample (5% is best) | 2018-03 to 2018-10 (1.06M rows, 1,526 frauds) | Nov 25 |
+| **Grouped by user** (`group:5:0`) | users never in test | separate users | Nov 26 |
+| **Rolling-origin** (`rolling:T`) | 10 months before test year T | 2 months | Nov 26 |
+
+**Metrics.**
+- **AP** = average precision (main metric). Fraud is about 0.11% of rows, so random AP ≈ 0.001.
+- **Top 100** = frauds among the 100 highest scores on the 100k test.
+- **Top 2,442** = frauds among the 2,442 highest scores on the 2.44M test (an alert budget of 0.1%).
+
+**Heads.**
+- "XGB / Cat" = XGBoost / CatBoost classifier fed with the 12 NVIDIA-encoded transaction fields plus model embeddings, PCA-reduced to 64 dimensions.
+- "Fine-tuned" = the whole network trained end to end with an MLP head on the fraud label.
+
+**Model names.**
+- `h512` = GRU with hidden size 512.
+- `L2` = 2 layers.
+- `d256` = token embedding size 256.
+
+**Caveat on Nov 18–20 numbers.** These were explored on the same test sets, so treat them as indicative.
+
+# Nov 18, 2026: local port of the NVIDIA recipe, signals and blends (Mac)
+
+Summaries: [approaches/01](approaches/01_nvidia_recipe/README.md), [approaches/02](approaches/02_handmade_detectors_blend/README.md).
+
+| Experiment | Architecture / method | Data | Score | Script |
+|---|---|---|---|---|
+| NVIDIA recipe, local | NVIDIA's published 28.95M-parameter Llama-style decoder (8 layers, hidden 512); embedding of one purchase + XGB | NVIDIA protocol, 100k | fields 0.063, embedding 0.012, both **0.122** AP (NVIDIA publishes 0.1755 on its own unpublished rows) | [nvidia_port.py](scripts/nvidia_port.py), [tabformer.py](scripts/tabformer.py) |
+| Same fields for both | XGB on NVIDIA-encoded fields, with and without the NVIDIA embedding | NVIDIA protocol, 2.34M | fields 0.212 (703 / 2,342), + embedding **0.2455** (689) | [nvidia_port.py](scripts/nvidia_port.py) |
+| Masked vs next-token, small scratch models | two equal-size small transformers, 3,000 steps; masked modeling vs next-token prediction; embedding + XGB | NVIDIA protocol, 2.34M | masked 0.115 (491), next-token 0.111 (401); gap within noise | [masking.py](scripts/masking.py), [nvidia_demo.py](scripts/nvidia_demo.py) |
+| Time features | add hour / weekday / time since previous purchase to XGB | 100k | 0.063 → 0.041 (worse); CatBoost raw 0.014 | [temporal.py](scripts/temporal.py), [fraud_head.py](scripts/fraud_head.py) |
+| TabICLv2 | in-context learning foundation model for tables, 4,096 example rows | 100k (unclear) | 0.0095 vs XGB 0.0127 on the same rows | [tabicl_compare.py](scripts/tabicl_compare.py) |
+| Hand-made detectors | merchant fraud rate, hour of week, volume gap, bursts, spending habits | NVIDIA protocol, 2.44M | 0.001–0.024 each | [fraud_signals.py](scripts/fraud_signals.py) |
+| XGB / Cat with history | XGB 12 fields 0.210; + history 0.101; CatBoost + history 0.169 | 2.44M | see left | [fraud_ensemble.py](scripts/fraud_ensemble.py) |
+| **Learned blend of 8 detectors** | logistic regression on the 8 detectors' scores, weights fit on earlier months | 2.44M | **0.3168** (893 / 2,442) | [fraud_ensemble.py](scripts/fraud_ensemble.py), `results/fraud_ensemble.json` |
+| Timestral-5M hourly counts | pretrained time-series forecaster predicts hourly purchase counts; gap = fraud score | 128 accounts, 232,918 purchases | AP 0.0011 (rule 0.0012); no signal | [fraud_timestral.py](scripts/fraud_timestral.py) |
+| PRAGMATIQ simulator | Revolut-style account summary on a public simulator | simulator | default 0.042 AP; simulator fraud 0.955 | [pragmatiq_holdout.py](scripts/pragmatiq_holdout.py), [pragmatiq_fraud.py](scripts/pragmatiq_fraud.py) |
+
+# Nov 19, 2026: PRAGMATIQ synthetic benchmark
+
+Source: [pragmatiq-benchmark/README.md](pragmatiq-benchmark/README.md).
+
+| Experiment | Architecture / method | Data | Score | Script |
+|---|---|---|---|---|
+| Detectors from scratch | XGB / CatBoost / neural net / rank blend, fields + account history | synthetic worlds, 100k draw (112 frauds) | XGB 0.991, Cat 0.985, NN 0.968 (task too easy) | [benchmark.py](pragmatiq-benchmark/benchmark.py), [neural.py](pragmatiq-benchmark/neural.py) |
+| First-fraud audit | score only each client's first fraud | same | full XGB 0.983; behaviour-only 0.609 → 0.042 | [audit.py](pragmatiq-benchmark/audit.py) |
+
+# Nov 20, 2026: small foundation models, trees, history (Mac)
+
+Summaries: [approaches/03](approaches/03_trees_xgboost_vs_catboost/README.md), [04](approaches/04_small_foundation_models/README.md), [05](approaches/05_gru_history_context/README.md); raw tables in [results/r3/summary.md](results/r3/summary.md).
+
+## Pretraining objectives
+
+Setup:
+- Small transformer, d 256, 4 blocks, 6.15M parameters.
+- Pretrained 1,200 steps × 64 windows of 17 events.
+- Embedding + XGB / Cat, pilot protocol, 100k test.
+
+| Experiment | Architecture / method | Score (XGB / Cat) | Script |
+|---|---|---|---|
+| Causal | Llama-like decoder (RMSNorm, RoPE, GQA, SwiGLU), next-token prediction | 0.073 / 0.161 | [r3_fm.py](scripts/r3_fm.py) `pretrain causal` |
+| Field masking | bidirectional encoder, 15% of tokens hidden and predicted | 0.249 / 0.109 | `pretrain mlm_field` |
+| Event masking | bidirectional, 10% of whole transactions hidden | **0.287** / 0.189 | `pretrain mlm_event` |
+| PRAGMA steps | typed tokens 0.184 / 0.060; + PRAGMA masking 0.193 / 0.195; + relative time 0.103 / 0.175; + hierarchy 0.175 / 0.003 | see left | `pretrain typed / pragma_*` |
+| Gemma-4-inspired | 3 of 4 layers local attention (26-token window), last layer global | **0.316** / 0.310 | `pretrain gemma_local` |
+| LFM2-inspired | attention in 2 blocks replaced by gated short convolutions (k 3), 6.29M | 0.240 / 0.170 | `pretrain lfm_conv` |
+| CoLES | contrastive GRU, 6.09M | 0.134 / 0.177; 2.44M 0.154 / 0.191 | `pretrain coles` |
+
+## Adapting the causal model
+
+Embedding only, 100k test.
+
+| Method | Causal | PRAGMA-masked | Script |
+|---|---|---|---|
+| frozen + logistic | 0.027 | 0.051 | [r3_adapt.py](scripts/r3_adapt.py) |
+| linear SVM | 0.032 | 0.114 | |
+| RBF SVM | 0.006 | 0.139 | |
+| LoRA r8 | 0.144 | 0.213 | |
+| full fine-tuning | **0.252** | not run | |
+
+## Trees (XGBoost vs CatBoost)
+
+Trees protocol, AP on 100k / 2.44M. Script: [r3_trees.py](scripts/r3_trees.py).
+
+| Model | Score |
+|---|---|
+| XGB raw fields | 0.108 / 0.124 |
+| **CatBoost 12 encoded fields, native categories** | 0.211 / **0.305** |
+| XGB + history without fraud rates | 0.283 / 0.229 |
+| Rank blend of the two best | 0.252 / 0.303 (992 / 2,442) |
+
+A reported CatBoost AP of ≈0.35 (external protocol):
+- Not reproduced on the chronological split. A random split gives CatBoost 0.842, which is temporal leakage.
+- Script: [r3_catboost_hypotheses.py](scripts/r3_catboost_hypotheses.py).
+
+## History context, GRU vs NVIDIA
+
+Setup:
+- 6.09M-parameter GRU: 2 layers, hidden 512, one transaction per step, next-event pretraining 1,200 steps.
+- Customer + merchant embeddings + 12 fields, fed to XGB.
+- Pilot protocol.
+
+| Experiment | Score (100k / 2.44M) | Script |
+|---|---|---|
+| NVIDIA 28.95M decoder, customer + merchant L=8 | 0.312 / not measured | [r3_extract.py](scripts/r3_extract.py), [r3_seq_eval.py](scripts/r3_seq_eval.py) |
+| GRU L=0 (no history) | 0.050 / 0.045 | [r3_fm.py](scripts/r3_fm.py), [r3_history.py](scripts/r3_history.py) |
+| **GRU L=8 customer + merchant** | 0.325 / **0.4597** (1,215 / 2,442) | same |
+| GRU L=16 / L=32 | 0.263 / 0.364; 0.271 / 0.344 | same |
+| GRU merchant only / customer only | 0.281 / 0.384; 0.139 / 0.111 | same |
+| GRU second seed (L=16) | 0.385 / 0.442 | same |
+
+Inference speed: GRU 10,524 seq/s vs reduced Llama 531 and NVIDIA 195 ([r3_speed.py](scripts/r3_speed.py)).
+
+## Other tasks and data
+
+Embeddings beat client habit on next-purchase category, but merchant id alone nearly solves categorisation.
+
+| Experiment | Data | Score | Script |
+|---|---|---|---|
+| MCC categorisation | IBM, 100k | PRAGMA-masked 0.718 accuracy vs client habit 0.224 | [r3_tasks.py](scripts/r3_tasks.py) |
+| Next-purchase MCC | IBM | HR@1 0.247 vs habit 0.224 | same |
+| Customer segmentation | IBM | spend η² 0.03–0.06 vs RFM 0.59 (worse) | same |
+| Berka credit risk | real Czech bank, 682 loans, 5×5 CV | aggregates 0.654 AP; + CoLES 0.663; embeddings alone 0.50–0.59 | [r3_berka.py](scripts/r3_berka.py) |
+
+# Nov 25, 2026: more training rows, Mac vs Colab
+
+| Experiment | Architecture / method | Data | Score | Script |
+|---|---|---|---|---|
+| Best Nov 20 model, described | GRU L=8 embeddings + 12 fields → XGB, 35k training rows | pilot | val 0.503, 100k 0.325, 2.44M 0.460 | — |
+| More XGB training rows | same frozen GRU; XGB on 35k / 100k / 300k / 1M rows, early stop on 500k validation | trees protocol | 2.44M: 0.414 / 0.436 / **0.472** / 0.456 | [r3_more_rows.py](scripts/r3_more_rows.py) |
+| Speed benchmark | GRU training and XGB, Mac M1 vs Colab | — | T4 1.5–2.9× faster than Mac; L4 about 6× | [r3_bench.py](scripts/r3_bench.py) |
+
+# Nov 25–26 night: end-to-end fine-tuned GRU (Colab L4)
+
+Setup:
+- GRU h512 L2 d256, 6.09M parameters, pretrained on next-event prediction over 17-event customer and merchant windows.
+- Then fine-tuned end to end: 8 earlier events + the target event on each stream, with an MLP head.
+- Recent protocol.
+
+Scripts: [r3_colab_train.py](scripts/r3_colab_train.py), [r3_colab_export.py](scripts/r3_colab_export.py), [r3_ensemble.py](scripts/r3_ensemble.py). Report: [results/r3/OVERNIGHT-RECAP.md](results/r3/OVERNIGHT-RECAP.md).
+
+| Experiment | Val AP | 100k | 2.44M | Top 2,442 |
+|---|---|---|---|---|
+| Pretraining length 1.2k / 14k / 40k steps (5% old rows) | | | 0.760 / 0.860 / **0.888** | |
+| Old-row fraction 100% / 20% / 5% / 0% (14k steps) | 0.688 / 0.837 / 0.888 / 0.921 | | 0.696 / 0.807 / 0.860 / 0.788 | |
+| **40k steps, 5% old rows, 3 seeds** | 0.910–0.917 | 0.881–0.892 | **0.886–0.892** | 2,098–2,133 |
+| GRU hidden 1024, 20k steps | 0.876 | 0.832 | 0.848 | 2,030 |
+| 16-event history instead of 8 | | | 0.861 vs 0.860 | |
+| XGB head on the fine-tuned embeddings | | | 0.615 (worse) | |
+| Ensemble chosen on validation | 0.957 | 0.894 | 0.880 | 2,095 |
+
+# Nov 26, 2026: Timestral-5M fine-tuning (Colab T4)
+
+Setup:
+- Timestral-5M: Mistral's 5M-parameter time-series forecaster, patch 32, 8 blocks.
+- 7 numeric series per card: amount, time gap, hour, online, new merchant, new city, error.
+
+Script: [r4_timestral.py](scripts/r4_timestral.py).
+
+| Experiment | Method | Data | Score |
+|---|---|---|---|
+| Forecasting: zero-shot / head-only / L2-SP / LoRA r8 / full fine-tuning | pinball loss of the next transaction | test period, 200k events | 0.1133 / 0.1123 / 0.1111 / 0.1074 / **0.1049** |
+| Forecast "surprise" as fraud score | how badly the forecast misses the true transaction | 100k | AP 0.005 (no signal) |
+| Fraud classification, LoRA + MLP head | 7 × 192 hidden states → MLP | recent protocol | val AP 0.14 at most (vs GRU 0.91); stopped, no test score |
+
+# Nov 26–27 night: size, old-row and architecture sweeps (Colab L4)
+
+Report: [results/r4/OVERNIGHT-RECAP.md](results/r4/OVERNIGHT-RECAP.md). Raw records: `results/r4/summary.json` ([r4_collect.py](scripts/r4_collect.py)). Training script: [r3_colab_train.py](scripts/r3_colab_train.py) `--plans`. All runs: recent protocol, 5% old rows, end-to-end fine-tuning.
+
+## GRU size and shape (20k pretraining steps)
+
+| Shape | Parameters | Val AP | 2.44M |
+|---|---|---|---|
+| h128 L2 | 3.48M | 0.868 | 0.834 |
+| h256 L2 | 4.06M | 0.885 | 0.862 |
+| h256 L3 (3 seeds) | 4.45M | 0.897 | 0.838 |
+| **h512 L1 (3 seeds)** | 4.52M | **0.904** | **0.860** |
+| h512 L2 | 6.09M | 0.877 | 0.856 |
+| h768 L2 (3 seeds) | 9.31M | 0.883 | 0.846 |
+
+Size barely matters. Pretraining steps matter more: 40k steps gave 0.888.
+
+## Old-row fraction
+
+40k-step encoder, mean of 3 seeds.
+
+| Old rows | Val AP | 2.44M |
+|---|---|---|
+| 0% | 0.918 | 0.778 |
+| 2% | 0.903 | 0.866 |
+| **5%** | **0.914** | **0.889** |
+| 10% / 20% / 50% | 0.885 / 0.851 / 0.834 | 0.861 / 0.838 / 0.825 |
+
+## Other evaluation protocols
+
+GRU h512, 20k steps.
+
+| Protocol | Test | Test AP |
+|---|---|---|
+| Grouped by user (unseen customers) | 4.86M rows, 5,830 frauds, all years | **0.753** |
+| Rolling-origin, test year 2016 / 2014 / 2011 / 2008 | each full calendar year | 0.759 / 0.855 / 0.799 / 0.630 |
+| Leakage audit | label not in inputs, disjoint and time-ordered ids, past-only histories | all OK ([r4_leak_audit.py](scripts/r4_leak_audit.py)) |
+
+## Transformer vs GRU (Nov 27)
+
+Equal size and pretraining steps (20k); same windows, batch and fine-tuning.
+
+| Model | Architecture | Parameters | Val AP | 100k | 2.44M | Top 2,442 |
+|---|---|---|---|---|---|---|
+| **Causal transformer** | Llama-like decoder (d 256, 4 blocks), predicts the next transaction's 12 fields | 6.15M | **0.966** | **0.937** | **0.946** | **2,288** |
+| Masked transformer | same, bidirectional, predicts 15% hidden fields | 6.15M | 0.903 | 0.811 | 0.848 | 2,031 |
+| GRU h512 L2 | recurrent | 6.09M | 0.877 | 0.826 | 0.856 | 2,055 |
+
+Transformer code: [r3_fm.py](scripts/r3_fm.py) (variants `causal`, `mlm_field`), wrapped in [r3_colab_train.py](scripts/r3_colab_train.py). Caveat: 1 seed each.
+
+# Nov 28, 2026: why some test years score lower (analysis, no training)
+
+Script: [r4_why_years.py](scripts/r4_why_years.py). It reads the rolling-origin scores already on Drive; no new training.
+
+**Rolling-origin setup as run.** For test year T:
+- Training rows: Jan–Oct of year T−1 only.
+- Validation: Nov–Dec of T−1.
+- Test: the whole year T.
+- Self-supervised pretraining: every event before Nov T−1.
+- Only 4 test years were run: 2008, 2011, 2014, 2016.
+
+| Test year | Fraud rate | Fraud victims | Frauds per victim | Victims with an earlier fraud | Pretraining events | AP |
+|---|---|---|---|---|---|---|
+| 2008 | 0.303% | 474 | 7.8 | **55%** | 4.7M | **0.630** |
+| 2011 | 0.004% | 8 | 6.9 | 100% | 8.7M | 0.799 (55 frauds: noise) |
+| 2014 | 0.063% | 108 | 9.7 | 81% | 13.5M | 0.855 |
+| 2016 | 0.209% | 787 | **4.5** | 81% | 16.9M | 0.759 |
+| Chronological 2.44M (reference) | 0.112% | 278 | 9.8 | 89% | 19.5M+ | 0.888 |
+
+Findings:
+- **The model is strongest on fraud bursts.** Once a card has one fraud, the next ones look alike, and the sequence model ranks them high. Years with many short bursts (2016: 4.5 frauds per victim) or many first-time victims (2008: 45% new) score lower.
+- **2008 also has the least data.** Pretraining saw 4.7M events (vs 17–20M for later years), and fine-tuning saw only 1,282 frauds from 10 months.
+- **Some of the gap is the protocol, not the model.** Rolling-origin trains on 10 months; the chronological split trains on everything before the test.
+- **AP is not comparable across years with very different fraud rates.** Compare within a year, or report precision at a fixed alert budget.
+
+# Evaluation: which protocol is fairest
+
+| Protocol | What it measures | Weakness |
+|---|---|---|
+| **Chronological** (main 2.44M test) | train on the past, predict the future, as in deployment; comparable to NVIDIA | one period only (late 2018 – 2019) |
+| **Rolling-origin / walk-forward** (standard name: *rolling-origin evaluation*, also *walk-forward validation* or *time-series cross-validation*) | the same as chronological, repeated over several test years | as run, trains on only 10 months; 4 years only |
+| **Grouped by user** | customers never seen in training | training users include later years, so labels from the future help; merchants are shared (94.6% of test rows) |
+
+**Recommendation:**
+- Use **chronological** as the headline number (deployment-like).
+- Back it with an **expanding-window walk-forward** over every 3rd year: 2004, 2007, 2010, 2013, 2016, and 2019 = the official test. "Expanding window" means training on all labelled data before the test year, not 10 months.
+- Report **grouped-by-user** only as a "new customer" caveat.
+- Picking test years at random while training on all other years would put future years in training, which is temporal leakage. Each test year must come after its training data.
+
+# Ideas proposed, not yet run (Nov 28)
+
+| Idea | What it is | Status |
+|---|---|---|
+| **Separate history and current-transaction embeddings, fine-tuned** | one GRU embedding of the 8 earlier events, one embedding of the current transaction, plus their comparison, fed to the MLP head | Nov 20 tried this with frozen embeddings + XGB: worse (2.44M 0.370 vs 0.460 for one sequence). Never tried end to end. |
+| **Per-field surprise features** | the causal model's prediction error on each of the current transaction's 12 fields, given the history | not run |
+| **Autoencoder anomaly score** | compress the window through a bottleneck, reconstruct it, use the reconstruction error of the current transaction as a feature | not run |
+| **Expanding-window walk-forward** | see above | not run |
+
+# Project summary
+
+- Reproduced NVIDIA's transaction foundation-model recipe (Llama-style decoder + XGBoost) on IBM TabFormer, 24.4M transactions: 0.12–0.25 AP vs the published 0.18.
+- Built a chronological, leakage-audited evaluation: fixed test ids, validation-only model selection, a past-only history check, grouped-by-user and rolling-origin protocols.
+- Compared self-supervised pretraining objectives (causal next-event, field and event masked modeling, contrastive CoLES, PRAGMA-style) and backbones (GRU, Llama-like transformer, Gemma-style local attention, LFM2-style convolutions, Timestral-5M).
+- Raised fraud-detection AP on the 2.44M-transaction test from **0.21 (XGBoost on fields) to 0.946** (frauds caught in the top 0.1% of alerts: 715 → 2,288 of 2,724). The steps: event-level sequence models, end-to-end fine-tuning, longer pretraining, and a causal transformer.
+- Ran the training on Colab GPUs (L4/T4), steered remotely through Google Drive.

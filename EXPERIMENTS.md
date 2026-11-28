@@ -1,0 +1,34 @@
+# Experiments index
+
+One row per approach folder, in chronological order. **Score** is the best test AP of that approach, on the 2.44M-row chronological test unless stated otherwise (models are always chosen on validation; tests are records). Details, protocol and scripts are in each folder's README; every individual score is in [RESULTS.md](RESULTS.md).
+
+Status values: **tested** (done, conclusion reached), **not tested** (planned, never run), **ideas pending** (open follow-ups listed below). Outcome: **kept** / **dropped**.
+
+| # | Approach | Dates (2026) | Best score | Status | Outcome | Folder |
+|---|---|---|---|---|---|---|
+| 01 | NVIDIA recipe reproduction (28.95M decoder embedding + XGBoost) | Nov 18 | 0.2455 (2.34M subset) | tested | dropped; baseline only | [01_nvidia_recipe](approaches/01_nvidia_recipe/README.md) |
+| 02 | Hand-made detectors and a learned logistic blend | Nov 18 | 0.317 | tested | dropped | [02_handmade_detectors_blend](approaches/02_handmade_detectors_blend/README.md) |
+| 03 | Trees: XGBoost vs CatBoost | Nov 20 | 0.305 (CatBoost) | tested | kept as tree baseline | [03_trees_xgboost_vs_catboost](approaches/03_trees_xgboost_vs_catboost/README.md) |
+| 04 | Small foundation models and pretraining objectives (frozen embeddings) | Nov 20 | 0.316 (100k test, Gemma-style) | tested | causal decoder revived in 09 | [04_small_foundation_models](approaches/04_small_foundation_models/README.md) |
+| 05 | History context with a GRU (frozen embeddings + XGBoost) | Nov 20, Nov 25 | 0.472 | tested | superseded by 06 | [05_gru_history_context](approaches/05_gru_history_context/README.md) |
+| 06 | End-to-end fine-tuned GRU | Nov 25–26 | 0.889 (3 seeds) | tested | kept: best GRU | [06_end_to_end_gru](approaches/06_end_to_end_gru/README.md) |
+| 07 | Timestral-5M (time-series foundation model) | Nov 26 | 0.005 (100k, forecast surprise) | tested | dropped | [07_timestral_5m](approaches/07_timestral_5m/README.md) |
+| 08 | GRU size and old-row sweeps | Nov 26–27 | 0.889 (5% old rows) | tested | 5% old rows kept; size flat | [08_size_and_old_row_sweeps](approaches/08_size_and_old_row_sweeps/README.md) |
+| 09 | Causal transformer vs GRU (end-to-end) | Nov 27 | **0.946** (1 seed) | tested; ideas pending | **kept: current best** | [09_transformer_vs_gru](approaches/09_transformer_vs_gru/README.md) |
+| 10 | Evaluation protocols and leakage audit | Nov 20, Nov 26–28 | grouped-by-user 0.753; audit OK | tested; ideas pending | chronological = headline | [10_evaluation_and_leakage](approaches/10_evaluation_and_leakage/README.md) |
+
+## Ideas pending (not tested)
+
+| Idea | Goes in | Notes |
+|---|---|---|
+| 2 more seeds of the causal transformer | 09 | ~4 h each on an L4; the 0.946 is 1 seed |
+| Longer pretraining (80k steps) of the transformer or of GRU h256 L3 | new folder | "steps beat size" held for the GRU |
+| Separate history and current-transaction embeddings, fine-tuned end to end | new folder | frozen version was worse (0.370 vs 0.460) |
+| Per-field surprise features from the causal model | new folder | prediction error on each of the 12 fields |
+| Autoencoder anomaly score | new folder | reconstruction error of the current transaction |
+| Expanding-window walk-forward over 2004, 2007, 2010, 2013, 2016 | 10 | train on all labels before each test year |
+
+## How to find things
+
+- Search by approach number (`approaches/NN_*`), by script name (each README lists its scripts), or by result file (`results/r3/`, `results/r4/`).
+- Script prefixes map to periods: `nvidia_*` / `fraud_*` = Nov 18, `pragmatiq-benchmark/` = Nov 19, `r3_*` = Nov 20–26, `r4_*` = Nov 26–28.

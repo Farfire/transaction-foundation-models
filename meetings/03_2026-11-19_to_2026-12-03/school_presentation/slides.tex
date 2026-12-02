@@ -173,10 +173,10 @@
       Train on the past, choose on validation,\\ score once on the future.
     \end{column}
   \end{columns}
-  \nextstep{How do others build such a model?}{Two published recipes}
+  \nextstep{How do others build such a model?}{Two published approaches}
 \end{frame}
 
-\begin{frame}{Two published recipes}
+\begin{frame}{Two published approaches}
   \begin{columns}[T]
     \begin{column}{0.47\textwidth}
       \begin{tikzpicture}
@@ -203,10 +203,10 @@
     \node[box,right=1.2cm of n] (p) {PRAGMA's ideas\\{\scriptsize\color{csgrey}tested one by one (part 5)}};
     \node[box,right=1.2cm of p] (q) {PRAGMATIQ\\{\scriptsize\color{csgrey}public simulator inspired by PRAGMA}};
   \end{tikzpicture}
-  \nextstep{Main line: NVIDIA's recipe on IBM TabFormer.}{Reproduce it}
+  \nextstep{Main line: NVIDIA's approach on IBM TabFormer.}{Reproduce it}
 \end{frame}
 
-\begin{frame}{Starting point: NVIDIA's recipe}
+\begin{frame}{Starting point: NVIDIA's approach}
   \centering
   \begin{tikzpicture}[node distance=0.5cm]
     \node[box] (t) {one\\transaction};
@@ -229,11 +229,11 @@
 
   \vspace{0.3cm}
   {\small The model sees \textbf{one transaction at a time}: it cannot see what the card did just before.}
-  \nextstep{The embedding barely helps.}{Is IBM just hard? Same recipes on a second dataset}
+  \nextstep{The embedding barely helps.}{Is IBM just hard? Same models on a second dataset}
 \end{frame}
 
 \begin{frame}{A second dataset: the PRAGMATIQ simulator}
-  \framesubtitle{Same recipes, same 100k-row test size}
+  \framesubtitle{Same models, same 100k-row test size}
   \begin{columns}[c]
     \begin{column}{0.56\textwidth}\centering\small
       \begin{tabular}{lcc}
@@ -284,7 +284,7 @@
       \end{tikzpicture}
     \end{column}
   \end{columns}
-  \nextstep{Full fine-tuning wins by far.}{Fine-tune everything, and give the model the card's history}
+  \nextstep{Full fine-tuning wins by far.}{End-to-end fine-tuning, with the card's history}
 \end{frame}
 
 % ================= PART 3 =================
@@ -308,7 +308,7 @@
   \begin{columns}[T]
     \begin{column}{0.38\textwidth}\centering\small
       \textbf{Pretraining} (no labels): predict the next event\\[0.15cm]
-      \textbf{Fine-tuning}: the whole network on the fraud label
+      \textbf{End-to-end fine-tuning}: the whole network on the fraud label
     \end{column}
     \begin{column}{0.58\textwidth}\centering\footnotesize
       \begin{tabular}{lc}
@@ -324,7 +324,7 @@
   \nextstep{History + end-to-end fine-tuning: 0.25 $\to$ 0.89.}{First: how a transaction becomes tokens}
 \end{frame}
 
-\begin{frame}{Ingredient: one transaction = 12 tokens}
+\begin{frame}{Input: one transaction = 12 tokens}
   \begin{columns}[T]
     \begin{column}{0.55\textwidth}\centering\scriptsize
       \resizebox{\linewidth}{!}{\begin{tabular}{@{}lll@{}}
@@ -355,44 +355,10 @@
       \end{itemize}
     \end{column}
   \end{columns}
-  \nextstep{Same tokens for the GRU and the transformer.}{Recipe 1: the GRU scores a payment}
+  \nextstep{Same tokens for the GRU and the transformer.}{GRU, step 1: pretraining}
 \end{frame}
 
-\begin{frame}{Recipe 1: the GRU scores a payment}
-  \begin{columns}[c]
-    \begin{column}{0.54\textwidth}\footnotesize
-      \begin{enumerate}
-        \item \textbf{Customer stream}: the 8 previous transactions, then the payment.
-        \item Each transaction $\to$ 12 tokens $\to$ 12 \textbf{embeddings} ($d=256$), added (\textbf{sum pooling}): one vector per transaction.
-        \item The GRU reads the 9 vectors, oldest first; keep its \textbf{final hidden state} (512).
-        \item \textbf{Same GRU} on the \textbf{merchant stream}: its 8 previous transactions (all customers), then the payment.
-        \item \textbf{Concatenate} (1,024) $\to$ MLP $\to$ fraud probability. No PCA, no extra columns.
-      \end{enumerate}
-    \end{column}
-    \begin{column}{0.44\textwidth}\centering
-      \begin{tikzpicture}[x=0.27cm,y=1cm]
-        \foreach \r/\l/\yy in {c/customer/1.1,m/merchant/0} {
-          \node[font=\tiny,anchor=west] at (-0.4,\yy+0.3) {\l};
-          \foreach \i in {0,...,7} \node[ev,minimum width=0.22cm,minimum height=0.32cm,inner sep=0pt] at (\i,\yy) {};
-          \node[tgt,minimum width=0.22cm,minimum height=0.32cm,inner sep=0pt] (p\r) at (8.4,\yy) {};
-        }
-        \node[font=\tiny,csred] at (8.4,1.45) {pay};
-        \node[box,minimum height=1.55cm,font=\scriptsize] (g) at (11.8,0.55) {same\\GRU};
-        \draw[-{Stealth},csplum] (pc.east) -- (g.west |- pc); \draw[-{Stealth},csplum] (pm.east) -- (g.west |- pm);
-        \node[box,font=\tiny,inner sep=3pt] (hc) at (17.9,1.1) {$h_{\mathrm{cust}}$ (512)};
-        \node[box,font=\tiny,inner sep=3pt] (hm) at (17.9,0) {$h_{\mathrm{merch}}$ (512)};
-        \draw[-{Stealth},csplum] (g.east |- hc) -- (hc); \draw[-{Stealth},csplum] (g.east |- hm) -- (hm);
-        \node[box,font=\tiny,inner sep=3pt] (cat) at (11.8,-1.15) {concatenate (1,024)};
-        \node[hot,font=\tiny,inner sep=3pt] (mlp) at (11.8,-2.15) {MLP $\to$ fraud probability};
-        \draw[-{Stealth},csplum] (hm.south) |- (cat.east);
-        \draw[-{Stealth},csplum] (cat) -- (mlp);
-      \end{tikzpicture}
-    \end{column}
-  \end{columns}
-  \nextstep{Where do the GRU's weights come from?}{Recipe 2: pretraining the GRU}
-\end{frame}
-
-\begin{frame}{Recipe 2: pretraining the GRU (no labels)}
+\begin{frame}{GRU, step 1: self-supervised pretraining}
   \begin{columns}[c]
     \begin{column}{0.52\textwidth}\footnotesize
       \begin{enumerate}
@@ -424,8 +390,50 @@
       \end{tikzpicture}
     \end{column}
   \end{columns}
-  \nextstep{End to end: 0.472 $\to$ 0.889.}{Could an existing pretrained model do as well?}
+  \nextstep{Weights learned without labels.}{Step 2: end-to-end fine-tuning and inference}
 \end{frame}
+
+{\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\begin{frame}{GRU, step 2: end-to-end fine-tuning and inference}
+  \begin{columns}[c]
+    \begin{column}{0.54\textwidth}\footnotesize
+      \begin{enumerate}
+        \item \textbf{Customer stream}: the 8 previous transactions, then the payment.
+        \item Each transaction $\to$ 12 token \textbf{embeddings} ($d=256$), \textbf{sum pooling} $\to$ one vector.
+        \item The GRU reads the 9 vectors, oldest first; keep its \textbf{final hidden state} (512).
+        \item \textbf{Same GRU} on the \textbf{merchant stream} (8 previous transactions, all customers, then the payment).
+        \item \textbf{Concatenate} (1,024) $\to$ MLP $\to$ fraud probability. No PCA, no extra columns.
+      \end{enumerate}
+
+    \end{column}
+    \begin{column}{0.44\textwidth}\centering
+      \begin{tikzpicture}[x=0.27cm,y=1cm]
+        \foreach \r/\l/\yy in {c/customer/1.1,m/merchant/0} {
+          \node[font=\tiny,anchor=west] at (-0.4,\yy+0.3) {\l};
+          \foreach \i in {0,...,7} \node[ev,minimum width=0.22cm,minimum height=0.32cm,inner sep=0pt] at (\i,\yy) {};
+          \node[tgt,minimum width=0.22cm,minimum height=0.32cm,inner sep=0pt] (p\r) at (8.4,\yy) {};
+        }
+        \node[font=\tiny,csred] at (8.4,1.45) {pay};
+        \node[box,minimum height=1.55cm,font=\scriptsize] (g) at (11.8,0.55) {same\\GRU};
+        \draw[-{Stealth},csplum] (pc.east) -- (g.west |- pc); \draw[-{Stealth},csplum] (pm.east) -- (g.west |- pm);
+        \node[box,font=\tiny,inner sep=3pt] (hc) at (17.9,1.1) {$h_{\mathrm{cust}}$ (512)};
+        \node[box,font=\tiny,inner sep=3pt] (hm) at (17.9,0) {$h_{\mathrm{merch}}$ (512)};
+        \draw[-{Stealth},csplum] (g.east |- hc) -- (hc); \draw[-{Stealth},csplum] (g.east |- hm) -- (hm);
+        \node[box,font=\tiny,inner sep=3pt] (cat) at (11.8,-1.15) {concatenate (1,024)};
+        \node[hot,font=\tiny,inner sep=3pt] (mlp) at (11.8,-2.15) {MLP $\to$ fraud probability};
+        \draw[-{Stealth},csplum] (hm.south) |- (cat.east);
+        \draw[-{Stealth},csplum] (cat) -- (mlp);
+      \end{tikzpicture}
+      \vspace{0.25cm}
+      \begin{tikzpicture}
+        \node[fill=cslight,draw=cslav,rounded corners=3pt,text width=5.7cm,inner sep=5pt,font=\scriptsize,align=left]
+          {\textbf{\color{csplum}End-to-end fine-tuning}: these steps on labelled payments; binary cross-entropy updates the encoder and the MLP together.\\
+           \textbf{\color{csplum}Inference}: the same steps, weights frozen.};
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+  \nextstep{End-to-end fine-tuning: 0.472 $\to$ 0.889.}{Could an existing model do as well?}
+\end{frame}}
 
 % ================= PART 4 =================
 \partslide{p4}{4}{A detour: a time-series foundation model}
@@ -488,7 +496,7 @@
       \end{itemize}
     \end{column}
   \end{columns}
-  \nextstep{Masking looks better in short frozen runs.}{Does it hold at full scale, fine-tuned?}
+  \nextstep{Masking looks better in short frozen runs.}{Does it hold at full scale, with end-to-end fine-tuning?}
 \end{frame}
 
 \begin{frame}{Two ways to pretrain without labels}
@@ -514,7 +522,7 @@
 
   \vspace{0.4cm}
   \centering\small
-  Same Llama-like transformer (6.15M), same data, 20k steps, fine-tuned end to end\\[0.15cm]
+  Same Llama-like transformer (6.15M), same data, 20k steps, end-to-end fine-tuning\\[0.15cm]
   \begin{tabular}{lcc}
     \toprule
     & Validation AP & Test AP\\
@@ -524,47 +532,10 @@
     GRU, same size and steps & 0.877 & 0.856\\
     \bottomrule
   \end{tabular}
-  \nextstep{Causal beats masked by +0.10, and the GRU by +0.09.}{Recipe 3: the transformer}
+  \nextstep{Causal beats masked by +0.10, and the GRU by +0.09.}{How the transformer works}
 \end{frame}
 
-\begin{frame}{Recipe 3: the transformer scores a payment}
-  \begin{columns}[c]
-    \begin{column}{0.54\textwidth}\footnotesize
-      \begin{enumerate}
-        \item \textbf{Customer stream} (8 previous transactions + the payment) as \textbf{one token sequence}: BOS, 12 tokens + SEP per transaction, EOS (119 tokens).
-        \item One \textbf{embedding} ($d=256$) per token, no pooling; positions by RoPE.
-        \item 4 decoder blocks: \textbf{causal self-attention} (each token sees only earlier tokens) + SwiGLU MLP.
-        \item Keep the \textbf{hidden state at EOS} (256): it has seen all 9 transactions.
-        \item \textbf{Same transformer} on the \textbf{merchant stream}.
-        \item \textbf{Concatenate} (512) $\to$ MLP $\to$ fraud probability.
-      \end{enumerate}
-    \end{column}
-    \begin{column}{0.44\textwidth}\centering
-      \begin{tikzpicture}[x=0.27cm,y=1cm]
-        \foreach \r/\l/\yy in {c/customer/1.1,m/merchant/0} {
-          \node[font=\tiny,anchor=west] at (-0.5,\yy+0.3) {\l};
-          \node[draw=csgrey,fill=black!6,minimum width=0.2cm,minimum height=0.32cm,inner sep=0pt] at (-0.2,\yy) {};
-          \foreach \i in {0,...,7} \node[ev,minimum width=0.22cm,minimum height=0.32cm,inner sep=0pt] at (\i+0.4,\yy) {};
-          \node[tgt,minimum width=0.22cm,minimum height=0.32cm,inner sep=0pt] at (8.7,\yy) {};
-          \node[draw=csgrey,fill=black!6,minimum width=0.2cm,minimum height=0.32cm,inner sep=0pt] (p\r) at (9.3,\yy) {};
-        }
-        \node[font=\tiny,csgrey] at (4.5,-0.4) {BOS \dots\ 119 tokens \dots\ EOS};
-        \node[box,minimum height=1.55cm,font=\scriptsize] (g) at (12.6,0.55) {same\\transformer};
-        \draw[-{Stealth},csplum] (pc.east) -- (g.west |- pc); \draw[-{Stealth},csplum] (pm.east) -- (g.west |- pm);
-        \node[box,font=\tiny,inner sep=3pt] (hc) at (19.6,1.1) {$h_{\mathrm{cust}}$ (256)};
-        \node[box,font=\tiny,inner sep=3pt] (hm) at (19.6,0) {$h_{\mathrm{merch}}$ (256)};
-        \draw[-{Stealth},csplum] (g.east |- hc) -- (hc); \draw[-{Stealth},csplum] (g.east |- hm) -- (hm);
-        \node[box,font=\tiny,inner sep=3pt] (cat) at (12.6,-1.15) {concatenate (512)};
-        \node[hot,font=\tiny,inner sep=3pt] (mlp) at (12.6,-2.15) {MLP $\to$ fraud probability};
-        \draw[-{Stealth},csplum] (hm.south) |- (cat.east);
-        \draw[-{Stealth},csplum] (cat) -- (mlp);
-      \end{tikzpicture}
-    \end{column}
-  \end{columns}
-  \nextstep{Same streams and head as the GRU.}{Recipe 4: pretraining it}
-\end{frame}
-
-\begin{frame}{Recipe 4: pretraining the transformer (no labels)}
+\begin{frame}{Transformer, step 1: self-supervised pretraining}
   \begin{columns}[c]
     \begin{column}{0.47\textwidth}\footnotesize
       \begin{enumerate}
@@ -596,8 +567,53 @@
       \end{tikzpicture}
     \end{column}
   \end{columns}
-  \nextstep{Same head, data and 20k steps: GRU 0.856 $\to$ 0.946.}{Final results and limits}
+  \nextstep{Weights learned without labels.}{Step 2: end-to-end fine-tuning and inference}
 \end{frame}
+
+{\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\begin{frame}{Transformer, step 2: end-to-end fine-tuning and inference}
+  \begin{columns}[c]
+    \begin{column}{0.54\textwidth}\footnotesize
+      \begin{enumerate}
+        \item \textbf{Customer stream} (8 previous transactions + the payment) as \textbf{one token sequence}: BOS, 12 tokens + SEP each, EOS (119 tokens).
+        \item One \textbf{embedding} ($d=256$) per token, no pooling; RoPE positions.
+        \item 4 decoder blocks: \textbf{causal self-attention} + SwiGLU MLP.
+        \item Keep the \textbf{hidden state at EOS} (256): it has seen all 9 transactions.
+        \item \textbf{Same transformer} on the \textbf{merchant stream}.
+        \item \textbf{Concatenate} (512) $\to$ MLP $\to$ fraud probability.
+      \end{enumerate}
+
+    \end{column}
+    \begin{column}{0.44\textwidth}\centering
+      \begin{tikzpicture}[x=0.27cm,y=1cm]
+        \foreach \r/\l/\yy in {c/customer/1.1,m/merchant/0} {
+          \node[font=\tiny,anchor=west] at (-0.5,\yy+0.3) {\l};
+          \node[draw=csgrey,fill=black!6,minimum width=0.2cm,minimum height=0.32cm,inner sep=0pt] at (-0.2,\yy) {};
+          \foreach \i in {0,...,7} \node[ev,minimum width=0.22cm,minimum height=0.32cm,inner sep=0pt] at (\i+0.4,\yy) {};
+          \node[tgt,minimum width=0.22cm,minimum height=0.32cm,inner sep=0pt] at (8.7,\yy) {};
+          \node[draw=csgrey,fill=black!6,minimum width=0.2cm,minimum height=0.32cm,inner sep=0pt] (p\r) at (9.3,\yy) {};
+        }
+        \node[font=\tiny,csgrey] at (4.5,-0.4) {BOS \dots\ 119 tokens \dots\ EOS};
+        \node[box,minimum height=1.55cm,font=\scriptsize] (g) at (12.6,0.55) {same\\transformer};
+        \draw[-{Stealth},csplum] (pc.east) -- (g.west |- pc); \draw[-{Stealth},csplum] (pm.east) -- (g.west |- pm);
+        \node[box,font=\tiny,inner sep=3pt] (hc) at (19.6,1.1) {$h_{\mathrm{cust}}$ (256)};
+        \node[box,font=\tiny,inner sep=3pt] (hm) at (19.6,0) {$h_{\mathrm{merch}}$ (256)};
+        \draw[-{Stealth},csplum] (g.east |- hc) -- (hc); \draw[-{Stealth},csplum] (g.east |- hm) -- (hm);
+        \node[box,font=\tiny,inner sep=3pt] (cat) at (12.6,-1.15) {concatenate (512)};
+        \node[hot,font=\tiny,inner sep=3pt] (mlp) at (12.6,-2.15) {MLP $\to$ fraud probability};
+        \draw[-{Stealth},csplum] (hm.south) |- (cat.east);
+        \draw[-{Stealth},csplum] (cat) -- (mlp);
+      \end{tikzpicture}
+      \vspace{0.25cm}
+      \begin{tikzpicture}
+        \node[fill=cslight,draw=cslav,rounded corners=3pt,text width=5.7cm,inner sep=5pt,font=\scriptsize,align=left]
+          {\textbf{\color{csplum}End-to-end fine-tuning}: these steps on labelled payments; binary cross-entropy updates the encoder and the MLP together.\\
+           \textbf{\color{csplum}Inference}: the same steps, weights frozen.};
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+  \nextstep{Same streams, head, data, 20k steps: GRU 0.856, transformer 0.946.}{Results}
+\end{frame}}
 
 % ================= PART 6 =================
 \partslide{p6}{6}{Results and limits}
@@ -607,7 +623,7 @@
     \begin{column}{0.66\textwidth}
       \begin{tikzpicture}
         \begin{axis}[xbar,bar shift=0pt,width=7.0cm,height=6.1cm,xmin=0,xmax=1.05,
-          ytick={1,...,7},yticklabels={{Causal transformer, fine-tuned},{GRU, fine-tuned},{CatBoost + behaviour features},{Masked transformer, fine-tuned},{Frozen GRU + XGBoost},{NVIDIA embedding + XGBoost},{XGBoost on fields}},y dir=reverse,bar width=8pt,
+          ytick={1,...,7},yticklabels={{Causal transformer, end-to-end},{GRU, end-to-end},{CatBoost + behaviour features},{Masked transformer, end-to-end},{Frozen GRU + XGBoost},{NVIDIA embedding + XGBoost},{XGBoost on fields}},y dir=reverse,bar width=8pt,
           nodes near coords,nodes near coords style={font=\scriptsize,/pgf/number format/.cd,fixed,precision=3},
           xlabel={Test AP},xlabel style={font=\scriptsize},tick label style={font=\scriptsize},
           axis x line*=bottom,axis y line*=left,enlarge y limits=0.1]
@@ -642,14 +658,14 @@
     \begin{column}{0.48\textwidth}
       \textbf{\color{okgreen}What worked}\\[0.15cm]\small
       \cmark\ Using the card's and merchant's \textbf{history}\\[0.1cm]
-      \cmark\ \textbf{Full fine-tuning} end to end\\[0.1cm]
+      \cmark\ \textbf{End-to-end fine-tuning}\\[0.1cm]
       \cmark\ \textbf{Autoregressive} pretraining\\[0.1cm]
       \cmark\ \textbf{Longer pretraining}\\[0.1cm]
       \cmark\ Transformer over GRU
     \end{column}
     \begin{column}{0.48\textwidth}
       \textbf{\color{csred}What did not}\\[0.15cm]\small
-      \xmark\ One transaction at a time (NVIDIA recipe)\\[0.1cm]
+      \xmark\ One transaction at a time (NVIDIA approach)\\[0.1cm]
       \xmark\ Frozen embeddings + trees\\[0.1cm]
       \xmark\ LoRA, behind full fine-tuning\\[0.1cm]
       \xmark\ Masked (PRAGMA), behind causal\\[0.1cm]

@@ -58,4 +58,4 @@ Later: PaySim / PersonaLedger / NeMo Data Designer; downstream tasks (churn, seg
 
 ## Other documents
 
-- [reports/presentation_2026-12-03/](reports/presentation_2026-12-03/README.md): Beamer deck for the CentraleSupélec presentation of Dec 3 (French `slides_fr.tex` is the current version), built on Dec 2.
+- [reports/presentation_2026-12-03/](reports/presentation_2026-12-03/README.md): Beamer deck for the CentraleSupélec presentation of Dec 3 (`report_2026-12-03.pdf` and its LaTeX source), built on Dec 2.

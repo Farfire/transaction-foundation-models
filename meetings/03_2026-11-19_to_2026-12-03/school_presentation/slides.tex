@@ -1,0 +1,395 @@
+% Foundation models for card fraud detection: what we tried, what worked.
+% Compile: pdflatex slides.tex (twice, for the plan links). Needs logo.png next to it.
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\usepackage{pifont}
+
+% ---------- CentraleSupélec colours ----------
+\definecolor{csplum}{RGB}{108,31,69}
+\definecolor{csred}{RGB}{181,24,46}
+\definecolor{cslav}{RGB}{153,134,178}
+\definecolor{csgrey}{RGB}{110,110,110}
+\definecolor{cslight}{RGB}{246,241,245}
+\definecolor{okgreen}{RGB}{30,130,76}
+
+\newcommand{\cmark}{\textcolor{okgreen}{\ding{51}}}
+\newcommand{\xmark}{\textcolor{csred}{\ding{55}}}
+
+% ---------- Theme ----------
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{normal text}{fg=black!85}
+\setbeamercolor{structure}{fg=csplum}
+\setbeamercolor{frametitle}{fg=csplum}
+\setbeamercolor{alerted text}{fg=csred}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamertemplate{itemize item}{\color{csred}\rule[0.25ex]{0.45em}{0.45em}}
+\setbeamertemplate{itemize subitem}{\color{cslav}--}
+
+\setbeamertemplate{frametitle}{%
+  \vspace*{0.35cm}%
+  \begin{minipage}[t]{0.8\linewidth}\insertframetitle\par
+    \ifx\insertframesubtitle\empty\else{\small\color{csgrey}\insertframesubtitle\par}\fi
+  \end{minipage}%
+  \par\vspace{0.05cm}{\color{cslav}\rule{\linewidth}{0.6pt}}%
+}
+% logo in the top-right corner of every slide
+\setbeamertemplate{background}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=north east,inner sep=0pt] at ($(current page.north east)+(-0.35cm,-0.3cm)$)
+      {\includegraphics[height=0.62cm]{logo.png}};
+  \end{tikzpicture}}
+\setbeamertemplate{footline}{%
+  \hspace{0.5cm}{\scriptsize\color{csgrey}Foundation models for card fraud detection}%
+  \hfill{\scriptsize\color{csgrey}\insertframenumber}\hspace{0.5cm}\vspace{0.25cm}}
+
+% "takeaway -> next" bar that links one slide to the next
+\newcommand{\nextstep}[2]{%
+  \vfill
+  \begin{tikzpicture}
+    \node[fill=cslight,draw=cslav,rounded corners=3pt,text width=\dimexpr\linewidth-12pt\relax,inner sep=6pt,align=left]
+      {\small\textbf{\color{csplum}#1}\hfill{\color{csred}$\Rightarrow$}~\textit{#2}};
+  \end{tikzpicture}}
+
+% section divider slide
+\newcommand{\partslide}[3]{%
+  {\setbeamertemplate{footline}{}
+  \begin{frame}[label=#1]
+    \vfill
+    {\color{cslav}\Large Part #2}\par\vspace{0.2cm}
+    {\color{csplum}\Huge\bfseries #3}\par\vspace{0.3cm}
+    {\color{csred}\rule{3cm}{2pt}}
+    \vfill
+  \end{frame}}}
+
+\tikzset{
+  box/.style={draw=csplum,rounded corners=3pt,fill=white,align=center,font=\small,inner sep=5pt},
+  hot/.style={draw=csred,fill=csred!8,rounded corners=3pt,align=center,font=\small,inner sep=5pt},
+  ev/.style={draw=cslav,fill=cslav!15,minimum width=0.55cm,minimum height=0.55cm,font=\scriptsize},
+  tgt/.style={draw=csred,fill=csred!20,minimum width=0.55cm,minimum height=0.55cm,font=\scriptsize},
+  arr/.style={-{Stealth[length=2.2mm]},thick,csplum},
+}
+
+\title{Foundation Models for Card Fraud Detection}
+\subtitle{What we tried, what worked, what did not}
+\author{Fabian Arfire}
+\institute{CentraleSupélec}
+\date{December 2026}
+
+\begin{document}
+
+% ================= TITLE =================
+{\setbeamertemplate{footline}{}
+\setbeamertemplate{background}{}
+\begin{frame}
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[csplum] (current page.south west) rectangle ($(current page.south east)+(0,0.5cm)$);
+    \node[anchor=south east] at ($(current page.south east)+(-0.6cm,1.0cm)$)
+      {\includegraphics[height=1.3cm]{logo.png}};
+  \end{tikzpicture}
+  \vspace{0.2cm}
+  \begin{minipage}{0.8\linewidth}\raggedright{\color{csplum}\huge\bfseries\inserttitle\par}\end{minipage}\par
+  \vspace{0.3cm}
+  {\color{csgrey}\Large\insertsubtitle\par}
+  \vspace{0.3cm}
+  {\color{csred}\rule{4cm}{2pt}\par}
+  \vspace{0.8cm}
+  {\large\insertauthor\par}
+  {\color{csgrey}\insertinstitute\quad·\quad\insertdate\par}
+\end{frame}}
+
+% ================= PLAN =================
+\begin{frame}{Plan}
+  \begin{tikzpicture}[node distance=0.35cm]
+    \node[box,text width=10.6cm,align=left] (p1) {\hyperlink{p1}{\textbf{1.\ The task and the starting point}} \hfill {\color{csgrey}one transaction at a time}};
+    \node[box,text width=10.6cm,align=left,below=of p1] (p2) {\hyperlink{p2}{\textbf{2.\ How to adapt a pretrained model}} \hfill {\color{csgrey}frozen, LoRA, full fine-tuning}};
+    \node[box,text width=10.6cm,align=left,below=of p2] (p3) {\hyperlink{p3}{\textbf{3.\ Using the card's history}} \hfill {\color{csgrey}GRU, fine-tuned end to end}};
+    \node[box,text width=10.6cm,align=left,below=of p3] (p4) {\hyperlink{p4}{\textbf{4.\ A detour: a time-series foundation model}} \hfill {\color{csgrey}Timestral-5M}};
+    \node[box,text width=10.6cm,align=left,below=of p4] (p5) {\hyperlink{p5}{\textbf{5.\ Autoregressive vs masked modeling}} \hfill {\color{csgrey}transformer}};
+    \node[hot,text width=10.6cm,align=left,below=of p5] (p6) {\hyperlink{p6}{\textbf{6.\ Results and limits}}};
+    \foreach \a/\b in {p1/p2,p2/p3,p3/p4,p4/p5,p5/p6}
+      \draw[arr] ($(\a.south west)+(0.25,0)$) -- ($(\b.north west)+(0.25,0)$);
+  \end{tikzpicture}
+  \hfill
+  \begin{minipage}[b]{2.6cm}\footnotesize\color{csgrey}
+    Each step answers\\ the question left\\ open by the previous one.
+  \end{minipage}
+\end{frame}
+
+% ================= PART 1 =================
+\partslide{p1}{1}{The task and the starting point}
+
+\begin{frame}{The task}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{itemize}
+        \item IBM TabFormer: \textbf{24.4M} synthetic card transactions (1991--2020)
+        \item Fraud is rare: \textbf{0.11\%} of rows
+        \item Goal: a \textbf{foundation model} pretrained on raw transactions, \emph{without labels}, then reused for fraud
+        \item Metric: \textbf{average precision (AP)}\\{\small\color{csgrey}random ranking $\approx$ 0.001}
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \centering\small
+      \begin{tikzpicture}
+        \draw[thick,csgrey,-{Stealth}] (0,0) -- (6.3,0) node[right,font=\scriptsize]{time};
+        \fill[cslav!40] (0,0.15) rectangle (3.4,0.75);
+        \fill[cslav!80] (3.4,0.15) rectangle (4.5,0.75);
+        \fill[csred!70] (4.5,0.15) rectangle (6.0,0.75);
+        \node[font=\scriptsize] at (1.7,0.45) {train};
+        \node[font=\scriptsize] at (3.95,0.45) {valid.};
+        \node[font=\scriptsize,white] at (5.25,0.45) {test};
+        \node[font=\scriptsize,align=center,below] at (5.25,-0.05) {2.44M rows\\2,724 frauds};
+      \end{tikzpicture}\\[0.3cm]
+      Train on the past, choose on validation,\\ score once on the future.
+    \end{column}
+  \end{columns}
+  \nextstep{First: reproduce a published recipe.}{NVIDIA's transaction foundation model}
+\end{frame}
+
+\begin{frame}{Starting point: NVIDIA's recipe}
+  \centering
+  \begin{tikzpicture}[node distance=0.5cm]
+    \node[box] (t) {one\\transaction};
+    \node[box,right=of t] (tok) {12 field tokens\\{\scriptsize amount, MCC, merchant, ...}};
+    \node[box,right=of tok] (llm) {Llama-style decoder\\{\scriptsize 28.95M parameters}};
+    \node[box,right=of llm] (emb) {embedding};
+    \node[hot,right=of emb] (xgb) {XGBoost\\{\scriptsize fraud score}};
+    \draw[arr] (t) -- (tok); \draw[arr] (tok) -- (llm); \draw[arr] (llm) -- (emb); \draw[arr] (emb) -- (xgb);
+  \end{tikzpicture}
+
+  \vspace{0.6cm}
+  \begin{tabular}{lc}
+    \toprule
+    & Test AP \\
+    \midrule
+    XGBoost on the 12 fields & 0.212 \\
+    + NVIDIA embedding & 0.246 \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.3cm}
+  {\small The model sees \textbf{one transaction at a time}: it cannot see what the card did just before.}
+  \nextstep{The embedding barely helps.}{Is the problem frozen embeddings? Try other ways to adapt the model}
+\end{frame}
+
+% ================= PART 2 =================
+\partslide{p2}{2}{How to adapt a pretrained model}
+
+\begin{frame}{Frozen, LoRA or full fine-tuning?}
+  \framesubtitle{Same small pretrained transformer, short runs, 100k test}
+  \begin{columns}[c]
+    \begin{column}{0.42\textwidth}
+      \small
+      \begin{itemize}
+        \item \textbf{Frozen}: keep the weights, train only a classifier (logistic, SVM) on the embedding
+        \item \textbf{LoRA}: freeze the weights, train small low-rank matrices added to them
+        \item \textbf{Full fine-tuning}: update every weight with the fraud loss
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.56\textwidth}
+      \begin{tikzpicture}
+        \begin{axis}[xbar,bar shift=0pt,width=5.6cm,height=4.6cm,xmin=0,xmax=0.32,
+          ytick={1,2,3,4},yticklabels={Full fine-tuning,{LoRA (rank 8)},Frozen + linear SVM,Frozen + logistic},y dir=reverse,bar width=9pt,
+          nodes near coords,nodes near coords style={font=\scriptsize,/pgf/number format/.cd,fixed,precision=3},
+          xlabel={AP},xlabel style={font=\scriptsize},tick label style={font=\scriptsize},
+          axis x line*=bottom,axis y line*=left,enlarge y limits=0.2,
+          xticklabel style={/pgf/number format/fixed}]
+          \addplot[fill=csplum,draw=none] coordinates {(0.252,1) (0.144,2) (0.032,3) (0.027,4)};
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+  \nextstep{Full fine-tuning wins by far.}{Fine-tune everything, and give the model the card's history}
+\end{frame}
+
+% ================= PART 3 =================
+\partslide{p3}{3}{Using the card's history}
+
+\begin{frame}{Two streams of past events, one GRU}
+  \centering
+  \begin{tikzpicture}[x=0.62cm]
+    \node[font=\small,anchor=east] at (-0.3,1) {customer};
+    \node[font=\small,anchor=east] at (-0.3,0) {merchant};
+    \foreach \i in {0,...,7} { \node[ev] at (\i,1) {}; \node[ev] at (\i,0) {}; }
+    \node[tgt] at (8.3,1) {}; \node[tgt] at (8.3,0) {};
+    \node[font=\scriptsize,csgrey] at (3.5,1.65) {8 earlier events};
+    \node[font=\scriptsize,csred] at (8.3,1.65) {target};
+    \node[box,minimum height=1.6cm] (g) at (12.3,0.5) {GRU\\{\scriptsize 6.09M}};
+    \node[hot,minimum height=1.6cm] (h) at (16.3,0.5) {MLP head\\{\scriptsize fraud}};
+    \draw[arr] (8.9,0.5) -- (g.west); \draw[arr] (g) -- (h);
+  \end{tikzpicture}
+
+  \vspace{0.35cm}
+  \begin{columns}[T]
+    \begin{column}{0.38\textwidth}\centering\small
+      \textbf{Pretraining} (no labels): predict the next event\\[0.15cm]
+      \textbf{Fine-tuning}: the whole network on the fraud label
+    \end{column}
+    \begin{column}{0.58\textwidth}\centering\footnotesize
+      \begin{tabular}{lc}
+        \toprule & Test AP\\ \midrule
+        Frozen GRU + XGBoost & 0.472\\
+        \textbf{Fine-tuned end to end} & \textbf{0.889}\\
+        \midrule
+        {\color{csgrey}1.2k / 14k / 40k pretraining steps} & {\color{csgrey}0.76 / 0.86 / 0.89}\\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+  \end{columns}
+  \nextstep{History + end-to-end fine-tuning: 0.25 $\to$ 0.89.}{Could an existing pretrained model do as well?}
+\end{frame}
+
+% ================= PART 4 =================
+\partslide{p4}{4}{A detour: a time-series foundation model}
+
+\begin{frame}{Timestral-5M: forecasting works, fraud does not}
+  \framesubtitle{Mistral's 5M-parameter forecaster; each card $\to$ 7 numeric series}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \small\textbf{Forecast the next transaction} {\color{csgrey}(pinball loss, lower is better)}\\[0.15cm]
+      \begin{tabular}{lc}
+        \toprule
+        Zero-shot & 0.1133\\
+        Head only & 0.1123\\
+        Full + L2 to pretrained weights & 0.1111\\
+        LoRA (rank 8) & 0.1074\\
+        \textbf{Full fine-tuning} & \textbf{0.1049}\\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \small\textbf{Detect fraud}\\[0.15cm]
+      \begin{tabular}{lc}
+        \toprule
+        Forecast error as score & AP 0.005\\
+        LoRA + MLP head & val.\ AP $\le$ 0.14\\
+        {\color{csgrey}GRU, for reference} & {\color{csgrey}val.\ AP 0.91}\\
+        \bottomrule
+      \end{tabular}\\[0.3cm]
+      Numeric series lose \textbf{merchant} and \textbf{MCC}, which carry the fraud signal.
+    \end{column}
+  \end{columns}
+  \nextstep{Dropped.}{Back to our own model: which pretraining objective, which backbone?}
+\end{frame}
+
+% ================= PART 5 =================
+\partslide{p5}{5}{Autoregressive vs masked modeling}
+
+\begin{frame}{Two ways to pretrain without labels}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}\centering
+      \textbf{\color{csplum}Autoregressive (causal)}\\[0.2cm]
+      \begin{tikzpicture}[x=0.62cm]
+        \foreach \i in {0,...,4} \node[ev] at (\i,0) {};
+        \node[tgt] at (5,0) {?};
+        \draw[arr] (4.4,-0.5) to[bend right=30] (5,-0.35);
+      \end{tikzpicture}\\[0.1cm]
+      {\small sees only the past,\\ predicts the \textbf{next} event}
+    \end{column}
+    \begin{column}{0.48\textwidth}\centering
+      \textbf{\color{csplum}Masked}\\[0.2cm]
+      \begin{tikzpicture}[x=0.62cm]
+        \foreach \i in {0,2,3,5} \node[ev] at (\i,0) {};
+        \node[tgt] at (1,0) {?}; \node[tgt] at (4,0) {?};
+      \end{tikzpicture}\\[0.1cm]
+      {\small sees both sides,\\ predicts \textbf{15\% hidden} fields}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.4cm}
+  \centering\small
+  Same Llama-like transformer (6.15M), same data, 20k steps, fine-tuned end to end\\[0.15cm]
+  \begin{tabular}{lcc}
+    \toprule
+    & Validation AP & Test AP\\
+    \midrule
+    \textbf{Causal transformer} & \textbf{0.966} & \textbf{0.946}\\
+    Masked transformer & 0.903 & 0.848\\
+    GRU, same size and steps & 0.877 & 0.856\\
+    \bottomrule
+  \end{tabular}
+  \nextstep{Causal beats masked by +0.10, and the GRU by +0.09.}{Final results and limits}
+\end{frame}
+
+% ================= PART 6 =================
+\partslide{p6}{6}{Results and limits}
+
+\begin{frame}{Results on the 2.44M-row test}
+  \begin{columns}[c]
+    \begin{column}{0.66\textwidth}
+      \begin{tikzpicture}
+        \begin{axis}[xbar,bar shift=0pt,width=7.0cm,height=6.1cm,xmin=0,xmax=1.05,
+          ytick={1,...,7},yticklabels={{Causal transformer, fine-tuned},{GRU, fine-tuned},{CatBoost + behaviour features},{Masked transformer, fine-tuned},{Frozen GRU + XGBoost},{NVIDIA embedding + XGBoost},{XGBoost on fields}},y dir=reverse,bar width=8pt,
+          nodes near coords,nodes near coords style={font=\scriptsize,/pgf/number format/.cd,fixed,precision=3},
+          xlabel={Test AP},xlabel style={font=\scriptsize},tick label style={font=\scriptsize},
+          axis x line*=bottom,axis y line*=left,enlarge y limits=0.1]
+          \addplot[fill=cslav,draw=none] coordinates {
+            (0.889,2) (0.860,3) (0.848,4) (0.472,5) (0.2455,6) (0.210,7)};
+          \addplot[fill=csred,draw=none] coordinates {(0.948,1)};
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.3\textwidth}
+      \small
+      \textbf{\color{csred}Best: 0.948 $\pm$ 0.002}\\{\color{csgrey}3 seeds}\\[0.3cm]
+      In the top \textbf{0.1\%} alerts:\\ \textbf{$\sim$2,270 of 2,724} frauds\\[0.3cm]
+      {\scriptsize\color{csgrey}CatBoost: best tree model, with past-only features built by hand}
+    \end{column}
+  \end{columns}
+  \nextstep{0.21 $\to$ 0.95.}{But how far can we trust this number?}
+\end{frame}
+
+\begin{frame}{Limits}
+  \begin{itemize}
+    \item \textbf{Synthetic data}: the rule ``merchant state = Italy'' alone scores \textbf{0.764} AP
+    \item \textbf{Fraud comes in bursts} on the same card, which favours sequence models
+    \item \textbf{Unseen customers}: the GRU drops from 0.889 to \textbf{0.753}
+    \item Leakage audit: \textbf{all checks pass} (time-ordered splits, past-only histories)
+  \end{itemize}
+  \nextstep{The ranking of methods holds; the absolute number is optimistic.}{Summary}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \textbf{\color{okgreen}What worked}\\[0.15cm]\small
+      \cmark\ Using the card's and merchant's \textbf{history}\\[0.1cm]
+      \cmark\ \textbf{Full fine-tuning} end to end\\[0.1cm]
+      \cmark\ \textbf{Autoregressive} pretraining\\[0.1cm]
+      \cmark\ \textbf{Longer pretraining}\\[0.1cm]
+      \cmark\ Transformer over GRU
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{\color{csred}What did not}\\[0.15cm]\small
+      \xmark\ One transaction at a time (NVIDIA recipe)\\[0.1cm]
+      \xmark\ Frozen embeddings + trees\\[0.1cm]
+      \xmark\ LoRA, behind full fine-tuning\\[0.1cm]
+      \xmark\ Masked modeling, behind causal\\[0.1cm]
+      \xmark\ Timestral: no fraud signal
+    \end{column}
+  \end{columns}
+
+  \vspace{0.5cm}
+  \begin{tikzpicture}
+    \node[fill=cslight,draw=cslav,rounded corners=3pt,text width=\dimexpr\linewidth-12pt\relax,inner sep=6pt]
+      {\small\textbf{\color{csplum}Next:} longer pretraining (80k steps) $\cdot$ walk-forward evaluation over several years $\cdot$ a real dataset};
+  \end{tikzpicture}
+\end{frame}
+
+{\setbeamertemplate{footline}{}
+\begin{frame}
+  \centering\vfill
+  {\color{csplum}\Huge\bfseries Thank you}\\[0.3cm]
+  {\color{csred}\rule{3cm}{2pt}}\\[0.3cm]
+  {\color{csgrey}Questions?}
+  \vfill
+\end{frame}}
+
+\end{document}

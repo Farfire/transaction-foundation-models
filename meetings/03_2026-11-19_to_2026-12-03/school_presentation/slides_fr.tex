@@ -563,7 +563,8 @@
   \vspace{0.2cm}
   \begin{columns}[T]
     \begin{column}{0.55\textwidth}\scriptsize
-      \textbf{\color{csplum}Pourquoi garder seulement 5\,\% des anciennes lignes~?} L'échantillon NVIDIA est enrichi à 2,5\,\% de fraude~: il contient 24,9k fraudes, contre $\sim$600 dans les lignes récentes. Gardé en entier, il noie les fraudes récentes, qui ressemblent à celles du test. Sans lui, il reste trop peu de fraudes pour apprendre.\\[0.08cm]
+      \textbf{\color{csplum}Les anciennes lignes.} Avant mai 2017~: 19,5M transactions, dont 24\,924 fraudes (0,13\,\%). Le notebook NVIDIA garde \textbf{toutes ces fraudes} et seulement $\sim$975k transactions normales tirées au hasard~: 1M lignes, 2,5\,\% de fraude.\\[0.08cm]
+      \textbf{\color{csplum}Pourquoi 5\,\%~?} Gardées en entier, elles apportent 24,9k fraudes d'avant 2017, contre $\sim$600 fraudes récentes~: 97\,\% des fraudes vues seraient anciennes, alors que la fraude du test ne leur ressemble pas. À 0\,\%, il reste trop peu de fraudes.\\[0.08cm]
       {\color{csgrey}Attention~: 0\,\% gagne en validation mais perd 0,11 en test. Le 5\,\% n'a donc pas été choisi sur la validation seule.}
     \end{column}
     \begin{column}{0.42\textwidth}\centering\scriptsize

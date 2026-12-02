@@ -107,11 +107,11 @@
 % ================= PLAN =================
 \begin{frame}{Plan}
   \begin{tikzpicture}[node distance=0.35cm]
-    \node[box,text width=10.6cm,align=left] (p1) {\hyperlink{p1}{\textbf{1.\ The task and the starting point}} \hfill {\color{csgrey}one transaction at a time}};
+    \node[box,text width=10.6cm,align=left] (p1) {\hyperlink{p1}{\textbf{1.\ Task and starting points}} \hfill {\color{csgrey}NVIDIA, PRAGMA, PRAGMATIQ}};
     \node[box,text width=10.6cm,align=left,below=of p1] (p2) {\hyperlink{p2}{\textbf{2.\ How to adapt a pretrained model}} \hfill {\color{csgrey}frozen, LoRA, full fine-tuning}};
     \node[box,text width=10.6cm,align=left,below=of p2] (p3) {\hyperlink{p3}{\textbf{3.\ Using the card's history}} \hfill {\color{csgrey}GRU, fine-tuned end to end}};
     \node[box,text width=10.6cm,align=left,below=of p3] (p4) {\hyperlink{p4}{\textbf{4.\ A detour: a time-series foundation model}} \hfill {\color{csgrey}Timestral-5M}};
-    \node[box,text width=10.6cm,align=left,below=of p4] (p5) {\hyperlink{p5}{\textbf{5.\ Autoregressive vs masked modeling}} \hfill {\color{csgrey}transformer}};
+    \node[box,text width=10.6cm,align=left,below=of p4] (p5) {\hyperlink{p5}{\textbf{5.\ Autoregressive vs masked modeling}} \hfill {\color{csgrey}PRAGMA ideas, transformer}};
     \node[hot,text width=10.6cm,align=left,below=of p5] (p6) {\hyperlink{p6}{\textbf{6.\ Results and limits}}};
     \foreach \a/\b in {p1/p2,p2/p3,p3/p4,p4/p5,p5/p6}
       \draw[arr] ($(\a.south west)+(0.25,0)$) -- ($(\b.north west)+(0.25,0)$);
@@ -123,7 +123,7 @@
 \end{frame}
 
 % ================= PART 1 =================
-\partslide{p1}{1}{The task and the starting point}
+\partslide{p1}{1}{The task and the starting points}
 
 \begin{frame}{The task}
   \begin{columns}[T]
@@ -150,7 +150,37 @@
       Train on the past, choose on validation,\\ score once on the future.
     \end{column}
   \end{columns}
-  \nextstep{First: reproduce a published recipe.}{NVIDIA's transaction foundation model}
+  \nextstep{How do others build such a model?}{Two published recipes}
+\end{frame}
+
+\begin{frame}{Two published recipes}
+  \begin{columns}[T]
+    \begin{column}{0.47\textwidth}
+      \begin{tikzpicture}
+        \node[box,text width=5.6cm,align=left] {
+          \textbf{\color{csplum}NVIDIA} {\scriptsize\color{csgrey}blueprint}\\[0.15cm]
+          \cmark\ code, weights, data (IBM)\\
+          \cmark\ can be reproduced as is};
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \begin{tikzpicture}
+        \node[box,text width=5.6cm,align=left] {
+          \textbf{\color{csplum}PRAGMA} {\scriptsize\color{csgrey}Revolut}\\[0.15cm]
+          \cmark\ paper with its principles\\
+          \xmark\ no code, no weights, no data};
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.4cm}
+  \centering\small
+  \begin{tikzpicture}[node distance=0.4cm]
+    \node[box] (n) {start from NVIDIA\\{\scriptsize\color{csgrey}reproduce, then improve}};
+    \node[box,right=1.2cm of n] (p) {PRAGMA's ideas\\{\scriptsize\color{csgrey}tested one by one (part 5)}};
+    \node[box,right=1.2cm of p] (q) {PRAGMATIQ\\{\scriptsize\color{csgrey}public simulator inspired by PRAGMA}};
+  \end{tikzpicture}
+  \nextstep{Main line: NVIDIA's recipe on IBM TabFormer.}{Reproduce it}
 \end{frame}
 
 \begin{frame}{Starting point: NVIDIA's recipe}
@@ -176,7 +206,32 @@
 
   \vspace{0.3cm}
   {\small The model sees \textbf{one transaction at a time}: it cannot see what the card did just before.}
-  \nextstep{The embedding barely helps.}{Is the problem frozen embeddings? Try other ways to adapt the model}
+  \nextstep{The embedding barely helps.}{Is IBM just hard? Same recipes on a second dataset}
+\end{frame}
+
+\begin{frame}{A second dataset: the PRAGMATIQ simulator}
+  \framesubtitle{Same recipes, same 100k-row test size}
+  \begin{columns}[c]
+    \begin{column}{0.56\textwidth}\centering\small
+      \begin{tabular}{lcc}
+        \toprule
+        Test AP & IBM & PRAGMATIQ\\
+        \midrule
+        XGBoost on fields + embedding & 0.243 & \textbf{0.982}\\
+        XGBoost + account history & 0.078 & \textbf{0.987}\\
+        Logistic blend of detectors & 0.314 & \textbf{0.995}\\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.4\textwidth}\small
+      \begin{itemize}
+        \item Near-perfect scores at once
+        \item The signal sits in the current payment's fields
+        \item Every model scores high: it \textbf{cannot rank} them
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \nextstep{PRAGMATIQ's fraud is too easy: dropped.}{Back to IBM: is the problem frozen embeddings?}
 \end{frame}
 
 % ================= PART 2 =================
@@ -282,6 +337,34 @@
 % ================= PART 5 =================
 \partslide{p5}{5}{Autoregressive vs masked modeling}
 
+\begin{frame}{PRAGMA's ideas, one at a time}
+  \framesubtitle{Short runs, frozen embedding + XGBoost, 100k test}
+  \begin{columns}[c]
+    \begin{column}{0.55\textwidth}
+      \begin{tikzpicture}
+        \begin{axis}[xbar,bar shift=0pt,width=6.2cm,height=4.8cm,xmin=0,xmax=0.24,
+          ytick={1,...,5},yticklabels={Causal (reference),{+ typed tokens},{+ PRAGMA masking},{+ relative time},{+ hierarchy}},
+          y dir=reverse,bar width=9pt,
+          nodes near coords,nodes near coords style={font=\scriptsize,/pgf/number format/.cd,fixed,precision=3},
+          xlabel={AP},xlabel style={font=\scriptsize},tick label style={font=\scriptsize},
+          axis x line*=bottom,axis y line*=left,enlarge y limits=0.15,
+          xticklabel style={/pgf/number format/fixed}]
+          \addplot[fill=cslav,draw=none] coordinates {(0.073,1) (0.184,2) (0.103,4) (0.175,5)};
+          \addplot[fill=csred,draw=none] coordinates {(0.193,3)};
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.42\textwidth}\small
+      \begin{itemize}
+        \item Only \textbf{PRAGMA masking} helps with both tree heads
+        \item Relative time, hierarchy: not conclusive
+        \item Short runs: 1,200 steps, frozen weights
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \nextstep{Masking looks better in short frozen runs.}{Does it hold at full scale, fine-tuned?}
+\end{frame}
+
 \begin{frame}{Two ways to pretrain without labels}
   \begin{columns}[T]
     \begin{column}{0.48\textwidth}\centering
@@ -371,7 +454,8 @@
       \xmark\ One transaction at a time (NVIDIA recipe)\\[0.1cm]
       \xmark\ Frozen embeddings + trees\\[0.1cm]
       \xmark\ LoRA, behind full fine-tuning\\[0.1cm]
-      \xmark\ Masked modeling, behind causal\\[0.1cm]
+      \xmark\ Masked (PRAGMA), behind causal\\[0.1cm]
+      \xmark\ PRAGMATIQ: too easy to rank models\\[0.1cm]
       \xmark\ Timestral: no fraud signal
     \end{column}
   \end{columns}

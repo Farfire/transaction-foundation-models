@@ -35,7 +35,7 @@ These rules apply to humans and AI assistants alike. `CLAUDE.md` points here.
 `data/` (raw IBM TabFormer CSV, embeddings, tokens, checkpoints), raw run outputs inside `results/` (`*.npz`, `*.npy`, `*.log`, `*.out`, checkpoints), `pragmatiq-benchmark/data/` and `vendor/` live only on Fabian's Mac. There is no backup of derived data (Fabian's decision): rebuild it with the commands in [README.md](README.md). `.venv` is rebuilt from `requirements.txt` (Python 3.12); the PRAGMATIQ scripts also need `vendor/pragmatiq` (see `pragmatiq-benchmark/README.md`).
 
 ## Never commit
-Data (`data/`, csv / npz / parquet / zip), model weights (`*.pt`, `*.safetensors`, `adapter.*`), `vendor/`, `tmp/`, `output/`, PDFs, credentials, or absolute personal paths. Use environment variables (for example `COLAB_DRIVE_DIR`) or flags instead. Keep files under 50 MB.
+Data (`data/`, csv / npz / parquet / zip), model weights (`*.pt`, `*.safetensors`, `adapter.*`), `vendor/`, `tmp/`, `output/`, credentials, or absolute personal paths. Use environment variables (for example `COLAB_DRIVE_DIR`) or flags instead. Keep files under 50 MB.
 
 ## Git
 One feature branch per approach or piece of work, merged into `main` with a short English description.

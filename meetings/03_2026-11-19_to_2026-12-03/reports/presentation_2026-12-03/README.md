@@ -6,4 +6,6 @@ Beamer deck presenting the project's approaches and results to the school side. 
 - `slides.tex`: earlier English version (30 slides, older structure). Not updated after the French restructuring.
 - `logo.png`: CentraleSupélec | Université Paris-Saclay logo, cropped from the public template `baunilhamarga/supelec-report` (`figures/institution-logo.pdf`).
 
-Compile with `pdflatex slides_fr.tex` twice (plan links); needs beamer, TikZ and pgfplots (TeX Live). On Overleaf: upload `slides_fr.tex` and `logo.png` (New Project → Upload Project). The compiled PDF is not committed (repo rule).
+- **`slides_fr.pdf`: the compiled French deck.** Rebuild it after any change to `slides_fr.tex`.
+
+Compile with `pdflatex slides_fr.tex` twice (plan links); needs beamer, TikZ and pgfplots (TeX Live). On Overleaf: upload `slides_fr.tex` and `logo.png` (New Project → Upload Project).

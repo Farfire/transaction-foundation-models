@@ -262,14 +262,14 @@
 \partslide{p2}{2}{Adapter un modèle pré-entraîné}
 
 \begin{frame}{Gelé, LoRA ou full fine-tuning~?}
-  \framesubtitle{Même petit transformer pré-entraîné, runs courts, test 100k}
+  \framesubtitle{Transformer causal, 1,2k pas, historique client + marchand, 35k lignes}
   \begin{columns}[c]
     \begin{column}{0.42\textwidth}
       \small
       \begin{itemize}
         \item \textbf{Gelé}~: on garde les poids, on entraîne seulement un classifieur (logistique, SVM) sur l'embedding
         \item \textbf{LoRA}~: poids gelés, on entraîne de petites matrices de faible rang ajoutées aux poids
-        \item \textbf{Full fine-tuning}~: tous les poids mis à jour avec la loss de fraude
+        \item \textbf{Full fine-tuning} (= end-to-end)~: tous les poids du transformer + la tête, avec la loss de fraude
       \end{itemize}
     \end{column}
     \begin{column}{0.56\textwidth}
@@ -285,7 +285,7 @@
       \end{tikzpicture}
     \end{column}
   \end{columns}
-  \nextstep{Le full fine-tuning gagne de loin.}{Fine-tuning end-to-end, avec l'historique de la carte}
+  \nextstep{Le fine-tuning end-to-end gagne, mais à petite échelle.}{Passer à l'échelle}
 \end{frame}
 
 % ================= PART 3 =================
@@ -322,7 +322,7 @@
       \end{tabular}}
     \end{column}
   \end{columns}
-  \nextstep{Historique + fine-tuning end-to-end~: 0,25 $\to$ 0,89.}{D'abord~: les tokens}
+  \nextstep{À l'échelle, fine-tuning end-to-end~: 0,472 $\to$ 0,889.}{D'abord~: les tokens}
 \end{frame}
 
 \begin{frame}{Entrée~: une transaction = 12 tokens}

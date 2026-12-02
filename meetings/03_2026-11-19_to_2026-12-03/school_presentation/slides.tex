@@ -261,14 +261,14 @@
 \partslide{p2}{2}{How to adapt a pretrained model}
 
 \begin{frame}{Frozen, LoRA or full fine-tuning?}
-  \framesubtitle{Same small pretrained transformer, short runs, 100k test}
+  \framesubtitle{Causal transformer, 1.2k steps, customer + merchant history, 35k rows}
   \begin{columns}[c]
     \begin{column}{0.42\textwidth}
       \small
       \begin{itemize}
         \item \textbf{Frozen}: keep the weights, train only a classifier (logistic, SVM) on the embedding
         \item \textbf{LoRA}: freeze the weights, train small low-rank matrices added to them
-        \item \textbf{Full fine-tuning}: update every weight with the fraud loss
+        \item \textbf{Full fine-tuning} (= end-to-end): every weight of the transformer + the head, with the fraud loss
       \end{itemize}
     \end{column}
     \begin{column}{0.56\textwidth}
@@ -284,7 +284,7 @@
       \end{tikzpicture}
     \end{column}
   \end{columns}
-  \nextstep{Full fine-tuning wins by far.}{End-to-end fine-tuning, with the card's history}
+  \nextstep{End-to-end wins by far, but at small scale.}{Scale it up}
 \end{frame}
 
 % ================= PART 3 =================
@@ -321,7 +321,7 @@
       \end{tabular}
     \end{column}
   \end{columns}
-  \nextstep{History + end-to-end fine-tuning: 0.25 $\to$ 0.89.}{First: how a transaction becomes tokens}
+  \nextstep{At scale, end-to-end fine-tuning: 0.472 $\to$ 0.889.}{First: how a transaction becomes tokens}
 \end{frame}
 
 \begin{frame}{Input: one transaction = 12 tokens}

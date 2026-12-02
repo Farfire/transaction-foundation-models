@@ -6,7 +6,7 @@
 \usepackage{lmodern}
 \usepackage{booktabs}
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta,positioning,calc}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.16}
 \usepackage{pifont}
@@ -298,7 +298,59 @@
       \end{tabular}
     \end{column}
   \end{columns}
-  \nextstep{History + end-to-end fine-tuning: 0.25 $\to$ 0.89.}{Could an existing pretrained model do as well?}
+  \nextstep{History + end-to-end fine-tuning: 0.25 $\to$ 0.89.}{How the GRU reads a stream, in detail}
+\end{frame}
+
+\begin{frame}{Inside the GRU}
+  \framesubtitle{Same encoder for the customer stream and the merchant stream}
+  \centering
+  \begin{tikzpicture}[x=1cm,y=0.68cm]
+    \node[font=\tiny,csgrey,anchor=west] at (4.6,1.95) {one event = 12 field tokens};
+    \foreach \i/\t in {0/amt,1/MCC,2/merch.,3/city} \node[ev,minimum width=0.85cm,minimum height=0.45cm,font=\tiny] (f\i) at (0.45+\i*0.95,1.95) {\t};
+    \node[font=\scriptsize] at (4.25,1.95) {$\cdots$};
+    \node[draw=cslav,fill=cslav!40,circle,inner sep=0.5pt,font=\scriptsize] (sum) at (2.1,1.1) {$+$};
+    \foreach \i in {0,...,3} \draw[-{Stealth},cslav] (f\i.south) -- (sum);
+    \node[font=\tiny,csgrey,anchor=west] at (2.4,1.1) {each token $\to$ vector (256), summed};
+    \foreach \i/\l in {0/1,1/2,2/{\dots},3/8} {
+      \node[ev,minimum width=0.7cm,minimum height=0.45cm,font=\tiny] (e\i) at (0.4+\i*1.3,0) {$e_{\l}$};
+      \node[box,minimum width=0.7cm,font=\tiny,inner sep=2pt] (g\i) at (0.4+\i*1.3,-1.1) {GRU};
+      \draw[-{Stealth},csplum] (e\i) -- (g\i);
+    }
+    \node[tgt,minimum width=0.7cm,minimum height=0.45cm,font=\tiny] (e4) at (5.6,0) {pay};
+    \node[box,minimum width=0.7cm,font=\tiny,inner sep=2pt] (g4) at (5.6,-1.1) {GRU};
+    \draw[-{Stealth},csplum] (e4) -- (g4);
+    \foreach \a/\b in {0/1,1/2,2/3,3/4} \draw[-{Stealth},csplum] (g\a) -- (g\b);
+    \draw[-{Stealth},cslav] (sum) -- (e0.north);
+    \node[font=\tiny,csgrey] at (2.35,-1.75) {8 earlier events, oldest first};
+    \node[font=\tiny,csred] at (5.6,0.5) {the payment};
+    \node[box,font=\scriptsize] (hu) at (7.4,-1.1) {$h$\\{\tiny 512 numbers}};
+    \draw[arr] (g4) -- (hu);
+    \node[font=\tiny,csgrey,align=center] at (7.4,0.05) {last state =\\stream embedding};
+    \node[box,font=\scriptsize] (cat) at (9.6,-1.1) {[$h_{\mathrm{cust.}}$ ; $h_{\mathrm{merch.}}$]\\{\tiny 1,024 numbers}};
+    \node[hot,font=\scriptsize] (mlp) at (12.0,-1.1) {MLP\\{\tiny $\to$ fraud prob.}};
+    \draw[arr] (hu) -- (cat); \draw[arr] (cat) -- (mlp);
+  \end{tikzpicture}
+
+  \vspace{0.15cm}
+  \begin{columns}[T]
+    \begin{column}{0.45\textwidth}\scriptsize
+      \textbf{\color{csplum}Pretraining} (no labels): from the state after event $t$, predict the 12 fields of event $t{+}1$ (cross-entropy), windows of 17 events\\[0.08cm]
+      \textbf{\color{csplum}Fine-tuning}: binary cross-entropy on fraud, every weight updated\\[0.08cm]
+    \end{column}
+    \begin{column}{0.52\textwidth}\scriptsize
+      \resizebox{\linewidth}{!}{\begin{tabular}{@{}lll@{}}
+        \toprule
+        & \textbf{Classifier input} & \textbf{Classifier}\\
+        \midrule
+        NVIDIA & 1 embedding (PCA 64) + 12 fields & XGBoost\\
+        Frozen GRU & 2 embeddings + 12 fields & XGBoost\\
+        \textbf{Fine-tuned GRU} & \textbf{2 embeddings} & \textbf{MLP}\\
+        \bottomrule
+      \end{tabular}}\\[0.1cm]
+      {\color{csgrey}The payment is the last event of each stream; the two embeddings are concatenated, not compared.}
+    \end{column}
+  \end{columns}
+  \nextstep{End to end: 0.472 $\to$ 0.889.}{Could an existing pretrained model do as well?}
 \end{frame}
 
 % ================= PART 4 =================
@@ -398,7 +450,50 @@
     GRU, same size and steps & 0.877 & 0.856\\
     \bottomrule
   \end{tabular}
-  \nextstep{Causal beats masked by +0.10, and the GRU by +0.09.}{Final results and limits}
+  \nextstep{Causal beats masked by +0.10, and the GRU by +0.09.}{How the causal transformer works}
+\end{frame}
+
+\begin{frame}{Inside the causal transformer}
+  \framesubtitle{Same streams, same head as the GRU; only the encoder changes}
+  \centering
+  \begin{tikzpicture}[x=1cm,y=1cm]
+    \tikzset{tk/.style={draw=cslav,fill=cslav!15,minimum width=0.5cm,minimum height=0.45cm,font=\tiny,inner sep=1pt},
+             tt/.style={draw=csred,fill=csred!18,minimum width=0.5cm,minimum height=0.45cm,font=\tiny,inner sep=1pt},
+             sp/.style={draw=csgrey,fill=black!6,minimum width=0.5cm,minimum height=0.45cm,font=\tiny,inner sep=1pt}}
+    \node[sp] (b) at (0,0) {BOS};
+    \node[tk] at (0.6,0) {amt}; \node[tk] at (1.15,0) {MCC}; \node[font=\tiny] at (1.65,0) {$\cdots$}; \node[sp] at (2.15,0) {SEP};
+    \node[font=\scriptsize] at (2.85,0) {$\cdots$};
+    \node[tk] at (3.55,0) {amt}; \node[tk] at (4.1,0) {MCC}; \node[font=\tiny] at (4.6,0) {$\cdots$}; \node[sp] at (5.1,0) {SEP};
+    \node[tt] at (5.75,0) {amt}; \node[tt] at (6.3,0) {MCC}; \node[font=\tiny] at (6.8,0) {$\cdots$}; \node[sp] at (7.3,0) {SEP};
+    \node[sp] (eos) at (7.95,0) {EOS};
+    \draw[decorate,decoration={brace,mirror,amplitude=3pt},csgrey] (0.35,-0.35) -- (2.4,-0.35) node[midway,below=2pt,font=\tiny] {event 1: 12 tokens};
+    \draw[decorate,decoration={brace,mirror,amplitude=3pt},csgrey] (3.3,-0.35) -- (5.35,-0.35) node[midway,below=2pt,font=\tiny] {event 8};
+    \draw[decorate,decoration={brace,mirror,amplitude=3pt},csred] (5.5,-0.35) -- (7.55,-0.35) node[midway,below=2pt,font=\tiny,csred] {the payment};
+    % blocks
+    \node[box,minimum width=8.5cm,minimum height=0.9cm,font=\scriptsize] (blk) at (3.97,1.25)
+      {4 blocks: causal attention + MLP \quad{\tiny\color{csgrey}(Llama-like: RMSNorm, RoPE, SwiGLU)}};
+    \draw[arr] (3.97,0.3) -- (blk.south);
+    \node[font=\tiny,csgrey,anchor=west] at (-0.3,2.05) {each token sees only the tokens before it};
+    % output
+    \node[box,font=\scriptsize] (h) at (10.0,1.25) {state at EOS\\{\tiny 256 numbers}};
+    \draw[arr] (blk.east) -- (h);
+    \node[box,font=\scriptsize,align=center] (cat) at (10.0,-0.35) {[$h_{\mathrm{cust.}}$ ; $h_{\mathrm{merch.}}$]};
+    \node[hot,font=\scriptsize] (mlp) at (12.5,-0.35) {MLP\\{\tiny $\to$ fraud prob.}};
+    \draw[arr] (h) -- (cat); \draw[arr] (cat) -- (mlp);
+  \end{tikzpicture}
+
+  \vspace{0.3cm}
+  \begin{columns}[T]
+    \begin{column}{0.47\textwidth}\scriptsize
+      \textbf{\color{csplum}GRU}: the 12 fields of an event are summed into one vector, then read event by event\\[0.12cm]
+      \textbf{\color{csplum}Transformer}: each field stays its own token (13 per event with SEP); attention can look at any earlier token directly
+    \end{column}
+    \begin{column}{0.49\textwidth}\scriptsize
+      \textbf{\color{csplum}Pretraining} (no labels): predict every next token, i.e.\ the next event field by field (cross-entropy), on windows of 17 events\\[0.12cm]
+      \textbf{\color{csplum}Fine-tuning}: same as the GRU, binary cross-entropy, every weight updated
+    \end{column}
+  \end{columns}
+  \nextstep{Same head, data and 20k steps: GRU 0.856 $\to$ 0.946.}{Final results and limits}
 \end{frame}
 
 % ================= PART 6 =================

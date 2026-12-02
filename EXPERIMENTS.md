@@ -32,4 +32,5 @@ Status values: **tested** (done, conclusion reached), **not tested** (planned, n
 
 - Search by approach number (`approaches/NN_*`), by script name (each README lists its scripts), or by result file (`results/r3/`, `results/r4/`).
 - Work by supervisor-meeting period, with weekly agent reports: [meetings/](meetings/README.md).
+- Reports and presentations live in each period's `reports/` folder (latest: [meetings/03_.../reports/presentation_2026-12-03](meetings/03_2026-11-19_to_2026-12-03/reports/presentation_2026-12-03/README.md), the Dec 3 deck).
 - Script prefixes map to periods: `nvidia_*` / `fraud_*` = Nov 18, `pragmatiq-benchmark/` = Nov 19, `r3_*` = Nov 20–26, `r4_*` = Nov 26–28.

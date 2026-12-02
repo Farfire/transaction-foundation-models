@@ -54,4 +54,8 @@ Later: PaySim / PersonaLedger / NeMo Data Designer; downstream tasks (churn, seg
 
 - [week_2026-W47_nov19-22.md](week_2026-W47_nov19-22.md) (Nov 19 after 17:00 – Nov 22)
 - [week_2026-W48.md](week_2026-W48.md) (Nov 23–29)
-- Next: `week_2026-W49_nov30-dec03.md` (create it on Mon Nov 30; it ends at meeting 4)
+- [week_2026-W49_nov30-dec03.md](week_2026-W49_nov30-dec03.md) (Nov 30 – Dec 3; ends at meeting 4)
+
+## Other documents
+
+- [reports/presentation_2026-12-03/](reports/presentation_2026-12-03/README.md): Beamer deck for the CentraleSupélec presentation of Dec 3 (French `slides_fr.tex` is the current version), built on Dec 2.

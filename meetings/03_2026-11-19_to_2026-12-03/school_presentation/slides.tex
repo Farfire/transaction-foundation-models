@@ -78,8 +78,8 @@
 
 \title{Foundation Models for Card Fraud Detection}
 \subtitle{What we tried, what worked, what did not}
-\author{Fabian Arfire}
-\institute{CentraleSupélec}
+\author{Fabian Arfire \quad·\quad Yasmine Darfaf}
+\institute{CentraleSupélec \quad$\times$\quad Sia}
 \date{December 2026}
 
 \begin{document}
@@ -99,9 +99,12 @@
   {\color{csgrey}\Large\insertsubtitle\par}
   \vspace{0.3cm}
   {\color{csred}\rule{4cm}{2pt}\par}
-  \vspace{0.8cm}
+  \vspace{0.6cm}
   {\large\insertauthor\par}
-  {\color{csgrey}\insertinstitute\quad·\quad\insertdate\par}
+  \vspace{0.1cm}
+  {\small\color{csgrey}Sia tutors: Adrien Chaillout Morlot \quad·\quad Matthias Picard\par}
+  \vspace{0.1cm}
+  {\small\color{csgrey}\insertinstitute\quad·\quad\insertdate\par}
 \end{frame}}
 
 % ================= PLAN =================
@@ -124,6 +127,24 @@
 
 % ================= PART 1 =================
 \partslide{p1}{1}{The task and the starting points}
+
+\begin{frame}{Project goal: one model, several tasks}
+  \centering
+  \begin{tikzpicture}[node distance=0.35cm]
+    \node[box,minimum width=4.2cm,minimum height=1.3cm] (fm) {\textbf{Transaction foundation model}\\{\scriptsize pretrained on raw transactions, no labels}};
+    \node[hot,right=1.6cm of fm,yshift=1.45cm,minimum width=4.6cm] (t1) {\textbf{Fraud detection} \quad{\scriptsize current focus}};
+    \node[box,below=0.18cm of t1,minimum width=4.6cm,draw=cslav,text=csgrey] (t2) {Customer segmentation};
+    \node[box,below=0.18cm of t2,minimum width=4.6cm,draw=cslav,text=csgrey] (t3) {Credit risk};
+    \node[box,below=0.18cm of t3,minimum width=4.6cm,draw=cslav,text=csgrey] (t4) {Churn, anti-money laundering};
+    \node[box,below=0.18cm of t4,minimum width=4.6cm,draw=cslav,text=csgrey] (t5) {Next-purchase recommendation};
+    \draw[arr,csred] (fm.east) -- (t1.west);
+    \foreach \t in {t2,t3,t4,t5} \draw[-{Stealth},cslav,dashed] (fm.east) -- (\t.west);
+  \end{tikzpicture}
+
+  \vspace{0.3cm}
+  {\small The same pretrained weights are meant to be reused, then specialised for each task.}
+  \nextstep{For now, we focus only on fraud detection.}{The fraud task}
+\end{frame}
 
 \begin{frame}{The task}
   \begin{columns}[T]
@@ -331,12 +352,12 @@
 
   \begin{columns}[T]
     \begin{column}{0.49\textwidth}\scriptsize
-      \textbf{\color{csplum}Encoder.} Each field is mapped to a learned token embedding ($d=256$), and the 12 embeddings are sum-pooled into one event embedding. A 2-layer GRU (hidden size 512) reads the 8 earlier events, oldest first, then the payment; its final hidden state is the stream embedding.\\[0.08cm]
-      \textbf{\color{csplum}Classifier.} The same GRU encodes both streams; the two embeddings are concatenated (not compared) and fed to an MLP.
+      \textbf{\color{csplum}Encoder.} Each field has a learned token embedding ($d=256$); the 12 are sum-pooled into one event embedding. A 2-layer GRU (hidden 512) reads the 8 earlier events, then the payment; its final hidden state is the stream embedding.\\[0.08cm]
+      \textbf{\color{csplum}Classifier.} One GRU for both streams; the two embeddings are concatenated (not compared) and fed to an MLP.
     \end{column}
     \begin{column}{0.48\textwidth}\scriptsize
-      \textbf{\color{csplum}Pretraining} (self-supervised). At each step, the hidden state predicts the 12 fields of the next event (cross-entropy over the token vocabulary).\\[0.08cm]
-      \textbf{\color{csplum}Fine-tuning.} GRU and MLP trained together, binary cross-entropy on the fraud label.\\[0.08cm]
+      \textbf{\color{csplum}Pretraining.} The hidden state predicts the 12 fields of the next event: softmax over the 6,252-token vocabulary, loss $=-\log p(\text{true token})$.\\[0.08cm]
+      \textbf{\color{csplum}Fine-tuning.} All weights, binary cross-entropy on fraud.\\[0.08cm]
       \resizebox{\linewidth}{!}{\begin{tabular}{@{}lll@{}}
         \toprule
         & \textbf{Classifier input} & \textbf{Classifier}\\
@@ -479,12 +500,12 @@
   \vspace{0.15cm}
   \begin{columns}[T]
     \begin{column}{0.49\textwidth}\scriptsize
-      \textbf{\color{csplum}Encoder.} The stream is flattened into one token sequence: BOS, then 13 tokens per event (12 fields + SEP), the payment last, then EOS. Every token keeps its own embedding ($d=256$); positions are encoded with RoPE. Four Llama-like decoder blocks apply causal self-attention (grouped-query attention) and a SwiGLU MLP, with RMSNorm. The hidden state at EOS has attended to every earlier token: it is the stream embedding.
+      \textbf{\color{csplum}Encoder.} The stream is flattened into one sequence: BOS, 13 tokens per event (12 fields + SEP), the payment last, EOS. Each token keeps its own embedding ($d=256$), with RoPE positions. Four Llama-like decoder blocks apply causal self-attention (grouped-query) and a SwiGLU MLP. The hidden state at EOS is the stream embedding.
     \end{column}
     \begin{column}{0.48\textwidth}\scriptsize
       \textbf{\color{csplum}Difference with the GRU.} Fields are not pooled: attention can relate any field of the payment to any field of an earlier event.\\[0.1cm]
-      \textbf{\color{csplum}Pretraining} (self-supervised). Next-token prediction with a cross-entropy loss, so the model predicts the next event field by field.\\[0.1cm]
-      \textbf{\color{csplum}Fine-tuning.} Same classifier, input and loss as the GRU: concatenated customer and merchant embeddings, MLP, binary cross-entropy.
+      \textbf{\color{csplum}Pretraining} (self-supervised). Each position predicts the next token; loss $=-\log p(\text{true token})$. Over one event, all 12 fields are predicted one after the other, each seeing the fields before it.\\[0.1cm]
+      \textbf{\color{csplum}Fine-tuning.} Same as the GRU: customer + merchant embeddings, MLP, binary cross-entropy.
     \end{column}
   \end{columns}
   \nextstep{Same head, data and 20k steps: GRU 0.856 $\to$ 0.946.}{Final results and limits}

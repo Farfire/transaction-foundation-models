@@ -1,0 +1,750 @@
+% Modèles de fondation pour la détection de fraude (version française de slides.tex).
+% Compiler : pdflatex slides_fr.tex (deux fois, pour les liens du plan). logo.png doit être à côté.
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\pgfkeys{/pgf/number format/use comma}
+\usepackage{pifont}
+
+% ---------- CentraleSupélec colours ----------
+\definecolor{csplum}{RGB}{108,31,69}
+\definecolor{csred}{RGB}{181,24,46}
+\definecolor{cslav}{RGB}{153,134,178}
+\definecolor{csgrey}{RGB}{110,110,110}
+\definecolor{cslight}{RGB}{246,241,245}
+\definecolor{okgreen}{RGB}{30,130,76}
+
+\newcommand{\cmark}{\textcolor{okgreen}{\ding{51}}}
+\newcommand{\xmark}{\textcolor{csred}{\ding{55}}}
+
+% ---------- Theme ----------
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{normal text}{fg=black!85}
+\setbeamercolor{structure}{fg=csplum}
+\setbeamercolor{frametitle}{fg=csplum}
+\setbeamercolor{alerted text}{fg=csred}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamertemplate{itemize item}{\color{csred}\rule[0.25ex]{0.45em}{0.45em}}
+\setbeamertemplate{itemize subitem}{\color{cslav}--}
+\setbeamertemplate{enumerate items}[circle]
+\setbeamercolor{item projected}{bg=csred,fg=white}
+
+\setbeamertemplate{frametitle}{%
+  \vspace*{0.35cm}%
+  \begin{minipage}[t]{0.8\linewidth}\insertframetitle\par
+    \ifx\insertframesubtitle\empty\else{\small\color{csgrey}\insertframesubtitle\par}\fi
+  \end{minipage}%
+  \par\vspace{0.05cm}{\color{cslav}\rule{\linewidth}{0.6pt}}%
+}
+% logo in the top-right corner of every slide
+\setbeamertemplate{background}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=north east,inner sep=0pt] at ($(current page.north east)+(-0.35cm,-0.3cm)$)
+      {\includegraphics[height=0.62cm]{logo.png}};
+  \end{tikzpicture}}
+\setbeamertemplate{footline}{%
+  \hspace{0.5cm}{\scriptsize\color{csgrey}Modèles de fondation pour la détection de fraude}%
+  \hfill{\scriptsize\color{csgrey}\insertframenumber}\hspace{0.5cm}\vspace{0.25cm}}
+
+% "takeaway -> next" bar that links one slide to the next
+\newcommand{\nextstep}[2]{%
+  \vfill
+  \begin{tikzpicture}
+    \node[fill=cslight,draw=cslav,rounded corners=3pt,text width=\dimexpr\linewidth-12pt\relax,inner sep=6pt,align=left]
+      {\small\textbf{\color{csplum}#1}\hfill{\color{csred}$\Rightarrow$}~\textit{#2}};
+  \end{tikzpicture}}
+
+% section divider slide
+\newcommand{\partslide}[3]{%
+  {\setbeamertemplate{footline}{}
+  \begin{frame}[label=#1]
+    \vfill
+    {\color{cslav}\Large Partie #2}\par\vspace{0.2cm}
+    {\color{csplum}\Huge\bfseries #3}\par\vspace{0.3cm}
+    {\color{csred}\rule{3cm}{2pt}}
+    \vfill
+  \end{frame}}}
+
+\tikzset{
+  box/.style={draw=csplum,rounded corners=3pt,fill=white,align=center,font=\small,inner sep=5pt},
+  hot/.style={draw=csred,fill=csred!8,rounded corners=3pt,align=center,font=\small,inner sep=5pt},
+  ev/.style={draw=cslav,fill=cslav!15,minimum width=0.55cm,minimum height=0.55cm,font=\scriptsize},
+  tgt/.style={draw=csred,fill=csred!20,minimum width=0.55cm,minimum height=0.55cm,font=\scriptsize},
+  arr/.style={-{Stealth[length=2.2mm]},thick,csplum},
+}
+
+\title{Modèles de fondation pour la détection de fraude à la carte}
+\subtitle{Ce que nous avons testé, ce qui a marché, ce qui n'a pas marché}
+\author{Fabian Arfire \quad·\quad Yasmine Darfaf}
+\institute{CentraleSupélec \quad$\times$\quad Sia}
+\date{Décembre 2026}
+
+\begin{document}
+
+% ================= TITLE =================
+{\setbeamertemplate{footline}{}
+\setbeamertemplate{background}{}
+\begin{frame}
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[csplum] (current page.south west) rectangle ($(current page.south east)+(0,0.5cm)$);
+    \node[anchor=south east] at ($(current page.south east)+(-0.6cm,1.0cm)$)
+      {\includegraphics[height=1.3cm]{logo.png}};
+  \end{tikzpicture}
+  \vspace{0.2cm}
+  \begin{minipage}{0.8\linewidth}\raggedright{\color{csplum}\huge\bfseries\inserttitle\par}\end{minipage}\par
+  \vspace{0.3cm}
+  {\color{csgrey}\Large\insertsubtitle\par}
+  \vspace{0.3cm}
+  {\color{csred}\rule{4cm}{2pt}\par}
+  \vspace{0.6cm}
+  {\large\insertauthor\par}
+  \vspace{0.1cm}
+  {\small\color{csgrey}Tuteurs Sia~: Adrien Chaillout Morlot \quad·\quad Matthias Picard\par}
+  \vspace{0.1cm}
+  {\small\color{csgrey}\insertinstitute\quad·\quad\insertdate\par}
+\end{frame}}
+
+% ================= PLAN =================
+\begin{frame}{Plan}
+  \begin{tikzpicture}[node distance=0.35cm]
+    \node[box,text width=10.6cm,align=left] (p1) {\hyperlink{p1}{\textbf{1.\ Tâche et points de départ}} \hfill {\color{csgrey}NVIDIA, PRAGMA, PRAGMATIQ}};
+    \node[box,text width=10.6cm,align=left,below=of p1] (p2) {\hyperlink{p2}{\textbf{2.\ Adapter un modèle pré-entraîné}} \hfill {\color{csgrey}gelé, LoRA, full fine-tuning}};
+    \node[box,text width=10.6cm,align=left,below=of p2] (p3) {\hyperlink{p3}{\textbf{3.\ Utiliser l'historique de la carte}} \hfill {\color{csgrey}GRU, fine-tuning end-to-end}};
+    \node[box,text width=10.6cm,align=left,below=of p3] (p4) {\hyperlink{p4}{\textbf{4.\ Un détour~: les séries temporelles}} \hfill {\color{csgrey}Timestral-5M}};
+    \node[box,text width=10.6cm,align=left,below=of p4] (p5) {\hyperlink{p5}{\textbf{5.\ Autorégressif ou masqué}} \hfill {\color{csgrey}idées de PRAGMA, transformer}};
+    \node[hot,text width=10.6cm,align=left,below=of p5] (p6) {\hyperlink{p6}{\textbf{6.\ Résultats et limites}}};
+    \foreach \a/\b in {p1/p2,p2/p3,p3/p4,p4/p5,p5/p6}
+      \draw[arr] ($(\a.south west)+(0.25,0)$) -- ($(\b.north west)+(0.25,0)$);
+  \end{tikzpicture}
+  \hfill
+  \begin{minipage}[b]{2.6cm}\footnotesize\raggedright\color{csgrey}
+    Chaque étape répond\\ à la question laissée\\ ouverte par la précédente.
+  \end{minipage}
+\end{frame}
+
+% ================= PART 1 =================
+\partslide{p1}{1}{La tâche et les points de départ}
+
+\begin{frame}{Objectif du projet~: un modèle, plusieurs tâches}
+  \centering
+  \begin{tikzpicture}[node distance=0.35cm]
+    \node[box,minimum width=4.2cm,minimum height=1.3cm] (fm) {\textbf{Modèle de fondation transactionnel}\\{\scriptsize pré-entraîné sur les transactions brutes, sans labels}};
+    \node[hot,right=1.6cm of fm,yshift=1.45cm,minimum width=4.6cm] (t1) {\textbf{Détection de fraude} \quad{\scriptsize priorité actuelle}};
+    \node[box,below=0.18cm of t1,minimum width=4.6cm,draw=cslav,text=csgrey] (t2) {Segmentation client};
+    \node[box,below=0.18cm of t2,minimum width=4.6cm,draw=cslav,text=csgrey] (t3) {Risque de crédit};
+    \node[box,below=0.18cm of t3,minimum width=4.6cm,draw=cslav,text=csgrey] (t4) {Attrition, lutte anti-blanchiment};
+    \node[box,below=0.18cm of t4,minimum width=4.6cm,draw=cslav,text=csgrey] (t5) {Recommandation du prochain achat};
+    \draw[arr,csred] (fm.east) -- (t1.west);
+    \foreach \t in {t2,t3,t4,t5} \draw[-{Stealth},cslav,dashed] (fm.east) -- (\t.west);
+  \end{tikzpicture}
+
+  \vspace{0.3cm}
+  {\small Les mêmes poids pré-entraînés doivent être réutilisés, puis spécialisés pour chaque tâche.}
+  \nextstep{Pour l'instant, on se concentre sur la fraude.}{La tâche de fraude}
+\end{frame}
+
+\begin{frame}{La tâche}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{itemize}
+        \item IBM TabFormer~: \textbf{24,4M} transactions de carte synthétiques (1991--2020)
+        \item La fraude est rare~: \textbf{0,11\,\%} des lignes
+        \item Objectif~: un \textbf{modèle de fondation} pré-entraîné sur les transactions brutes, \emph{sans labels}, puis réutilisé pour la fraude
+        \item Métrique~: \textbf{average precision (AP)}\\{\small\color{csgrey}classement aléatoire $\approx$ 0,001}
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \centering\small
+      \begin{tikzpicture}
+        \draw[thick,csgrey,-{Stealth}] (0,0) -- (6.3,0) node[right,font=\scriptsize]{temps};
+        \fill[cslav!40] (0,0.15) rectangle (3.4,0.75);
+        \fill[cslav!80] (3.4,0.15) rectangle (4.5,0.75);
+        \fill[csred!70] (4.5,0.15) rectangle (6.0,0.75);
+        \node[font=\scriptsize] at (1.7,0.45) {entraînement};
+        \node[font=\scriptsize] at (3.95,0.45) {valid.};
+        \node[font=\scriptsize,white] at (5.25,0.45) {test};
+        \node[font=\scriptsize,align=center,below] at (5.25,-0.05) {2,44M lignes\\2\,724 fraudes};
+      \end{tikzpicture}\\[0.3cm]
+      Entraîner sur le passé, choisir sur la validation,\\ évaluer une seule fois sur le futur.
+    \end{column}
+  \end{columns}
+  \nextstep{Comment d'autres construisent-ils un tel modèle~?}{Deux approches publiées}
+\end{frame}
+
+\begin{frame}{Deux approches publiées}
+  \begin{columns}[T]
+    \begin{column}{0.47\textwidth}
+      \begin{tikzpicture}
+        \node[box,text width=5.6cm,align=left] {
+          \textbf{\color{csplum}NVIDIA} {\scriptsize\color{csgrey}blueprint}\\[0.15cm]
+          \cmark\ code, poids, données (IBM)\\
+          \cmark\ reproductible tel quel};
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.47\textwidth}
+      \begin{tikzpicture}
+        \node[box,text width=5.6cm,align=left] {
+          \textbf{\color{csplum}PRAGMA} {\scriptsize\color{csgrey}Revolut}\\[0.15cm]
+          \cmark\ article avec ses principes\\
+          \xmark\ ni code, ni poids, ni données};
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.4cm}
+  \centering\small
+  \begin{tikzpicture}[node distance=0.4cm]
+    \node[box] (n) {partir de NVIDIA\\{\scriptsize\color{csgrey}reproduire, puis améliorer}};
+    \node[box,right=1.2cm of n] (p) {idées de PRAGMA\\{\scriptsize\color{csgrey}testées une par une (partie 5)}};
+    \node[box,right=1.2cm of p] (q) {PRAGMATIQ\\{\scriptsize\color{csgrey}simulateur public inspiré de PRAGMA}};
+  \end{tikzpicture}
+  \nextstep{Ligne principale~: l'approche NVIDIA sur IBM TabFormer.}{La reproduire}
+\end{frame}
+
+\begin{frame}{Point de départ~: l'approche NVIDIA}
+  \centering
+  \begin{tikzpicture}[node distance=0.35cm]
+    \node[box] (t) {une\\transaction};
+    \node[box,right=of t] (tok) {12 tokens\\{\scriptsize montant, MCC, ...}};
+    \node[box,right=of tok] (llm) {décodeur type Llama\\{\scriptsize 28,95M paramètres}};
+    \node[box,right=of llm] (emb) {embedding};
+    \node[hot,right=of emb] (xgb) {XGBoost\\{\scriptsize score de fraude}};
+    \draw[arr] (t) -- (tok); \draw[arr] (tok) -- (llm); \draw[arr] (llm) -- (emb); \draw[arr] (emb) -- (xgb);
+  \end{tikzpicture}
+
+  \vspace{0.6cm}
+  \begin{tabular}{lc}
+    \toprule
+    & AP test \\
+    \midrule
+    XGBoost sur les 12 champs & 0,212 \\
+    + embedding NVIDIA & 0,246 \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.3cm}
+  {\small Le modèle voit \textbf{une transaction à la fois}~: il ne voit pas ce que la carte a fait juste avant.}
+  \nextstep{L'embedding aide à peine.}{IBM est-il juste difficile~? Mêmes modèles sur un 2\textsuperscript{e} jeu}
+\end{frame}
+
+\begin{frame}{Deuxième jeu de données~: PRAGMATIQ}
+  \framesubtitle{Mêmes modèles, même taille de test (100k lignes)}
+  \begin{columns}[c]
+    \begin{column}{0.58\textwidth}\centering\small
+      \resizebox{\linewidth}{!}{\begin{tabular}{lcc}
+        \toprule
+        AP test & IBM & PRAGMATIQ\\
+        \midrule
+        XGBoost sur champs + embedding & 0,243 & \textbf{0,982}\\
+        XGBoost + historique du compte & 0,078 & \textbf{0,987}\\
+        Mélange logistique de détecteurs & 0,314 & \textbf{0,995}\\
+        \bottomrule
+      \end{tabular}}
+    \end{column}
+    \begin{column}{0.38\textwidth}\small
+      \begin{itemize}
+        \item Scores quasi parfaits d'emblée
+        \item Le signal est dans les champs du paiement courant
+        \item Tous les modèles scorent haut~: il \textbf{ne permet pas de les classer}
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \nextstep{La fraude de PRAGMATIQ est trop facile~: abandonné.}{Retour à IBM~: la faute aux embeddings gelés~?}
+\end{frame}
+
+% ================= PART 2 =================
+\partslide{p2}{2}{Adapter un modèle pré-entraîné}
+
+\begin{frame}{Gelé, LoRA ou full fine-tuning~?}
+  \framesubtitle{Même petit transformer pré-entraîné, runs courts, test 100k}
+  \begin{columns}[c]
+    \begin{column}{0.42\textwidth}
+      \small
+      \begin{itemize}
+        \item \textbf{Gelé}~: on garde les poids, on entraîne seulement un classifieur (logistique, SVM) sur l'embedding
+        \item \textbf{LoRA}~: poids gelés, on entraîne de petites matrices de faible rang ajoutées aux poids
+        \item \textbf{Full fine-tuning}~: tous les poids mis à jour avec la loss de fraude
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.56\textwidth}
+      \begin{tikzpicture}
+        \begin{axis}[xbar,bar shift=0pt,width=5.6cm,height=4.6cm,xmin=0,xmax=0.32,
+          ytick={1,2,3,4},yticklabels={Full fine-tuning,{LoRA (rang 8)},Gelé + SVM linéaire,Gelé + logistique},y dir=reverse,bar width=9pt,
+          nodes near coords,nodes near coords style={font=\scriptsize,/pgf/number format/.cd,fixed,precision=3},
+          xlabel={AP},xlabel style={font=\scriptsize},tick label style={font=\scriptsize},
+          axis x line*=bottom,axis y line*=left,enlarge y limits=0.2,
+          xticklabel style={/pgf/number format/fixed}]
+          \addplot[fill=csplum,draw=none] coordinates {(0.252,1) (0.144,2) (0.032,3) (0.027,4)};
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+  \nextstep{Le full fine-tuning gagne de loin.}{Fine-tuning end-to-end, avec l'historique de la carte}
+\end{frame}
+
+% ================= PART 3 =================
+\partslide{p3}{3}{Utiliser l'historique de la carte}
+
+\begin{frame}{Deux flux d'événements passés, un GRU}
+  \centering
+  \begin{tikzpicture}[x=0.62cm]
+    \node[font=\small,anchor=east] at (-0.3,1) {client};
+    \node[font=\small,anchor=east] at (-0.3,0) {marchand};
+    \foreach \i in {0,...,7} { \node[ev] at (\i,1) {}; \node[ev] at (\i,0) {}; }
+    \node[tgt] at (8.3,1) {}; \node[tgt] at (8.3,0) {};
+    \node[font=\scriptsize,csgrey] at (3.5,1.65) {8 événements précédents};
+    \node[font=\scriptsize,csred] at (8.3,1.65) {cible};
+    \node[box,minimum height=1.6cm] (g) at (12.3,0.5) {GRU\\{\scriptsize 6,09M}};
+    \node[hot,minimum height=1.6cm] (h) at (16.3,0.5) {tête MLP\\{\scriptsize fraude}};
+    \draw[arr] (8.9,0.5) -- (g.west); \draw[arr] (g) -- (h);
+  \end{tikzpicture}
+
+  \vspace{0.35cm}
+  \begin{columns}[T]
+    \begin{column}{0.38\textwidth}\centering\small
+      \textbf{Pré-entraînement} (sans labels)~: prédire l'événement suivant\\[0.15cm]
+      \textbf{Fine-tuning end-to-end}~: tout le réseau sur le label de fraude
+    \end{column}
+    \begin{column}{0.58\textwidth}\centering\footnotesize
+      \resizebox{\linewidth}{!}{\begin{tabular}{lc}
+        \toprule & AP test\\ \midrule
+        GRU gelé + XGBoost & 0,472\\
+        \textbf{Fine-tuning end-to-end} & \textbf{0,889}\\
+        \midrule
+        {\color{csgrey}1,2k / 14k / 40k pas de pré-entraînement} & {\color{csgrey}0,76 / 0,86 / 0,89}\\
+        \bottomrule
+      \end{tabular}}
+    \end{column}
+  \end{columns}
+  \nextstep{Historique + fine-tuning end-to-end~: 0,25 $\to$ 0,89.}{D'abord~: les tokens}
+\end{frame}
+
+\begin{frame}{Entrée~: une transaction = 12 tokens}
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}\centering\scriptsize
+      \resizebox{\linewidth}{!}{\begin{tabular}{@{}lll@{}}
+        \toprule
+        \textbf{Champ} & \textbf{Valeur brute} & \textbf{Tokens}\\
+        \midrule
+        Montant & 47,20\,\$ (un réel) & 7 tranches (\$)~: $<$10, 10--50, \dots\\
+        Marchand & nom du marchand & 2\,000 (haché)\\
+        Secteur & d'après la plage de MCC & 14\\
+        MCC & 5411 & 110\\
+        Heure / jour / mois & horodatage & 24 / 7 / 12\\
+        Carte & numéro de carte & 10\\
+        Puce & swipe, puce, en ligne & 4\\
+        Code postal & 3 premiers chiffres & 1\,000\\
+        État du marchand & CA, NY, \dots & 58\\
+        Client & identifiant client & 3\,000\\
+        \midrule
+        \multicolumn{2}{@{}l}{\textbf{Vocabulaire} (+ BOS, EOS, SEP, PAD, MASK)} & \textbf{6\,252}\\
+        \bottomrule
+      \end{tabular}}
+    \end{column}
+    \begin{column}{0.42\textwidth}\small
+      \begin{itemize}
+        \item Les nombres sont \textbf{discrétisés}~: 47,20\,\$ devient le token «~montant 10--50~».
+        \item Chaque champ est donc \textbf{catégoriel}~: chaque valeur est un identifiant de token.
+        \item Chaque champ a sa plage d'identifiants dans \textbf{un vocabulaire commun}.
+        \item Prédire un champ = choisir un token parmi 6\,252~: une \textbf{classification}, d'où un \textbf{softmax}.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \nextstep{Mêmes tokens pour le GRU et le transformer.}{GRU, étape 1~: pré-entraînement}
+\end{frame}
+
+\begin{frame}{GRU, étape 1~: pré-entraînement auto-supervisé}
+  \begin{columns}[c]
+    \begin{column}{0.52\textwidth}\footnotesize
+      \begin{enumerate}
+        \item Prendre 17 transactions consécutives d'un client (ou d'un marchand).
+        \item Les lire avec le GRU~; après la transaction $t$, garder l'état caché $h_t$.
+        \item Pour chacun des 12 champs~: combiner $h_t$ avec le vecteur de requête du champ, donner un score à \textbf{chacun des 6\,252 tokens}, softmax $\to$ probabilités.
+        \item Loss $= -\log p(\text{vrai token de la transaction } t{+}1)$, moyennée sur les 12 champs, 16 positions et le batch.
+        \item Descente de gradient sur tous les poids~; 40k pas.
+      \end{enumerate}
+    \end{column}
+    \begin{column}{0.46\textwidth}\centering
+      \begin{tikzpicture}[x=1cm,y=1cm]
+        \node[box,font=\scriptsize] (h) at (0,0) {$h_t$};
+        \foreach \f/\yy/\t in {1/1.0/montant,2/0.35/marchand,3/-0.3/MCC,4/-1.05/client} {
+          \node[box,font=\tiny,minimum width=2.1cm,inner sep=2pt] (s\f) at (2.3,\yy) {softmax~: \t};
+          \draw[-{Stealth},csplum] (h) -- (s\f.west);
+        }
+        \node[font=\tiny] at (2.3,-0.65) {$\vdots$ \ 12 champs};
+        \foreach \f/\yy/\t in {1/1.0/10--50,2/0.35/m.\ 1734,3/-0.3/5411,4/-1.05/c.\ 812} \node[tgt,font=\tiny,minimum width=1.0cm,inner sep=2pt] at (4.4,\yy) {\t};
+        \node[font=\tiny,csred] at (4.4,1.5) {vrai $t{+}1$};
+      \end{tikzpicture}
+
+      \vspace{0.25cm}
+      \begin{tikzpicture}
+        \node[fill=cslight,draw=cslav,rounded corners=3pt,text width=5.6cm,inner sep=5pt,font=\scriptsize]
+          {\textbf{\color{csplum}Exemple.} Vrai MCC suivant = 5411 (supermarché).\\
+           $p(5411)=0{,}40 \Rightarrow$ loss $=-\ln 0{,}40 = 0{,}92$\\
+           $p(5411)=0{,}02 \Rightarrow$ loss $=-\ln 0{,}02 = 3{,}91$};
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+  \nextstep{Poids appris sans labels.}{Étape 2~: fine-tuning end-to-end et inférence}
+\end{frame}
+
+{\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\begin{frame}{GRU, étape 2~: fine-tuning end-to-end et inférence}
+  \begin{columns}[c]
+    \begin{column}{0.54\textwidth}\footnotesize
+      \begin{enumerate}
+        \item \textbf{Flux client}~: les 8 transactions précédentes, puis le paiement.
+        \item Chaque transaction $\to$ 12 \textbf{embeddings} de tokens ($d=256$), \textbf{sum pooling} $\to$ un vecteur.
+        \item Le GRU lit les 9 vecteurs, du plus ancien au plus récent~; on garde son \textbf{état caché final} (512).
+        \item \textbf{Même GRU} sur le \textbf{flux marchand} (8 transactions précédentes, tous clients, puis le paiement).
+        \item \textbf{Concaténation} (1\,024) $\to$ MLP $\to$ probabilité de fraude. Pas de PCA, pas de colonnes en plus.
+      \end{enumerate}
+
+    \end{column}
+    \begin{column}{0.44\textwidth}\centering
+      \begin{tikzpicture}[x=0.27cm,y=1cm]
+        \foreach \r/\l/\yy in {c/client/1.1,m/marchand/0} {
+          \node[font=\tiny,anchor=west] at (-0.4,\yy+0.3) {\l};
+          \foreach \i in {0,...,7} \node[ev,minimum width=0.22cm,minimum height=0.32cm,inner sep=0pt] at (\i,\yy) {};
+          \node[tgt,minimum width=0.22cm,minimum height=0.32cm,inner sep=0pt] (p\r) at (8.4,\yy) {};
+        }
+        \node[font=\tiny,csred] at (8.4,1.45) {paiement};
+        \node[box,minimum height=1.55cm,font=\scriptsize] (g) at (11.8,0.55) {même\\GRU};
+        \draw[-{Stealth},csplum] (pc.east) -- (g.west |- pc); \draw[-{Stealth},csplum] (pm.east) -- (g.west |- pm);
+        \node[box,font=\tiny,inner sep=3pt] (hc) at (17.9,1.1) {$h_{\mathrm{cust}}$ (512)};
+        \node[box,font=\tiny,inner sep=3pt] (hm) at (17.9,0) {$h_{\mathrm{merch}}$ (512)};
+        \draw[-{Stealth},csplum] (g.east |- hc) -- (hc); \draw[-{Stealth},csplum] (g.east |- hm) -- (hm);
+        \node[box,font=\tiny,inner sep=3pt] (cat) at (11.8,-1.15) {concaténation (1\,024)};
+        \node[hot,font=\tiny,inner sep=3pt] (mlp) at (11.8,-2.15) {MLP $\to$ probabilité de fraude};
+        \draw[-{Stealth},csplum] (hm.south) |- (cat.east);
+        \draw[-{Stealth},csplum] (cat) -- (mlp);
+      \end{tikzpicture}
+      \vspace{0.25cm}
+      \begin{tikzpicture}
+        \node[fill=cslight,draw=cslav,rounded corners=3pt,text width=5.7cm,inner sep=5pt,font=\scriptsize,align=left]
+          {\textbf{\color{csplum}Fine-tuning end-to-end}~: ces étapes sur des paiements labellisés~; la binary cross-entropy met à jour l'encodeur et le MLP ensemble.\\
+           \textbf{\color{csplum}Inférence}~: les mêmes étapes, poids gelés.};
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+  \nextstep{Fine-tuning end-to-end~: 0,472 $\to$ 0,889.}{Un modèle existant ferait-il aussi bien~?}
+\end{frame}}
+
+% ================= PART 4 =================
+\partslide{p4}{4}{Un détour~: un modèle de fondation de séries temporelles}
+
+\begin{frame}{Timestral-5M~: la prévision marche, la fraude non}
+  \framesubtitle{Modèle de Mistral (5M)~; chaque carte $\to$ 7 séries numériques}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \small\textbf{Prévoir la transaction suivante} {\color{csgrey}(pinball loss, plus bas = mieux)}\\[0.15cm]
+      \begin{tabular}{lc}
+        \toprule
+        Zero-shot & 0,1133\\
+        Tête seule & 0,1123\\
+        Full + L2 vers les poids pré-entraînés & 0,1111\\
+        LoRA (rang 8) & 0,1074\\
+        \textbf{Full fine-tuning} & \textbf{0,1049}\\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \small\textbf{Détecter la fraude}\\[0.15cm]
+      \begin{tabular}{lc}
+        \toprule
+        Erreur de prévision & AP 0,005\\
+        LoRA + tête MLP & AP val.\ $\le$ 0,14\\
+        {\color{csgrey}GRU, pour référence} & {\color{csgrey}AP val.\ 0,91}\\
+        \bottomrule
+      \end{tabular}\\[0.3cm]
+      Les séries numériques perdent le \textbf{marchand} et le \textbf{MCC}, qui portent le signal de fraude.
+    \end{column}
+  \end{columns}
+  \nextstep{Abandonné.}{Retour à notre modèle~: quel objectif, quel backbone~?}
+\end{frame}
+
+% ================= PART 5 =================
+\partslide{p5}{5}{Modélisation autorégressive ou masquée}
+
+\begin{frame}{PRAGMA (Revolut)~: comment ça marche}
+  \framesubtitle{Article seul, sans code ni poids~: nous avons reconstruit ses principes}
+  \begin{columns}[c]
+    \begin{column}{0.47\textwidth}\footnotesize
+      \scriptsize
+      \begin{enumerate}
+        \item \textbf{Tokens typés}~: chaque token reçoit aussi l'embedding de son type de champ.
+        \item \textbf{Temps relatif}~: $8\ln(1+\Delta t/8)$ depuis l'événement précédent, plus heure et jour (sin/cos).
+        \item \textbf{Encodeur d'événement}~: attention dans une transaction (12 champs + [EVT]).
+        \item \textbf{Encodeur d'historique}~: attention entre les [EVT], plus un [USR].
+        \item \textbf{Masquage}~: 15\,\% des tokens, 10\,\% des événements, 10\,\% des clés (un champ partout)~; prédiction par cross-entropy.
+        \item \textbf{Embedding}~: l'état [EVT] du paiement.
+      \end{enumerate}
+    \end{column}
+    \begin{column}{0.51\textwidth}\centering
+      \begin{tikzpicture}[x=1cm,y=1cm]
+        \tikzset{f/.style={draw=cslav,fill=cslav!15,minimum width=0.17cm,minimum height=0.3cm,inner sep=0pt},
+                 e/.style={draw=csplum,fill=csplum!25,minimum width=0.22cm,minimum height=0.3cm,inner sep=0pt}}
+        % three events
+        \foreach \k/\x in {1/0,2/1.9,3/3.8} {
+          \node[e] (evt\k) at (\x,0) {};
+          \foreach \j in {1,...,5} \node[f] at (\x+0.1+\j*0.2,0) {};
+          \node[box,font=\tiny,minimum width=1.35cm,inner sep=2pt] (ee\k) at (\x+0.6,0.75) {encodeur};
+          \draw[-{Stealth},cslav] (\x+0.6,0.2) -- (ee\k.south);
+          \node[e] (out\k) at (\x+0.6,1.4) {};
+          \draw[-{Stealth},csplum] (ee\k.north) -- (out\k.south);
+        }
+        \node[font=\tiny,csgrey] at (0.6,-0.35) {[EVT] + 12 champs};
+        \node[font=\tiny,csred] at (4.4,-0.35) {le paiement};
+        \node[draw=csred,fill=csred!20,minimum width=0.22cm,minimum height=0.3cm,inner sep=0pt] (usr) at (-0.5,1.4) {};
+        \node[font=\tiny,csred,anchor=east] at (-0.62,1.4) {[USR]};
+        \node[box,font=\tiny,minimum width=5.3cm,inner sep=3pt] (he) at (2.2,2.15) {encodeur d'historique (attention entre événements)};
+        \foreach \k in {1,2,3} \draw[-{Stealth},csplum] (out\k.north) -- (out\k.north |- he.south);
+        \draw[-{Stealth},csred] (usr.north) -- (usr.north |- he.south);
+        \node[hot,font=\tiny,inner sep=3pt] (emb) at (4.4,2.85) {embedding du paiement};
+        \draw[-{Stealth},csred] (4.4,2.38) -- (emb.south);
+        % mask grid
+        \begin{scope}[shift={(0.2,-1.95)}]
+          \node[font=\tiny,anchor=west] at (-0.5,1.05) {trois masques (lignes = événements, colonnes = champs)~:};
+          \foreach \r in {0,1,2,3} \foreach \c in {0,...,11}
+            \node[draw=cslav,fill=white,minimum width=0.22cm,minimum height=0.18cm,inner sep=0pt] (g\r\c) at (\c*0.25,\r*0.2) {};
+          \foreach \r/\c in {0/2,3/7,1/10} \node[draw=cslav,fill=csred!70,minimum width=0.22cm,minimum height=0.18cm,inner sep=0pt] at (\c*0.25,\r*0.2) {};
+          \foreach \c in {0,...,11} \node[draw=cslav,fill=csplum,minimum width=0.22cm,minimum height=0.18cm,inner sep=0pt] at (\c*0.25,0.4) {};
+          \foreach \r in {0,1,2,3} \node[draw=cslav,fill=cslav,minimum width=0.22cm,minimum height=0.18cm,inner sep=0pt] at (1.25,\r*0.2) {};
+          \node[font=\tiny,anchor=west,csred] at (3.1,0.65) {token 15\,\%};
+          \node[font=\tiny,anchor=west,csplum] at (3.1,0.4) {événement 10\,\%};
+          \node[font=\tiny,anchor=west,cslav] at (3.1,0.15) {clé 10\,\%};
+        \end{scope}
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+  \nextstep{Testé~: oui, étape par étape, en runs courts.}{Ce que chaque idée apporte}
+\end{frame}
+
+\begin{frame}{Les idées de PRAGMA, une par une}
+  \framesubtitle{Runs courts, embedding gelé + XGBoost, test 100k}
+  \begin{columns}[c]
+    \begin{column}{0.55\textwidth}
+      \begin{tikzpicture}
+        \begin{axis}[xbar,bar shift=0pt,width=6.2cm,height=4.8cm,xmin=0,xmax=0.24,
+          ytick={1,...,5},yticklabels={Causal (référence),{+ tokens typés},{+ masquage PRAGMA},{+ temps relatif},{+ hiérarchie}},
+          y dir=reverse,bar width=9pt,
+          nodes near coords,nodes near coords style={font=\scriptsize,/pgf/number format/.cd,fixed,precision=3},
+          xlabel={AP},xlabel style={font=\scriptsize},tick label style={font=\scriptsize},
+          axis x line*=bottom,axis y line*=left,enlarge y limits=0.15,
+          xticklabel style={/pgf/number format/fixed}]
+          \addplot[fill=cslav,draw=none] coordinates {(0.073,1) (0.184,2) (0.103,4) (0.175,5)};
+          \addplot[fill=csred,draw=none] coordinates {(0.193,3)};
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.42\textwidth}\small
+      \begin{itemize}
+        \item Seul le \textbf{masquage PRAGMA} aide avec les deux têtes d'arbres
+        \item Temps relatif, hiérarchie~: non concluant
+        \item Avec LoRA~: masqué PRAGMA 0,213 contre causal 0,144
+        \item \textbf{Pas encore testé}~: PRAGMA complet à grande échelle avec fine-tuning end-to-end
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \nextstep{Le masquage semble meilleur en runs courts gelés.}{Et à grande échelle, en fine-tuning end-to-end~?}
+\end{frame}
+
+\begin{frame}{Deux façons de pré-entraîner sans labels}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}\centering
+      \textbf{\color{csplum}Autorégressif (causal)}\\[0.2cm]
+      \begin{tikzpicture}[x=0.62cm]
+        \foreach \i in {0,...,4} \node[ev] at (\i,0) {};
+        \node[tgt] at (5,0) {?};
+        \draw[arr] (4.4,-0.5) to[bend right=30] (5,-0.35);
+      \end{tikzpicture}\\[0.1cm]
+      {\small voit seulement le passé,\\ prédit l'événement \textbf{suivant}}
+    \end{column}
+    \begin{column}{0.48\textwidth}\centering
+      \textbf{\color{csplum}Masqué}\\[0.2cm]
+      \begin{tikzpicture}[x=0.62cm]
+        \foreach \i in {0,2,3,5} \node[ev] at (\i,0) {};
+        \node[tgt] at (1,0) {?}; \node[tgt] at (4,0) {?};
+      \end{tikzpicture}\\[0.1cm]
+      {\small voit des deux côtés,\\ prédit \textbf{15\,\% de champs cachés}}
+    \end{column}
+  \end{columns}
+
+  \vspace{0.4cm}
+  \centering\small
+  Même transformer type Llama (6,15M), mêmes données, 20k pas, fine-tuning end-to-end\\[0.15cm]
+  \begin{tabular}{lcc}
+    \toprule
+    & AP validation & AP test\\
+    \midrule
+    \textbf{Transformer causal} & \textbf{0,966} & \textbf{0,946}\\
+    Transformer masqué & 0,903 & 0,848\\
+    GRU, même taille et mêmes pas & 0,877 & 0,856\\
+    \bottomrule
+  \end{tabular}
+  \nextstep{Causal~: +0,10 sur le masqué, +0,09 sur le GRU.}{Le transformer en détail}
+\end{frame}
+
+{\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\begin{frame}{Transformer, étape 1~: pré-entraînement auto-supervisé}
+  \begin{columns}[c]
+    \begin{column}{0.47\textwidth}\footnotesize
+      \begin{enumerate}
+        \item Prendre 17 transactions consécutives d'un client (ou d'un marchand)~: 223 tokens.
+        \item Le masque causal laisse la position $i$ voir seulement les tokens $1..i$.
+        \item À chaque position, scorer les 6\,252 tokens, softmax, prédire le \textbf{token suivant}.
+        \item Loss $=-\log p(\text{vrai token suivant})$, moyennée~; descente de gradient, 20k pas.
+      \end{enumerate}
+      \vspace{0.1cm}
+      \scriptsize Ordre fixe des champs (montant, marchand, secteur, MCC, \dots, client)~: chaque champ est prédit \textbf{en connaissant les précédents}. Le GRU prédit les 12 champs \textbf{d'un coup} depuis $h_t$.
+    \end{column}
+    \begin{column}{0.51\textwidth}\centering
+      \begin{tikzpicture}[x=0.68cm,y=1cm]
+        \tikzset{tk/.style={draw=cslav,fill=cslav!15,minimum width=0.6cm,minimum height=0.4cm,font=\tiny,inner sep=1pt},
+                 tt/.style={draw=csred,fill=csred!15,minimum width=0.6cm,minimum height=0.4cm,font=\tiny,inner sep=1pt}}
+        \foreach \i/\t in {0/SEP,1/mont,2/march,3/sect,4/MCC,5/heure,6/$\cdots$,7/client} \node[tk] (in\i) at (\i,0) {\t};
+        \foreach \i/\t in {0/mont,1/march,2/sect,3/MCC,4/heure,5/jour,6/$\cdots$,7/SEP} \node[tt] (out\i) at (\i,1.9) {\t};
+        \node[box,minimum width=5.6cm,minimum height=0.6cm,font=\tiny] at (3.5,0.95) {transformer causal (4 blocs)};
+        \foreach \i in {0,...,7} { \draw[-{Stealth},cslav] (in\i.north) -- ++(0,0.25); \draw[-{Stealth},csred] ($(out\i.south)+(0,-0.25)$) -- (out\i.south); }
+        \node[font=\tiny,csgrey,anchor=east] at (-0.45,0) {entrée};
+        \node[font=\tiny,csred,anchor=east] at (-0.45,1.9) {prédit};
+      \end{tikzpicture}
+
+      \vspace{0.2cm}
+      \begin{tikzpicture}
+        \node[fill=cslight,draw=cslav,rounded corners=3pt,text width=5.9cm,inner sep=5pt,font=\scriptsize]
+          {\textbf{\color{csplum}Exemple.} Après «~montant 10--50, marchand 1734, secteur commerce~», le modèle prédit le MCC.
+           Vrai MCC = 5411~: $p=0{,}40 \Rightarrow$ loss 0,92~; $p=0{,}02 \Rightarrow$ loss 3,91.};
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+  \nextstep{Poids appris sans labels.}{Étape 2~: fine-tuning end-to-end et inférence}
+\end{frame}}
+
+{\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\begin{frame}{Transformer, étape 2~: fine-tuning end-to-end et inférence}
+  \begin{columns}[c]
+    \begin{column}{0.54\textwidth}\footnotesize
+      \begin{enumerate}
+        \item \textbf{Flux client} (8 transactions précédentes + le paiement) en \textbf{une séquence de tokens}~: BOS, 12 tokens + SEP chacune, EOS (119 tokens).
+        \item Un \textbf{embedding} ($d=256$) par token, sans pooling~; positions RoPE.
+        \item 4 blocs décodeurs~: \textbf{self-attention causale} + MLP SwiGLU.
+        \item Garder l'\textbf{état caché à EOS} (256)~: il a vu les 9 transactions.
+        \item \textbf{Même transformer} sur le \textbf{flux marchand}.
+        \item \textbf{Concaténation} (512) $\to$ MLP $\to$ probabilité de fraude.
+      \end{enumerate}
+
+    \end{column}
+    \begin{column}{0.44\textwidth}\centering
+      \begin{tikzpicture}[x=0.27cm,y=1cm]
+        \foreach \r/\l/\yy in {c/client/1.1,m/marchand/0} {
+          \node[font=\tiny,anchor=west] at (-0.5,\yy+0.3) {\l};
+          \node[draw=csgrey,fill=black!6,minimum width=0.2cm,minimum height=0.32cm,inner sep=0pt] at (-0.2,\yy) {};
+          \foreach \i in {0,...,7} \node[ev,minimum width=0.22cm,minimum height=0.32cm,inner sep=0pt] at (\i+0.4,\yy) {};
+          \node[tgt,minimum width=0.22cm,minimum height=0.32cm,inner sep=0pt] at (8.7,\yy) {};
+          \node[draw=csgrey,fill=black!6,minimum width=0.2cm,minimum height=0.32cm,inner sep=0pt] (p\r) at (9.3,\yy) {};
+        }
+        \node[font=\tiny,csgrey] at (4.5,-0.4) {BOS \dots\ 119 tokens \dots\ EOS};
+        \node[box,minimum height=1.55cm,font=\scriptsize] (g) at (12.6,0.55) {même\\transformer};
+        \draw[-{Stealth},csplum] (pc.east) -- (g.west |- pc); \draw[-{Stealth},csplum] (pm.east) -- (g.west |- pm);
+        \node[box,font=\tiny,inner sep=3pt] (hc) at (19.6,1.1) {$h_{\mathrm{cust}}$ (256)};
+        \node[box,font=\tiny,inner sep=3pt] (hm) at (19.6,0) {$h_{\mathrm{merch}}$ (256)};
+        \draw[-{Stealth},csplum] (g.east |- hc) -- (hc); \draw[-{Stealth},csplum] (g.east |- hm) -- (hm);
+        \node[box,font=\tiny,inner sep=3pt] (cat) at (12.6,-1.15) {concaténation (512)};
+        \node[hot,font=\tiny,inner sep=3pt] (mlp) at (12.6,-2.15) {MLP $\to$ probabilité de fraude};
+        \draw[-{Stealth},csplum] (hm.south) |- (cat.east);
+        \draw[-{Stealth},csplum] (cat) -- (mlp);
+      \end{tikzpicture}
+      \vspace{0.25cm}
+      \begin{tikzpicture}
+        \node[fill=cslight,draw=cslav,rounded corners=3pt,text width=5.7cm,inner sep=5pt,font=\scriptsize,align=left]
+          {\textbf{\color{csplum}Fine-tuning end-to-end}~: ces étapes sur des paiements labellisés~; la binary cross-entropy met à jour l'encodeur et le MLP ensemble.\\
+           \textbf{\color{csplum}Inférence}~: les mêmes étapes, poids gelés.};
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+  \nextstep{Mêmes flux, tête, données, 20k pas~: GRU 0,856, transformer 0,946.}{Résultats}
+\end{frame}}
+
+% ================= PART 6 =================
+\partslide{p6}{6}{Résultats et limites}
+
+\begin{frame}{Résultats sur le test de 2,44M lignes}
+  \begin{columns}[c]
+    \begin{column}{0.66\textwidth}
+      \begin{tikzpicture}
+        \begin{axis}[xbar,bar shift=0pt,width=5.8cm,height=6.1cm,xmin=0,xmax=1.05,
+          ytick={1,...,7},yticklabels={{Transformer causal, end-to-end},{GRU, end-to-end},{CatBoost + variables historiques},{Transformer masqué, end-to-end},{GRU gelé + XGBoost},{Embedding NVIDIA + XGBoost},{XGBoost sur les champs}},y dir=reverse,bar width=8pt,
+          nodes near coords,nodes near coords style={font=\scriptsize,/pgf/number format/.cd,fixed,precision=3},
+          xlabel={AP test},xlabel style={font=\scriptsize},tick label style={font=\scriptsize},
+          axis x line*=bottom,axis y line*=left,enlarge y limits=0.1]
+          \addplot[fill=cslav,draw=none] coordinates {
+            (0.889,2) (0.860,3) (0.848,4) (0.472,5) (0.2455,6) (0.210,7)};
+          \addplot[fill=csred,draw=none] coordinates {(0.948,1)};
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.3\textwidth}
+      \footnotesize
+      \textbf{\color{csred}Meilleur~: 0,948 $\pm$ 0,002}\\{\color{csgrey}3 seeds}\\[0.3cm]
+      Dans les \textbf{0,1\,\%} premières alertes~:\\ \textbf{$\sim$2\,270 fraudes sur 2\,724}\\[0.3cm]
+      {\scriptsize\color{csgrey}CatBoost~: meilleur modèle d'arbres, avec des variables construites à la main sur le passé seul}
+    \end{column}
+  \end{columns}
+  \nextstep{0,21 $\to$ 0,95.}{Mais jusqu'où peut-on croire ce chiffre~?}
+\end{frame}
+
+\begin{frame}{Limites}
+  \begin{itemize}
+    \item \textbf{Données synthétiques}~: la règle «~état du marchand = Italie~» seule atteint \textbf{0,764} d'AP
+    \item \textbf{La fraude arrive en rafales} sur la même carte, ce qui favorise les modèles de séquence
+    \item \textbf{Clients jamais vus}~: le GRU passe de 0,889 à \textbf{0,753}
+    \item Audit de fuite~: \textbf{tous les contrôles passent} (splits dans l'ordre du temps, historiques passés seulement)
+  \end{itemize}
+  \nextstep{Le classement des méthodes tient~; le chiffre absolu est optimiste.}{Bilan}
+\end{frame}
+
+\begin{frame}{Bilan}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \textbf{\color{okgreen}Ce qui a marché}\\[0.15cm]\small
+      \cmark\ Utiliser l'\textbf{historique} de la carte et du marchand\\[0.1cm]
+      \cmark\ \textbf{Fine-tuning end-to-end}\\[0.1cm]
+      \cmark\ Pré-entraînement \textbf{autorégressif}\\[0.1cm]
+      \cmark\ \textbf{Pré-entraînement plus long}\\[0.1cm]
+      \cmark\ Transformer plutôt que GRU
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{\color{csred}Ce qui n'a pas marché}\\[0.15cm]\small
+      \xmark\ Une transaction à la fois (approche NVIDIA)\\[0.1cm]
+      \xmark\ Embeddings gelés + arbres\\[0.1cm]
+      \xmark\ LoRA, derrière le full fine-tuning\\[0.1cm]
+      \xmark\ Masqué (PRAGMA), derrière le causal\\[0.1cm]
+      \xmark\ PRAGMATIQ~: trop facile pour classer les modèles\\[0.1cm]
+      \xmark\ Timestral~: pas de signal de fraude
+    \end{column}
+  \end{columns}
+
+  \vspace{0.5cm}
+  \begin{tikzpicture}
+    \node[fill=cslight,draw=cslav,rounded corners=3pt,text width=\dimexpr\linewidth-12pt\relax,inner sep=6pt]
+      {\small\textbf{\color{csplum}Suite~:} pré-entraînement plus long (80k pas) $\cdot$ évaluation walk-forward sur plusieurs années $\cdot$ un jeu de données réel};
+  \end{tikzpicture}
+\end{frame}
+
+{\setbeamertemplate{footline}{}
+\begin{frame}
+  \centering\vfill
+  {\color{csplum}\Huge\bfseries Merci}\\[0.3cm]
+  {\color{csred}\rule{3cm}{2pt}}\\[0.3cm]
+  {\color{csgrey}Questions~?}
+  \vfill
+\end{frame}}
+
+\end{document}

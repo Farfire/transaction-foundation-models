@@ -459,7 +459,7 @@
   \begin{columns}[c]
     \begin{column}{0.52\textwidth}\footnotesize
       Pour scorer un paiement, on prend les \textbf{8 transactions précédentes du client}, puis le paiement~; le GRU pré-entraîné les lit et son état final donne l'\textbf{embedding du client}.\\[0.15cm]
-      On fait de même avec les \textbf{8 dernières transactions du marchand} (tous clients). Les deux embeddings sont concaténés, puis un MLP donne la probabilité de fraude.\\[0.15cm]
+      On fait de même côté marchand~: ses \textbf{8 transactions précédentes} (tous clients), \textbf{puis le même paiement}. Les deux embeddings sont concaténés, puis un MLP donne la probabilité de fraude.\\[0.15cm]
       \textbf{Fine-tuning end-to-end}~: on entraîne le GRU et le MLP ensemble sur les paiements labellisés, avec la binary cross-entropy.\\[0.1cm]
       \textbf{Inférence}~: les mêmes étapes, poids figés.
     \end{column}
@@ -514,7 +514,7 @@
   \begin{columns}[c]
     \begin{column}{0.52\textwidth}\footnotesize
       Pour scorer un paiement, on écrit les \textbf{8 transactions précédentes du client}, puis le paiement, en une séquence de 119 tokens (BOS \dots\ EOS). Le causal transformer la lit~; l'état du dernier token (EOS), qui a vu les 9 transactions, est l'\textbf{embedding du client} (256).\\[0.15cm]
-      Même chose pour le \textbf{marchand}, puis concaténation et MLP, comme pour le GRU.\\[0.15cm]
+      Même chose côté \textbf{marchand}~: ses 8 transactions précédentes, \textbf{puis le même paiement}. Puis concaténation et MLP, comme pour le GRU.\\[0.15cm]
       \textbf{Fine-tuning end-to-end}~: transformer et MLP entraînés ensemble avec la binary cross-entropy.\\[0.1cm]
       \textbf{Inférence}~: les mêmes étapes, poids figés.
     \end{column}

@@ -36,7 +36,7 @@
 \setbeamercolor{item projected}{bg=csred,fg=white}
 
 \setbeamertemplate{frametitle}{%
-  \vspace*{0.35cm}%
+  \vspace*{0.5cm}%
   \begin{minipage}[t]{0.8\linewidth}\insertframetitle\par
     \ifx\insertframesubtitle\empty\else{\small\color{csgrey}\insertframesubtitle\par}\fi
   \end{minipage}%
@@ -47,9 +47,12 @@
   \begin{tikzpicture}[remember picture,overlay]
     \node[anchor=north east,inner sep=0pt] at ($(current page.north east)+(-0.35cm,-0.3cm)$)
       {\includegraphics[height=0.62cm]{logo.png}};
+    \ifnum\value{section}>0
+      \node[anchor=north west,inner sep=0pt,font=\scriptsize,text=cslav] at ($(current page.north west)+(0.5cm,-0.3cm)$)
+        {\textbf{\Roman{section}.\ \insertsectionhead}\ifnum\value{subsection}>0\ \ $\cdot$\ \ \insertsubsectionhead\fi};
+    \fi
   \end{tikzpicture}}
 \setbeamertemplate{footline}{%
-  \hspace{0.5cm}{\scriptsize\color{csgrey}Modèles de fondation pour la détection de fraude}%
   \hfill{\scriptsize\color{csgrey}\insertframenumber}\hspace{0.5cm}\vspace{0.25cm}}
 
 % "takeaway -> next" bar that links one slide to the next
@@ -113,16 +116,18 @@
 % ================= PLAN =================
 \begin{frame}{Plan}
   \begin{tikzpicture}[node distance=0.35cm]
-    \node[box,text width=12.4cm,align=left] (p1) {\hyperlink{p1}{\textbf{1.\ Présentation~: approches et jeux de données}}};
-    \node[box,text width=12.4cm,align=left,below=of p1] (p2) {\hyperlink{p2}{\textbf{2.\ Approches testées et résultats}} \hfill {\scriptsize\color{csgrey}LoRA, CatBoost, Timestral, PRAGMA}};
-    \node[box,text width=12.4cm,align=left,below=of p2] (p3) {\hyperlink{p3}{\textbf{3.\ GRU et transformer causal en détail}} \hfill {\scriptsize\color{csgrey}pré-entraînement, fine-tuning}};
-    \node[hot,text width=12.4cm,align=left,below=of p3] (p4) {\hyperlink{p4}{\textbf{4.\ Protocole, limites et bilan}}};
+    \node[box,text width=12.4cm,align=left] (p1) {\hyperlink{p1}{\textbf{I.\ Présentation~: approches et jeux de données}}};
+    \node[box,text width=12.4cm,align=left,below=of p1] (p2) {\hyperlink{p2}{\textbf{II.\ Approches testées et résultats}} \hfill {\scriptsize\color{csgrey}LoRA, CatBoost, Timestral, PRAGMA}};
+    \node[box,text width=12.4cm,align=left,below=of p2] (p3) {\hyperlink{p3}{\textbf{III.\ GRU et transformer causal en détail}} \hfill {\scriptsize\color{csgrey}pré-entraînement, fine-tuning}};
+    \node[hot,text width=12.4cm,align=left,below=of p3] (p4) {\hyperlink{p4}{\textbf{IV.\ Protocole, limites et bilan}}};
     \foreach \a/\b in {p1/p2,p2/p3,p3/p4}
       \draw[arr] ($(\a.south west)+(0.25,0)$) -- ($(\b.north west)+(0.25,0)$);
   \end{tikzpicture}
 \end{frame}
 
 % ================= PART 1 =================
+\section{Présentation}
+\subsection{Objectif}
 \begin{frame}[label=p1]{Objectif du projet~: un modèle, plusieurs tâches}
   \centering
   \begin{tikzpicture}[node distance=0.35cm]
@@ -140,6 +145,7 @@
   {\small Les mêmes poids pré-entraînés doivent être réutilisés, puis spécialisés pour chaque tâche.}
   \nextstep{Pour l'instant, on se concentre sur la fraude.}{NVIDIA, puis Revolut}
 \end{frame}
+\subsection{Approches publiées}
 \begin{frame}{Point de départ~: l'approche NVIDIA}
   \centering
   \begin{tikzpicture}[node distance=0.35cm]
@@ -196,6 +202,7 @@
   \end{columns}
   \nextstep{Pas de code~: on garde NVIDIA comme base.}{Les jeux de données disponibles}
 \end{frame}
+\subsection{Jeux de données}
 \begin{frame}{Jeu de données IBM TabFormer}
   \framesubtitle{24,4M transactions (1991--2020), 29\,757 fraudes (0,12\,\%)}
   \centering\scriptsize
@@ -271,6 +278,8 @@
   \nextstep{Abandonné~: on travaille seulement sur IBM TabFormer.}{Les approches testées}
 \end{frame}
 % ================= PART 2 =================
+\section{Approches testées et résultats}
+\subsection{Adaptation d'un modèle pré-entraîné}
 \begin{frame}[label=p2]{Gelé, LoRA ou full fine-tuning~?}
   \framesubtitle{Transformer causal, 1,2k pas, historique client + marchand, 35k lignes}
   \begin{columns}[c]
@@ -297,11 +306,12 @@
   \end{columns}
   \nextstep{Le fine-tuning end-to-end gagne, mais à petite échelle.}{Le 0,35 de CatBoost}
 \end{frame}
+\subsection{Arbres de décision}
 \begin{frame}{Le 0,35 de CatBoost (réunion 3)}
   \framesubtitle{Obtenu côté Sia~; nous l'avons rejoué}
   \begin{columns}[c]
-    \begin{column}{0.55\textwidth}\centering\small
-      \begin{tabular}{lc}
+    \begin{column}{0.58\textwidth}\centering\small
+      \resizebox{\linewidth}{!}{\begin{tabular}{lc}
         \toprule
         Rejeu, test chronologique 2,44M & AP\\
         \midrule
@@ -311,20 +321,24 @@
         CatBoost, \textbf{découpage aléatoire} & 0,842\\
         CatBoost, test enrichi à 2,5\,\% de fraude & 0,14--0,75\\
         \midrule
-        CatBoost + variables du passé (faites main) & \textbf{0,860}\\
+        \multicolumn{2}{l}{\textit{Entraîné sur les lignes récentes (jusqu'à oct.\ 2018)~:}}\\
+        CatBoost, 12 champs seuls & 0,899\\
+        CatBoost + variables du passé (choisi en validation) & \textbf{0,860}\\
         \bottomrule
-      \end{tabular}
+      \end{tabular}}
     \end{column}
-    \begin{column}{0.42\textwidth}\small
+    \begin{column}{0.39\textwidth}\footnotesize
       \begin{itemize}
         \item Le 0,35 n'est \textbf{pas reproduit} en chronologique
-        \item Il est cohérent avec un découpage aléatoire ou un test enrichi, qui laissent fuir le futur
+        \item Cohérent avec un découpage aléatoire ou un test enrichi
         \item Le notebook d'origine n'a pas été retrouvé
+        \item Le saut 0,305 $\to$ 0,86 vient surtout des \textbf{lignes récentes}~: la fraude récente se concentre sur l'état «~Italie~»
       \end{itemize}
     \end{column}
   \end{columns}
-  \nextstep{Arbres + variables faites main~: 0,86.}{Un modèle existant~: Timestral}
+  \nextstep{Avec des lignes récentes, les arbres font 0,86--0,90.}{Timestral}
 \end{frame}
+\subsection{Modèle de séries temporelles}
 \begin{frame}{Timestral-5M~: la prévision marche, la fraude non}
   \framesubtitle{Modèle de Mistral (5M)~; chaque carte $\to$ 7 séries numériques}
   \begin{columns}[T]
@@ -354,6 +368,7 @@
   \end{columns}
   \nextstep{Abandonné.}{Quel objectif de pré-entraînement~? Les idées de PRAGMA}
 \end{frame}
+\subsection{Objectif de pré-entraînement}
 \begin{frame}{Les idées de PRAGMA, une par une}
   \framesubtitle{Runs courts, embedding gelé + XGBoost, test 100k}
   \begin{columns}[c]
@@ -417,6 +432,7 @@
   \end{tabular}
   \nextstep{Causal~: +0,10 sur le masqué, +0,09 sur le GRU.}{Tous les résultats}
 \end{frame}
+\subsection{Résultats}
 \begin{frame}{Résultats sur le test de 2,44M lignes}
   \begin{columns}[c]
     \begin{column}{0.66\textwidth}
@@ -442,6 +458,8 @@
   \nextstep{0,21 $\to$ 0,95.}{Les deux meilleures méthodes en détail}
 \end{frame}
 % ================= PART 3 =================
+\section{GRU et transformer causal en détail}
+\subsection{GRU}
 {\setbeamerfont{frametitle}{size=\normalsize,series=\bfseries}
 \begin{frame}[label=p3]{Approche 1 · GRU 2 couches (6,09M)~: pré-entraînement}
   \begin{columns}[c]
@@ -518,6 +536,7 @@
   \end{columns}
   \nextstep{Même entrée et même tête pour le transformer.}{Approche 2~: le transformer causal}
 \end{frame}}
+\subsection{Transformer causal}
 {\setbeamerfont{frametitle}{size=\normalsize,series=\bfseries}
 \begin{frame}{Approche 2 · Transformer causal (6,15M)~: pré-entraînement}
   \begin{columns}[c]
@@ -598,6 +617,8 @@
   \nextstep{Seul l'encodeur change.}{Entraînement et test}
 \end{frame}}
 % ================= PART 4 =================
+\section{Protocole, limites et bilan}
+\subsection{Protocole}
 \begin{frame}[label=p4]{Sur quoi on entraîne, sur quoi on teste}
   \centering
   \begin{tikzpicture}[x=1cm,y=1cm]
@@ -626,6 +647,7 @@
   \end{columns}
   \nextstep{Le score dépend fortement de l'année testée.}{Limites}
 \end{frame}
+\subsection{Limites}
 \begin{frame}{Limites}
   \begin{itemize}
     \item \textbf{Données synthétiques}~: la règle «~état du marchand = Italie~» seule atteint \textbf{0,764} d'AP sur le test
@@ -637,6 +659,7 @@
   \end{itemize}
   \nextstep{Le classement des méthodes tient~; le chiffre absolu est optimiste.}{Bilan}
 \end{frame}
+\subsection{Bilan}
 \begin{frame}{Bilan}
   \begin{columns}[T]
     \begin{column}{0.48\textwidth}
@@ -664,6 +687,7 @@
       {\small\textbf{\color{csplum}Suite~:} pré-entraînement plus long (80k pas) $\cdot$ évaluation walk-forward sur plusieurs années $\cdot$ un jeu de données réel};
   \end{tikzpicture}
 \end{frame}
+\setcounter{section}{0}
 {\setbeamertemplate{footline}{}
 \begin{frame}
   \centering\vfill

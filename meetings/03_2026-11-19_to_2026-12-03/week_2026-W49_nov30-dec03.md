@@ -41,3 +41,7 @@
 ## 2026-12-03 18:12 CET · GitHub publication
 
 - Prepared the SIA-facing publication on branch `Farfire/sia-publish-2026-12-03`: added the requested root-level `SIA_presentation.pdf`, the frozen-checkpoint fraud-variable audit (report, metrics and script), and updated the results and experiment indexes. The existing results-focused Dec 3 deck remains linked separately. The PR will be linked here once created.
+
+## 2026-12-03 18:15 CET · Pull request #5
+
+- Opened [PR #5](https://github.com/Farfire/transaction-foundation-models/pull/5) from `Farfire/sia-publish-2026-12-03` to `main`; left open for review.

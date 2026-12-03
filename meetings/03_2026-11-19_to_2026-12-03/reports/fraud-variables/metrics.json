@@ -1,0 +1,5203 @@
+{
+  "source_test_id_digest": "aaa9fb34a6a63301",
+  "state_XX_token": 3250,
+  "sampling_seed": 20261202,
+  "repeats": 3,
+  "strata": {
+    "Italy": {
+      "cohort": 3181,
+      "cohort_fraud": 2573,
+      "sample": 96,
+      "sample_fraud": 48
+    },
+    "Other XX": {
+      "cohort": 319792,
+      "cohort_fraud": 128,
+      "sample": 96,
+      "sample_fraud": 48
+    },
+    "Known state": {
+      "cohort": 2119822,
+      "cohort_fraud": 23,
+      "sample": 119,
+      "sample_fraud": 23
+    }
+  },
+  "full_test": {
+    "rule_Italy": {
+      "ap": 0.7640889792163595,
+      "roc_auc": 0.9721588202161019,
+      "flagged": 3181,
+      "flagged_fraud": 2573
+    },
+    "rule_XX": {
+      "ap": 0.008301731519241542,
+      "roc_auc": 0.9301506687128482,
+      "flagged": 322973,
+      "flagged_fraud": 2701
+    },
+    "rule_zip000": {
+      "ap": 0.008301757194272428,
+      "roc_auc": 0.9301508736249184,
+      "flagged": 322972,
+      "flagged_fraud": 2701
+    },
+    "rule_XX_and_zip000": {
+      "ap": 0.008301757194272428,
+      "roc_auc": 0.9301508736249184,
+      "flagged": 322972,
+      "flagged_fraud": 2701
+    },
+    "transformer_seed42": {
+      "all": {
+        "ap": 0.945978455950085,
+        "roc_auc": 0.9995796745673883
+      },
+      "Italy_only": {
+        "ap": 0.9950950252391104,
+        "roc_auc": 0.9795587272690081,
+        "rows": 3181,
+        "frauds": 2573
+      },
+      "outside_Italy": {
+        "ap": 0.7990946010809221,
+        "roc_auc": 0.9964221172517143,
+        "rows": 2439614,
+        "frauds": 151
+      },
+      "XX_only": {
+        "ap": 0.96005558324059,
+        "roc_auc": 0.9991808170940668,
+        "rows": 322973,
+        "frauds": 2701
+      },
+      "known_state_only": {
+        "ap": 0.36871457795089446,
+        "roc_auc": 0.9857244873729517,
+        "rows": 2119822,
+        "frauds": 23
+      },
+      "first_or_no_prior_24h_vs_all_negatives": {
+        "ap": 0.9274844874445672,
+        "roc_auc": 0.9994994877982117,
+        "rows": 2441480,
+        "frauds": 1409
+      },
+      "repeat_24h_vs_all_negatives": {
+        "ap": 0.9155722853431223,
+        "roc_auc": 0.9996655933185439,
+        "rows": 2441386,
+        "frauds": 1315
+      },
+      "prior_24h_recall_at_budget": {
+        "caught": 1102,
+        "frauds": 1315
+      },
+      "no_prior_24h_recall_at_budget": {
+        "caught": 1186,
+        "frauds": 1409
+      },
+      "Italy_recall_at_budget": {
+        "caught": 2166,
+        "frauds": 2573
+      },
+      "outside_Italy_recall_at_budget": {
+        "caught": 122,
+        "frauds": 151
+      }
+    },
+    "transformer_seed1": {
+      "all": {
+        "ap": 0.9471992388277408,
+        "roc_auc": 0.9996015655555378
+      },
+      "Italy_only": {
+        "ap": 0.9965997946534295,
+        "roc_auc": 0.9865582874792891,
+        "rows": 3181,
+        "frauds": 2573
+      },
+      "outside_Italy": {
+        "ap": 0.7141599647399134,
+        "roc_auc": 0.9945117725439699,
+        "rows": 2439614,
+        "frauds": 151
+      },
+      "XX_only": {
+        "ap": 0.9527926447600903,
+        "roc_auc": 0.9992080431189209,
+        "rows": 322973,
+        "frauds": 2701
+      },
+      "known_state_only": {
+        "ap": 0.2365855683720361,
+        "roc_auc": 0.9760144814386319,
+        "rows": 2119822,
+        "frauds": 23
+      },
+      "first_or_no_prior_24h_vs_all_negatives": {
+        "ap": 0.9342220182451972,
+        "roc_auc": 0.9994048031515484,
+        "rows": 2441480,
+        "frauds": 1409
+      },
+      "repeat_24h_vs_all_negatives": {
+        "ap": 0.9001372188108663,
+        "roc_auc": 0.9998123931047552,
+        "rows": 2441386,
+        "frauds": 1315
+      },
+      "prior_24h_recall_at_budget": {
+        "caught": 1042,
+        "frauds": 1315
+      },
+      "no_prior_24h_recall_at_budget": {
+        "caught": 1214,
+        "frauds": 1409
+      },
+      "Italy_recall_at_budget": {
+        "caught": 2143,
+        "frauds": 2573
+      },
+      "outside_Italy_recall_at_budget": {
+        "caught": 113,
+        "frauds": 151
+      }
+    },
+    "transformer_seed2": {
+      "all": {
+        "ap": 0.9494814087057952,
+        "roc_auc": 0.9995514097155754
+      },
+      "Italy_only": {
+        "ap": 0.9967187401886793,
+        "roc_auc": 0.9862041544786959,
+        "rows": 3181,
+        "frauds": 2573
+      },
+      "outside_Italy": {
+        "ap": 0.7923388259444998,
+        "roc_auc": 0.9944071164636106,
+        "rows": 2439614,
+        "frauds": 151
+      },
+      "XX_only": {
+        "ap": 0.9551560932702757,
+        "roc_auc": 0.9988651659464132,
+        "rows": 322973,
+        "frauds": 2701
+      },
+      "known_state_only": {
+        "ap": 0.4301259207002484,
+        "roc_auc": 0.9805590058302698,
+        "rows": 2119822,
+        "frauds": 23
+      },
+      "first_or_no_prior_24h_vs_all_negatives": {
+        "ap": 0.9351730577458365,
+        "roc_auc": 0.9993864761010359,
+        "rows": 2441480,
+        "frauds": 1409
+      },
+      "repeat_24h_vs_all_negatives": {
+        "ap": 0.9105811667631722,
+        "roc_auc": 0.9997281332614967,
+        "rows": 2441386,
+        "frauds": 1315
+      },
+      "prior_24h_recall_at_budget": {
+        "caught": 1092,
+        "frauds": 1315
+      },
+      "no_prior_24h_recall_at_budget": {
+        "caught": 1194,
+        "frauds": 1409
+      },
+      "Italy_recall_at_budget": {
+        "caught": 2164,
+        "frauds": 2573
+      },
+      "outside_Italy_recall_at_budget": {
+        "caught": 122,
+        "frauds": 151
+      }
+    },
+    "gru_seed42": {
+      "all": {
+        "ap": 0.8882619245252541,
+        "roc_auc": 0.9990228019447673
+      },
+      "Italy_only": {
+        "ap": 0.9956639842366517,
+        "roc_auc": 0.9832400484791457,
+        "rows": 3181,
+        "frauds": 2573
+      },
+      "outside_Italy": {
+        "ap": 0.45816276801672884,
+        "roc_auc": 0.994679828746264,
+        "rows": 2439614,
+        "frauds": 151
+      },
+      "XX_only": {
+        "ap": 0.9077580807563486,
+        "roc_auc": 0.9974448597625747,
+        "rows": 322973,
+        "frauds": 2701
+      },
+      "known_state_only": {
+        "ap": 0.09708164937432366,
+        "roc_auc": 0.979635364115839,
+        "rows": 2119822,
+        "frauds": 23
+      },
+      "first_or_no_prior_24h_vs_all_negatives": {
+        "ap": 0.8860936477385902,
+        "roc_auc": 0.999252638415021,
+        "rows": 2441480,
+        "frauds": 1409
+      },
+      "repeat_24h_vs_all_negatives": {
+        "ap": 0.7894380083912197,
+        "roc_auc": 0.9987765360994537,
+        "rows": 2441386,
+        "frauds": 1315
+      },
+      "prior_24h_recall_at_budget": {
+        "caught": 941,
+        "frauds": 1315
+      },
+      "no_prior_24h_recall_at_budget": {
+        "caught": 1192,
+        "frauds": 1409
+      },
+      "Italy_recall_at_budget": {
+        "caught": 2035,
+        "frauds": 2573
+      },
+      "outside_Italy_recall_at_budget": {
+        "caught": 98,
+        "frauds": 151
+      }
+    },
+    "gru_seed1": {
+      "all": {
+        "ap": 0.8859840293186512,
+        "roc_auc": 0.9993477968511076
+      },
+      "Italy_only": {
+        "ap": 0.9962301143444743,
+        "roc_auc": 0.9851238570581136,
+        "rows": 3181,
+        "frauds": 2573
+      },
+      "outside_Italy": {
+        "ap": 0.45478872024619205,
+        "roc_auc": 0.994711068658192,
+        "rows": 2439614,
+        "frauds": 151
+      },
+      "XX_only": {
+        "ap": 0.9053280683986353,
+        "roc_auc": 0.9979148346822638,
+        "rows": 322973,
+        "frauds": 2701
+      },
+      "known_state_only": {
+        "ap": 0.09678825981520464,
+        "roc_auc": 0.9881588650211852,
+        "rows": 2119822,
+        "frauds": 23
+      },
+      "first_or_no_prior_24h_vs_all_negatives": {
+        "ap": 0.8776538043929325,
+        "roc_auc": 0.9993972992104574,
+        "rows": 2441480,
+        "frauds": 1409
+      },
+      "repeat_24h_vs_all_negatives": {
+        "ap": 0.78171709199697,
+        "roc_auc": 0.9992947559200629,
+        "rows": 2441386,
+        "frauds": 1315
+      },
+      "prior_24h_recall_at_budget": {
+        "caught": 919,
+        "frauds": 1315
+      },
+      "no_prior_24h_recall_at_budget": {
+        "caught": 1179,
+        "frauds": 1409
+      },
+      "Italy_recall_at_budget": {
+        "caught": 2004,
+        "frauds": 2573
+      },
+      "outside_Italy_recall_at_budget": {
+        "caught": 94,
+        "frauds": 151
+      }
+    },
+    "gru_seed2": {
+      "all": {
+        "ap": 0.8915574151640732,
+        "roc_auc": 0.9992926806947328
+      },
+      "Italy_only": {
+        "ap": 0.996113379878617,
+        "roc_auc": 0.9847556610141757,
+        "rows": 3181,
+        "frauds": 2573
+      },
+      "outside_Italy": {
+        "ap": 0.4645896414505252,
+        "roc_auc": 0.9947336281774727,
+        "rows": 2439614,
+        "frauds": 151
+      },
+      "XX_only": {
+        "ap": 0.9048934032368052,
+        "roc_auc": 0.9977784259628852,
+        "rows": 322973,
+        "frauds": 2701
+      },
+      "known_state_only": {
+        "ap": 0.1263669606092743,
+        "roc_auc": 0.9834497228890262,
+        "rows": 2119822,
+        "frauds": 23
+      },
+      "first_or_no_prior_24h_vs_all_negatives": {
+        "ap": 0.8813987736085285,
+        "roc_auc": 0.9993647091745858,
+        "rows": 2441480,
+        "frauds": 1409
+      },
+      "repeat_24h_vs_all_negatives": {
+        "ap": 0.7926935895288844,
+        "roc_auc": 0.9992155034109966,
+        "rows": 2441386,
+        "frauds": 1315
+      },
+      "prior_24h_recall_at_budget": {
+        "caught": 943,
+        "frauds": 1315
+      },
+      "no_prior_24h_recall_at_budget": {
+        "caught": 1177,
+        "frauds": 1409
+      },
+      "Italy_recall_at_budget": {
+        "caught": 2026,
+        "frauds": 2573
+      },
+      "outside_Italy_recall_at_budget": {
+        "caught": 94,
+        "frauds": 151
+      }
+    },
+    "catboost_best_on_validation": {
+      "all": {
+        "ap": 0.860356831497895,
+        "roc_auc": 0.9916573846463705
+      },
+      "Italy_only": {
+        "ap": 0.907725252627197,
+        "roc_auc": 0.7250611103156258,
+        "rows": 3181,
+        "frauds": 2573
+      },
+      "outside_Italy": {
+        "ap": 0.0004874346454620195,
+        "roc_auc": 0.8508807957091566,
+        "rows": 2439614,
+        "frauds": 151
+      },
+      "XX_only": {
+        "ap": 0.8707298461329869,
+        "roc_auc": 0.9909807423131286,
+        "rows": 322973,
+        "frauds": 2701
+      },
+      "known_state_only": {
+        "ap": 0.00028181840706214097,
+        "roc_auc": 0.9170714647535183,
+        "rows": 2119822,
+        "frauds": 23
+      },
+      "first_or_no_prior_24h_vs_all_negatives": {
+        "ap": 0.8085742115866257,
+        "roc_auc": 0.9958430077317216,
+        "rows": 2441480,
+        "frauds": 1409
+      },
+      "repeat_24h_vs_all_negatives": {
+        "ap": 0.7682045460219222,
+        "roc_auc": 0.9871725611275416,
+        "rows": 2441386,
+        "frauds": 1315
+      },
+      "prior_24h_recall_at_budget": {
+        "caught": 986,
+        "frauds": 1315
+      },
+      "no_prior_24h_recall_at_budget": {
+        "caught": 1148,
+        "frauds": 1409
+      },
+      "Italy_recall_at_budget": {
+        "caught": 2134,
+        "frauds": 2573
+      },
+      "outside_Italy_recall_at_budget": {
+        "caught": 0,
+        "frauds": 151
+      }
+    },
+    "catboost_best_fields_reference": {
+      "all": {
+        "ap": 0.8989124472271629,
+        "roc_auc": 0.9867320566689102
+      },
+      "Italy_only": {
+        "ap": 0.9495218550078466,
+        "roc_auc": 0.8370575894409557,
+        "rows": 3181,
+        "frauds": 2573
+      },
+      "outside_Italy": {
+        "ap": 0.0003833993948551063,
+        "roc_auc": 0.7615313980470998,
+        "rows": 2439614,
+        "frauds": 151
+      },
+      "XX_only": {
+        "ap": 0.9106168753619974,
+        "roc_auc": 0.986522739686446,
+        "rows": 322973,
+        "frauds": 2701
+      },
+      "known_state_only": {
+        "ap": 0.0003125661544300828,
+        "roc_auc": 0.9766024986331251,
+        "rows": 2119822,
+        "frauds": 23
+      },
+      "first_or_no_prior_24h_vs_all_negatives": {
+        "ap": 0.8901944722369405,
+        "roc_auc": 0.9928054790435845,
+        "rows": 2441480,
+        "frauds": 1409
+      },
+      "repeat_24h_vs_all_negatives": {
+        "ap": 0.8202022976510109,
+        "roc_auc": 0.9802244885123201,
+        "rows": 2441386,
+        "frauds": 1315
+      },
+      "prior_24h_recall_at_budget": {
+        "caught": 1000,
+        "frauds": 1315
+      },
+      "no_prior_24h_recall_at_budget": {
+        "caught": 1213,
+        "frauds": 1409
+      },
+      "Italy_recall_at_budget": {
+        "caught": 2213,
+        "frauds": 2573
+      },
+      "outside_Italy_recall_at_budget": {
+        "caught": 0,
+        "frauds": 151
+      }
+    },
+    "gru_classic_seed1": {
+      "all": {
+        "ap": 0.8710998401504784,
+        "roc_auc": 0.9989797697330071
+      },
+      "Italy_only": {
+        "ap": 0.9942366780914871,
+        "roc_auc": 0.9773732024873687,
+        "rows": 3181,
+        "frauds": 2573
+      },
+      "outside_Italy": {
+        "ap": 0.45193015884163434,
+        "roc_auc": 0.992532533073253,
+        "rows": 2439614,
+        "frauds": 151
+      },
+      "XX_only": {
+        "ap": 0.8931414072044205,
+        "roc_auc": 0.9970828797512118,
+        "rows": 322973,
+        "frauds": 2701
+      },
+      "known_state_only": {
+        "ap": 0.06582121625218604,
+        "roc_auc": 0.9776866457211478,
+        "rows": 2119822,
+        "frauds": 23
+      },
+      "first_or_no_prior_24h_vs_all_negatives": {
+        "ap": 0.8611916535119186,
+        "roc_auc": 0.9990965089426118,
+        "rows": 2441480,
+        "frauds": 1409
+      },
+      "repeat_24h_vs_all_negatives": {
+        "ap": 0.765635500947979,
+        "roc_auc": 0.9988546856673541,
+        "rows": 2441386,
+        "frauds": 1315
+      },
+      "prior_24h_recall_at_budget": {
+        "caught": 926,
+        "frauds": 1315
+      },
+      "no_prior_24h_recall_at_budget": {
+        "caught": 1150,
+        "frauds": 1409
+      },
+      "Italy_recall_at_budget": {
+        "caught": 1981,
+        "frauds": 2573
+      },
+      "outside_Italy_recall_at_budget": {
+        "caught": 95,
+        "frauds": 151
+      }
+    },
+    "gru_classic_seed2": {
+      "all": {
+        "ap": 0.8635816353195869,
+        "roc_auc": 0.9989684920466775
+      },
+      "Italy_only": {
+        "ap": 0.9937554876652585,
+        "roc_auc": 0.9754350594227505,
+        "rows": 3181,
+        "frauds": 2573
+      },
+      "outside_Italy": {
+        "ap": 0.3091339873771556,
+        "roc_auc": 0.9887426193485374,
+        "rows": 2439614,
+        "frauds": 151
+      },
+      "XX_only": {
+        "ap": 0.8841802412350969,
+        "roc_auc": 0.9975812679039551,
+        "rows": 322973,
+        "frauds": 2701
+      },
+      "known_state_only": {
+        "ap": 0.023024299631819352,
+        "roc_auc": 0.9607594665917566,
+        "rows": 2119822,
+        "frauds": 23
+      },
+      "first_or_no_prior_24h_vs_all_negatives": {
+        "ap": 0.8517953473341949,
+        "roc_auc": 0.9989397802950932,
+        "rows": 2441480,
+        "frauds": 1409
+      },
+      "repeat_24h_vs_all_negatives": {
+        "ap": 0.7485902761821812,
+        "roc_auc": 0.9989992561972341,
+        "rows": 2441386,
+        "frauds": 1315
+      },
+      "prior_24h_recall_at_budget": {
+        "caught": 887,
+        "frauds": 1315
+      },
+      "no_prior_24h_recall_at_budget": {
+        "caught": 1146,
+        "frauds": 1409
+      },
+      "Italy_recall_at_budget": {
+        "caught": 1953,
+        "frauds": 2573
+      },
+      "outside_Italy_recall_at_budget": {
+        "caught": 80,
+        "frauds": 151
+      }
+    },
+    "gru_classic_seed3": {
+      "all": {
+        "ap": 0.8731068916829352,
+        "roc_auc": 0.9989228144080551
+      },
+      "Italy_only": {
+        "ap": 0.9933336525204874,
+        "roc_auc": 0.9742921175363594,
+        "rows": 3181,
+        "frauds": 2573
+      },
+      "outside_Italy": {
+        "ap": 0.40584476812024206,
+        "roc_auc": 0.9912867725288352,
+        "rows": 2439614,
+        "frauds": 151
+      },
+      "XX_only": {
+        "ap": 0.8917044207709021,
+        "roc_auc": 0.9971788777299384,
+        "rows": 322973,
+        "frauds": 2701
+      },
+      "known_state_only": {
+        "ap": 0.04591845705463603,
+        "roc_auc": 0.9620645944343739,
+        "rows": 2119822,
+        "frauds": 23
+      },
+      "first_or_no_prior_24h_vs_all_negatives": {
+        "ap": 0.8641324675988922,
+        "roc_auc": 0.9989797321861138,
+        "rows": 2441480,
+        "frauds": 1409
+      },
+      "repeat_24h_vs_all_negatives": {
+        "ap": 0.7636785366427005,
+        "roc_auc": 0.9988618279827434,
+        "rows": 2441386,
+        "frauds": 1315
+      },
+      "prior_24h_recall_at_budget": {
+        "caught": 920,
+        "frauds": 1315
+      },
+      "no_prior_24h_recall_at_budget": {
+        "caught": 1168,
+        "frauds": 1409
+      },
+      "Italy_recall_at_budget": {
+        "caught": 1995,
+        "frauds": 2573
+      },
+      "outside_Italy_recall_at_budget": {
+        "caught": 93,
+        "frauds": 151
+      }
+    }
+  },
+  "pca": {
+    "PC1": {
+      "variance_share": 0.06569122399895491,
+      "class_mean_gap": 1.362657806735076,
+      "top_token_loadings": [
+        {
+          "field": "zip3",
+          "token": 2193,
+          "loading": -0.6113560140733898
+        },
+        {
+          "field": "state",
+          "token": 3250,
+          "loading": -0.6113560140733898
+        },
+        {
+          "field": "amount",
+          "token": 8,
+          "loading": -0.13031373431586116
+        },
+        {
+          "field": "industry",
+          "token": 2022,
+          "loading": -0.12039984669558912
+        },
+        {
+          "field": "channel",
+          "token": 2191,
+          "loading": 0.12007652533737083
+        },
+        {
+          "field": "industry",
+          "token": 2020,
+          "loading": 0.10756850512867487
+        },
+        {
+          "field": "mcc",
+          "token": 2082,
+          "loading": -0.10526921000404782
+        },
+        {
+          "field": "amount",
+          "token": 6,
+          "loading": 0.09979380825886748
+        }
+      ],
+      "field_squared_loadings": {
+        "amount": 0.028681827498146625,
+        "merchant_hash": 0.021413927071074007,
+        "industry": 0.03167393165572999,
+        "mcc": 0.03231376298994003,
+        "hour": 0.025335214865775106,
+        "weekday": 0.03091431871978988,
+        "month": 0.016579430771156665,
+        "card_index": 0.00656664312294961,
+        "channel": 0.022574781863313846,
+        "zip3": 0.3792173864107159,
+        "state": 0.3936484342766155,
+        "customer_id": 0.01108034075479323
+      }
+    },
+    "PC2": {
+      "variance_share": 0.054983489736194685,
+      "class_mean_gap": 0.08442224577033841,
+      "top_token_loadings": [
+        {
+          "field": "industry",
+          "token": 2022,
+          "loading": 0.5872909638161993
+        },
+        {
+          "field": "industry",
+          "token": 2020,
+          "loading": -0.41722842850848224
+        },
+        {
+          "field": "amount",
+          "token": 5,
+          "loading": 0.2696720008763296
+        },
+        {
+          "field": "amount",
+          "token": 6,
+          "loading": -0.21745489974875348
+        },
+        {
+          "field": "mcc",
+          "token": 2086,
+          "loading": 0.17471938101138385
+        },
+        {
+          "field": "mcc",
+          "token": 2101,
+          "loading": -0.17435762255627998
+        },
+        {
+          "field": "card_index",
+          "token": 2179,
+          "loading": -0.1647021103359147
+        },
+        {
+          "field": "weekday",
+          "token": 2165,
+          "loading": 0.16275808920062493
+        }
+      ],
+      "field_squared_loadings": {
+        "amount": 0.13697000072013657,
+        "merchant_hash": 0.0377583179167481,
+        "industry": 0.5275979908943286,
+        "mcc": 0.10631881923891223,
+        "hour": 0.025638463837569295,
+        "weekday": 0.03904663391535524,
+        "month": 0.02946197488520653,
+        "card_index": 0.033896817840541264,
+        "channel": 0.01724765113625175,
+        "zip3": 0.016008213429227546,
+        "state": 0.016189119307527887,
+        "customer_id": 0.01386599687819697
+      }
+    },
+    "PC3": {
+      "variance_share": 0.04324279498115629,
+      "class_mean_gap": 0.05025817510807466,
+      "top_token_loadings": [
+        {
+          "field": "card_index",
+          "token": 2179,
+          "loading": -0.5399616779873547
+        },
+        {
+          "field": "card_index",
+          "token": 2180,
+          "loading": 0.4320366334362632
+        },
+        {
+          "field": "amount",
+          "token": 6,
+          "loading": -0.3963520007225687
+        },
+        {
+          "field": "amount",
+          "token": 8,
+          "loading": 0.19426994519895727
+        },
+        {
+          "field": "industry",
+          "token": 2020,
+          "loading": 0.19296637934720184
+        },
+        {
+          "field": "industry",
+          "token": 2022,
+          "loading": -0.18089753977175696
+        },
+        {
+          "field": "weekday",
+          "token": 2163,
+          "loading": 0.15923612862957387
+        },
+        {
+          "field": "amount",
+          "token": 5,
+          "loading": 0.14682785222064315
+        }
+      ],
+      "field_squared_loadings": {
+        "amount": 0.2193471957762921,
+        "merchant_hash": 0.027201437607663966,
+        "industry": 0.07652690150826552,
+        "mcc": 0.032887620658673955,
+        "hour": 0.03418497995124065,
+        "weekday": 0.05128066421798664,
+        "month": 0.03355915008050045,
+        "card_index": 0.4862087397793155,
+        "channel": 0.01094922263981072,
+        "zip3": 0.004101698712940191,
+        "state": 0.0037014974729325436,
+        "customer_id": 0.020050891594377517
+      }
+    },
+    "PC4": {
+      "variance_share": 0.04071968377215937,
+      "class_mean_gap": 0.0594420826641932,
+      "top_token_loadings": [
+        {
+          "field": "amount",
+          "token": 6,
+          "loading": 0.46195320432511483
+        },
+        {
+          "field": "amount",
+          "token": 5,
+          "loading": -0.36732426906428317
+        },
+        {
+          "field": "card_index",
+          "token": 2180,
+          "loading": 0.35662783799366127
+        },
+        {
+          "field": "card_index",
+          "token": 2179,
+          "loading": -0.3137609667071853
+        },
+        {
+          "field": "weekday",
+          "token": 2164,
+          "loading": 0.2517710407185327
+        },
+        {
+          "field": "channel",
+          "token": 2189,
+          "loading": -0.24367169106905104
+        },
+        {
+          "field": "industry",
+          "token": 2022,
+          "loading": 0.16224910908430798
+        },
+        {
+          "field": "weekday",
+          "token": 2160,
+          "loading": -0.154356292801873
+        }
+      ],
+      "field_squared_loadings": {
+        "amount": 0.3548872875791015,
+        "merchant_hash": 0.02623103933908429,
+        "industry": 0.06557376578111464,
+        "mcc": 0.05631611991448955,
+        "hour": 0.0179425072469878,
+        "weekday": 0.0968426405921983,
+        "month": 0.0290966766142343,
+        "card_index": 0.2263665232586182,
+        "channel": 0.08917652640053822,
+        "zip3": 0.008866000196235931,
+        "state": 0.009678727598656216,
+        "customer_id": 0.019022185478739607
+      }
+    },
+    "PC5": {
+      "variance_share": 0.033451068157802015,
+      "class_mean_gap": 0.24966904917460908,
+      "top_token_loadings": [
+        {
+          "field": "channel",
+          "token": 2189,
+          "loading": -0.46264555475845526
+        },
+        {
+          "field": "amount",
+          "token": 8,
+          "loading": 0.363778298479858
+        },
+        {
+          "field": "amount",
+          "token": 6,
+          "loading": -0.32236248510553384
+        },
+        {
+          "field": "card_index",
+          "token": 2180,
+          "loading": -0.2847661893294469
+        },
+        {
+          "field": "channel",
+          "token": 2191,
+          "loading": 0.24429216595331024
+        },
+        {
+          "field": "industry",
+          "token": 2020,
+          "loading": -0.2327133883482914
+        },
+        {
+          "field": "channel",
+          "token": 2190,
+          "loading": 0.21835338880514496
+        },
+        {
+          "field": "card_index",
+          "token": 2181,
+          "loading": 0.18474344126326964
+        }
+      ],
+      "field_squared_loadings": {
+        "amount": 0.28163078607554526,
+        "merchant_hash": 0.03884823542308124,
+        "industry": 0.08340930099972615,
+        "mcc": 0.056322507426924774,
+        "hour": 0.021401994803765825,
+        "weekday": 0.02589658123404975,
+        "month": 0.01669218055964714,
+        "card_index": 0.1187665293278805,
+        "channel": 0.3213977740866093,
+        "zip3": 0.007080506921724566,
+        "state": 0.006910706555026704,
+        "customer_id": 0.021642896586019793
+      }
+    },
+    "PC6": {
+      "variance_share": 0.02910218511148422,
+      "class_mean_gap": 0.15996661635165405,
+      "top_token_loadings": [
+        {
+          "field": "weekday",
+          "token": 2164,
+          "loading": -0.4432960960070562
+        },
+        {
+          "field": "channel",
+          "token": 2189,
+          "loading": -0.3897169206911889
+        },
+        {
+          "field": "amount",
+          "token": 8,
+          "loading": -0.31915340784348917
+        },
+        {
+          "field": "amount",
+          "token": 5,
+          "loading": 0.23885562076017208
+        },
+        {
+          "field": "channel",
+          "token": 2190,
+          "loading": 0.23301181514764127
+        },
+        {
+          "field": "weekday",
+          "token": 2165,
+          "loading": 0.21485548555939632
+        },
+        {
+          "field": "month",
+          "token": 2171,
+          "loading": 0.19668472912159757
+        },
+        {
+          "field": "weekday",
+          "token": 2163,
+          "loading": 0.17321037242842258
+        }
+      ],
+      "field_squared_loadings": {
+        "amount": 0.16281977920686208,
+        "merchant_hash": 0.032001885728151276,
+        "industry": 0.0570577504948472,
+        "mcc": 0.04711957692831756,
+        "hour": 0.04238965991405339,
+        "weekday": 0.2763834449014414,
+        "month": 0.06602258019949873,
+        "card_index": 0.045452964306603776,
+        "channel": 0.2307302743748353,
+        "zip3": 0.0071673978161239755,
+        "state": 0.007668565682588655,
+        "customer_id": 0.025186120446677958
+      }
+    },
+    "PC12": {
+      "variance_share": 0.020851228482447012,
+      "class_mean_gap": 0.11118501461550706,
+      "top_token_loadings": [
+        {
+          "field": "amount",
+          "token": 7,
+          "loading": -0.3172736652965399
+        },
+        {
+          "field": "amount",
+          "token": 5,
+          "loading": 0.28014302235968763
+        },
+        {
+          "field": "channel",
+          "token": 2191,
+          "loading": -0.26795696019925713
+        },
+        {
+          "field": "month",
+          "token": 2178,
+          "loading": 0.25132033062742587
+        },
+        {
+          "field": "industry",
+          "token": 2020,
+          "loading": -0.2438529206122313
+        },
+        {
+          "field": "industry",
+          "token": 2023,
+          "loading": 0.22605447716792443
+        },
+        {
+          "field": "weekday",
+          "token": 2165,
+          "loading": -0.20973668742599014
+        },
+        {
+          "field": "month",
+          "token": 2174,
+          "loading": -0.20270254485662711
+        }
+      ],
+      "field_squared_loadings": {
+        "amount": 0.1834144887093266,
+        "merchant_hash": 0.04055560166807397,
+        "industry": 0.15692608795089003,
+        "mcc": 0.054295777169461344,
+        "hour": 0.078526809192531,
+        "weekday": 0.12026102034241723,
+        "month": 0.1583616325300638,
+        "card_index": 0.050099570953325324,
+        "channel": 0.11127133743123972,
+        "zip3": 0.009356640247056023,
+        "state": 0.005857222256282377,
+        "customer_id": 0.031073811549333356
+      }
+    }
+  },
+  "checkpoints": {
+    "transformer_seed42": {
+      "checkpoint": "out4a/tf/ft_ft2_pre_tcausal.pt",
+      "match_archived_max_abs_logit": 0.011201262474060059,
+      "match_archived_logit_correlation": 0.9999999666346727,
+      "baseline": {
+        "ap": 0.9914345771547759,
+        "roc_auc": 0.9997700039354431
+      },
+      "baseline_Italy": {
+        "ap": 0.9950038597531622,
+        "roc_auc": 0.9796006944444445
+      },
+      "perturbations": {
+        "marginal/amount": [
+          {
+            "ap": 0.9893982287324246,
+            "roc_auc": 0.999704007867868,
+            "Italy": {
+              "ap": 0.9936885098055552,
+              "roc_auc": 0.974826388888889
+            },
+            "mean_abs_logit_change": 0.3590242150201521
+          },
+          {
+            "ap": 0.9906409598131914,
+            "roc_auc": 0.9997046104573798,
+            "Italy": {
+              "ap": 0.9950184257744494,
+              "roc_auc": 0.9796006944444445
+            },
+            "mean_abs_logit_change": 0.39564069421974396
+          },
+          {
+            "ap": 0.9904700660084096,
+            "roc_auc": 0.9997242816890989,
+            "Italy": {
+              "ap": 0.9947486894432072,
+              "roc_auc": 0.9782986111111112
+            },
+            "mean_abs_logit_change": 0.34518365429825926
+          }
+        ],
+        "within_geography/amount": [
+          {
+            "ap": 0.953472513994612,
+            "roc_auc": 0.9993037866622154,
+            "Italy": {
+              "ap": 0.9932684009104794,
+              "roc_auc": 0.9739583333333334
+            },
+            "mean_abs_logit_change": 0.38454660461764384
+          },
+          {
+            "ap": 0.9909982740516375,
+            "roc_auc": 0.9997773109703331,
+            "Italy": {
+              "ap": 0.9945604600895435,
+              "roc_auc": 0.978732638888889
+            },
+            "mean_abs_logit_change": 0.374243290339581
+          },
+          {
+            "ap": 0.989963228435217,
+            "roc_auc": 0.9997165106364219,
+            "Italy": {
+              "ap": 0.9942495637669049,
+              "roc_auc": 0.9774305555555556
+            },
+            "mean_abs_logit_change": 0.41238816236953263
+          }
+        ],
+        "marginal/merchant_hash": [
+          {
+            "ap": 0.3195028019525416,
+            "roc_auc": 0.9958157716015223,
+            "Italy": {
+              "ap": 0.9969384400631194,
+              "roc_auc": 0.9874131944444445
+            },
+            "mean_abs_logit_change": 0.7087593291236611
+          },
+          {
+            "ap": 0.7103399149113787,
+            "roc_auc": 0.9969537440809644,
+            "Italy": {
+              "ap": 0.9943104108361374,
+              "roc_auc": 0.9800347222222222
+            },
+            "mean_abs_logit_change": 0.8207387165761655
+          },
+          {
+            "ap": 0.3452365736092739,
+            "roc_auc": 0.9952777625596338,
+            "Italy": {
+              "ap": 0.9964534498132183,
+              "roc_auc": 0.9848090277777778
+            },
+            "mean_abs_logit_change": 0.7521916536233286
+          }
+        ],
+        "within_geography/merchant_hash": [
+          {
+            "ap": 0.9506699746674397,
+            "roc_auc": 0.9993682637730866,
+            "Italy": {
+              "ap": 0.9923542070652461,
+              "roc_auc": 0.9700520833333334
+            },
+            "mean_abs_logit_change": 0.5176095011012064
+          },
+          {
+            "ap": 0.9496264810967455,
+            "roc_auc": 0.999218832101434,
+            "Italy": {
+              "ap": 0.9928336847429629,
+              "roc_auc": 0.9769965277777778
+            },
+            "mean_abs_logit_change": 0.4919931528504331
+          },
+          {
+            "ap": 0.9684257594361723,
+            "roc_auc": 0.9993860922823841,
+            "Italy": {
+              "ap": 0.9972146165964877,
+              "roc_auc": 0.9882812500000001
+            },
+            "mean_abs_logit_change": 0.6148236051379533
+          }
+        ],
+        "marginal/industry": [
+          {
+            "ap": 0.4842383030055269,
+            "roc_auc": 0.9975746660364928,
+            "Italy": {
+              "ap": 0.9952501405296882,
+              "roc_auc": 0.9796006944444445
+            },
+            "mean_abs_logit_change": 0.7948162135742665
+          },
+          {
+            "ap": 0.6506263115735326,
+            "roc_auc": 0.9975327566013711,
+            "Italy": {
+              "ap": 0.9967244396436039,
+              "roc_auc": 0.9856770833333334
+            },
+            "mean_abs_logit_change": 0.8324208678173572
+          },
+          {
+            "ap": 0.4230966285013074,
+            "roc_auc": 0.9958480362386725,
+            "Italy": {
+              "ap": 0.9951539954359656,
+              "roc_auc": 0.9809027777777778
+            },
+            "mean_abs_logit_change": 0.8174367394481028
+          }
+        ],
+        "within_geography/industry": [
+          {
+            "ap": 0.9873316843041791,
+            "roc_auc": 0.9992139969902583,
+            "Italy": {
+              "ap": 0.997164410666217,
+              "roc_auc": 0.98828125
+            },
+            "mean_abs_logit_change": 0.7196895559325279
+          },
+          {
+            "ap": 0.984799104269792,
+            "roc_auc": 0.9990795291158302,
+            "Italy": {
+              "ap": 0.9941484263810427,
+              "roc_auc": 0.9765625000000001
+            },
+            "mean_abs_logit_change": 0.6282778192043242
+          },
+          {
+            "ap": 0.9855362032640608,
+            "roc_auc": 0.9989946879874249,
+            "Italy": {
+              "ap": 0.9943497596064197,
+              "roc_auc": 0.9765625000000001
+            },
+            "mean_abs_logit_change": 0.6293837780268399
+          }
+        ],
+        "marginal/mcc": [
+          {
+            "ap": 0.9477003830979802,
+            "roc_auc": 0.9986667667394169,
+            "Italy": {
+              "ap": 0.9932603712099873,
+              "roc_auc": 0.9739583333333334
+            },
+            "mean_abs_logit_change": 0.8155791548115231
+          },
+          {
+            "ap": 0.564755431496343,
+            "roc_auc": 0.997774491793762,
+            "Italy": {
+              "ap": 0.9952412186569837,
+              "roc_auc": 0.9800347222222222
+            },
+            "mean_abs_logit_change": 1.022405597866901
+          },
+          {
+            "ap": 0.9494342330742557,
+            "roc_auc": 0.9985837764900882,
+            "Italy": {
+              "ap": 0.9961727596023098,
+              "roc_auc": 0.9839409722222222
+            },
+            "mean_abs_logit_change": 0.9969076652230654
+          }
+        ],
+        "within_geography/mcc": [
+          {
+            "ap": 0.9852313528769511,
+            "roc_auc": 0.9995532731018029,
+            "Italy": {
+              "ap": 0.9945342154783375,
+              "roc_auc": 0.9791666666666667
+            },
+            "mean_abs_logit_change": 0.8489317369203386
+          },
+          {
+            "ap": 0.9880275850618658,
+            "roc_auc": 0.9994732189412907,
+            "Italy": {
+              "ap": 0.9957337835934293,
+              "roc_auc": 0.9830729166666666
+            },
+            "mean_abs_logit_change": 0.9163306836743929
+          },
+          {
+            "ap": 0.9870152031156294,
+            "roc_auc": 0.9993576442385872,
+            "Italy": {
+              "ap": 0.9953475100191354,
+              "roc_auc": 0.9809027777777778
+            },
+            "mean_abs_logit_change": 0.8241635751027857
+          }
+        ],
+        "marginal/hour": [
+          {
+            "ap": 0.988735934204737,
+            "roc_auc": 0.9994741225983171,
+            "Italy": {
+              "ap": 0.9938320189351163,
+              "roc_auc": 0.9743923611111113
+            },
+            "mean_abs_logit_change": 1.0835878390096927
+          },
+          {
+            "ap": 0.9766167601914916,
+            "roc_auc": 0.9995565913696839,
+            "Italy": {
+              "ap": 0.9951878731468062,
+              "roc_auc": 0.9791666666666666
+            },
+            "mean_abs_logit_change": 1.073550352338772
+          },
+          {
+            "ap": 0.9519128806311655,
+            "roc_auc": 0.998591165444639,
+            "Italy": {
+              "ap": 0.9905392481579007,
+              "roc_auc": 0.9587673611111113
+            },
+            "mean_abs_logit_change": 1.0575855606340625
+          }
+        ],
+        "within_geography/hour": [
+          {
+            "ap": 0.9886295114380449,
+            "roc_auc": 0.9996449699770014,
+            "Italy": {
+              "ap": 0.9939133220342271,
+              "roc_auc": 0.9743923611111112
+            },
+            "mean_abs_logit_change": 0.9885667993906786
+          },
+          {
+            "ap": 0.9882422416650031,
+            "roc_auc": 0.9996593450574015,
+            "Italy": {
+              "ap": 0.9937087679707369,
+              "roc_auc": 0.9739583333333334
+            },
+            "mean_abs_logit_change": 1.0699231780914231
+          },
+          {
+            "ap": 0.9582503174276917,
+            "roc_auc": 0.9991409191775608,
+            "Italy": {
+              "ap": 0.9928103584757106,
+              "roc_auc": 0.9683159722222224
+            },
+            "mean_abs_logit_change": 1.0819589824936446
+          }
+        ],
+        "marginal/weekday": [
+          {
+            "ap": 0.9913146651774669,
+            "roc_auc": 0.9997412050431447,
+            "Italy": {
+              "ap": 0.9953675259907799,
+              "roc_auc": 0.9809027777777778
+            },
+            "mean_abs_logit_change": 0.5367980682339205
+          },
+          {
+            "ap": 0.9897114766349775,
+            "roc_auc": 0.9997891916390144,
+            "Italy": {
+              "ap": 0.9931147811781207,
+              "roc_auc": 0.9713541666666667
+            },
+            "mean_abs_logit_change": 0.5522517244668438
+          },
+          {
+            "ap": 0.9882632375067587,
+            "roc_auc": 0.9997780578538704,
+            "Italy": {
+              "ap": 0.9931727041088028,
+              "roc_auc": 0.9713541666666666
+            },
+            "mean_abs_logit_change": 0.5782466519584
+          }
+        ],
+        "within_geography/weekday": [
+          {
+            "ap": 0.9758088662040334,
+            "roc_auc": 0.999684491326332,
+            "Italy": {
+              "ap": 0.9922806470106645,
+              "roc_auc": 0.9687500000000001
+            },
+            "mean_abs_logit_change": 0.5305153910726855
+          },
+          {
+            "ap": 0.9894364498754764,
+            "roc_auc": 0.9996913198966366,
+            "Italy": {
+              "ap": 0.9936620294772966,
+              "roc_auc": 0.9752604166666666
+            },
+            "mean_abs_logit_change": 0.5260719483995421
+          },
+          {
+            "ap": 0.9893015548512338,
+            "roc_auc": 0.999700589183377,
+            "Italy": {
+              "ap": 0.9935048527843473,
+              "roc_auc": 0.9739583333333335
+            },
+            "mean_abs_logit_change": 0.5347948742758565
+          }
+        ],
+        "marginal/month": [
+          {
+            "ap": 0.9914413934577704,
+            "roc_auc": 0.9997700090172892,
+            "Italy": {
+              "ap": 0.9950186087732906,
+              "roc_auc": 0.9796006944444444
+            },
+            "mean_abs_logit_change": 0.05492710501928523
+          },
+          {
+            "ap": 0.9913687949010936,
+            "roc_auc": 0.9997699119460886,
+            "Italy": {
+              "ap": 0.9949309218319611,
+              "roc_auc": 0.9791666666666669
+            },
+            "mean_abs_logit_change": 0.05240234153800526
+          },
+          {
+            "ap": 0.9916437655796746,
+            "roc_auc": 0.9997658822840098,
+            "Italy": {
+              "ap": 0.995233287643223,
+              "roc_auc": 0.9804687500000001
+            },
+            "mean_abs_logit_change": 0.05477153462138247
+          }
+        ],
+        "within_geography/month": [
+          {
+            "ap": 0.9913533014768622,
+            "roc_auc": 0.999763271539389,
+            "Italy": {
+              "ap": 0.9949065054748798,
+              "roc_auc": 0.9791666666666667
+            },
+            "mean_abs_logit_change": 0.061104253986959275
+          },
+          {
+            "ap": 0.9915265865071998,
+            "roc_auc": 0.9997581346053173,
+            "Italy": {
+              "ap": 0.9951152649671626,
+              "roc_auc": 0.9800347222222222
+            },
+            "mean_abs_logit_change": 0.05202280818245019
+          },
+          {
+            "ap": 0.9913445755960759,
+            "roc_auc": 0.9997645789639231,
+            "Italy": {
+              "ap": 0.9949065054748798,
+              "roc_auc": 0.9791666666666667
+            },
+            "mean_abs_logit_change": 0.04964629487808267
+          }
+        ],
+        "marginal/card_index": [
+          {
+            "ap": 0.9914746047634083,
+            "roc_auc": 0.9997530290906157,
+            "Italy": {
+              "ap": 0.9950443361175282,
+              "roc_auc": 0.9796006944444444
+            },
+            "mean_abs_logit_change": 0.3223642093689281
+          },
+          {
+            "ap": 0.9898622811336911,
+            "roc_auc": 0.9997603888752561,
+            "Italy": {
+              "ap": 0.9943197983415917,
+              "roc_auc": 0.9765625000000001
+            },
+            "mean_abs_logit_change": 0.2970890715068223
+          },
+          {
+            "ap": 0.9921177983139642,
+            "roc_auc": 0.9997475569725405,
+            "Italy": {
+              "ap": 0.9948973802643353,
+              "roc_auc": 0.978732638888889
+            },
+            "mean_abs_logit_change": 0.2946311125173636
+          }
+        ],
+        "within_geography/card_index": [
+          {
+            "ap": 0.9910293915079046,
+            "roc_auc": 0.9997645738590919,
+            "Italy": {
+              "ap": 0.9952381984800855,
+              "roc_auc": 0.9800347222222222
+            },
+            "mean_abs_logit_change": 0.33953961143241856
+          },
+          {
+            "ap": 0.9902409963646264,
+            "roc_auc": 0.9997523368546851,
+            "Italy": {
+              "ap": 0.9943756225416296,
+              "roc_auc": 0.9769965277777779
+            },
+            "mean_abs_logit_change": 0.31292619311663084
+          },
+          {
+            "ap": 0.9916722289317604,
+            "roc_auc": 0.9997801663106628,
+            "Italy": {
+              "ap": 0.9952667464411247,
+              "roc_auc": 0.9804687500000001
+            },
+            "mean_abs_logit_change": 0.3206552680309707
+          }
+        ],
+        "marginal/channel": [
+          {
+            "ap": 0.5789844796548012,
+            "roc_auc": 0.9898246814892795,
+            "Italy": {
+              "ap": 0.9800288242834905,
+              "roc_auc": 0.9370659722222223
+            },
+            "mean_abs_logit_change": 1.5279466995698439
+          },
+          {
+            "ap": 0.5503455253345969,
+            "roc_auc": 0.9889532494330479,
+            "Italy": {
+              "ap": 0.9880640527998039,
+              "roc_auc": 0.9618055555555556
+            },
+            "mean_abs_logit_change": 1.4312500424016585
+          },
+          {
+            "ap": 0.5975734172023365,
+            "roc_auc": 0.9870705774696622,
+            "Italy": {
+              "ap": 0.9819511670318036,
+              "roc_auc": 0.9375000000000001
+            },
+            "mean_abs_logit_change": 1.3543770381246352
+          }
+        ],
+        "within_geography/channel": [
+          {
+            "ap": 0.9914462242003435,
+            "roc_auc": 0.9997686977813707,
+            "Italy": {
+              "ap": 0.9950038597531622,
+              "roc_auc": 0.9796006944444445
+            },
+            "mean_abs_logit_change": 0.08103003131513986
+          },
+          {
+            "ap": 0.9917793472565158,
+            "roc_auc": 0.9997735272721123,
+            "Italy": {
+              "ap": 0.9951435712856138,
+              "roc_auc": 0.9800347222222222
+            },
+            "mean_abs_logit_change": 0.11245986401918003
+          },
+          {
+            "ap": 0.9918631187523665,
+            "roc_auc": 0.9997909307143433,
+            "Italy": {
+              "ap": 0.9951885390919564,
+              "roc_auc": 0.9804687500000001
+            },
+            "mean_abs_logit_change": 0.126452012502287
+          }
+        ],
+        "marginal/zip3": [
+          {
+            "ap": 0.1208165896110267,
+            "roc_auc": 0.8911449002768506,
+            "Italy": {
+              "ap": 0.9444999022982838,
+              "roc_auc": 0.8164062500000001
+            },
+            "mean_abs_logit_change": 1.9092176760967947
+          },
+          {
+            "ap": 0.1889317719474101,
+            "roc_auc": 0.889678881435387,
+            "Italy": {
+              "ap": 0.9570833313359549,
+              "roc_auc": 0.8602430555555558
+            },
+            "mean_abs_logit_change": 1.9247786258370099
+          },
+          {
+            "ap": 0.11380399033475386,
+            "roc_auc": 0.8604280252521217,
+            "Italy": {
+              "ap": 0.9476507533875929,
+              "roc_auc": 0.8259548611111113
+            },
+            "mean_abs_logit_change": 2.785398696772382
+          }
+        ],
+        "within_geography/zip3": [
+          {
+            "ap": 0.9898958254827427,
+            "roc_auc": 0.9997752549942585,
+            "Italy": {
+              "ap": 0.9950038597531622,
+              "roc_auc": 0.9796006944444445
+            },
+            "mean_abs_logit_change": 0.3748870961522887
+          },
+          {
+            "ap": 0.9909260650002598,
+            "roc_auc": 0.999756755518813,
+            "Italy": {
+              "ap": 0.9950038597531622,
+              "roc_auc": 0.9796006944444445
+            },
+            "mean_abs_logit_change": 0.31246388848215423
+          },
+          {
+            "ap": 0.9914342873780404,
+            "roc_auc": 0.9997856335004757,
+            "Italy": {
+              "ap": 0.9950038597531622,
+              "roc_auc": 0.9796006944444445
+            },
+            "mean_abs_logit_change": 0.32936050879151924
+          }
+        ],
+        "marginal/state": [
+          {
+            "ap": 0.969892617106268,
+            "roc_auc": 0.9992684722747057,
+            "Italy": {
+              "ap": 0.9932947821100333,
+              "roc_auc": 0.9730902777777778
+            },
+            "mean_abs_logit_change": 1.2738705714214074
+          },
+          {
+            "ap": 0.9744758286165258,
+            "roc_auc": 0.9994617710157292,
+            "Italy": {
+              "ap": 0.9931638399554232,
+              "roc_auc": 0.9735243055555557
+            },
+            "mean_abs_logit_change": 1.311365596809813
+          },
+          {
+            "ap": 0.9691945243259518,
+            "roc_auc": 0.9991132361616022,
+            "Italy": {
+              "ap": 0.9928636372911062,
+              "roc_auc": 0.970920138888889
+            },
+            "mean_abs_logit_change": 1.243210535000431
+          }
+        ],
+        "within_geography/state": [
+          {
+            "ap": 0.98973678343058,
+            "roc_auc": 0.9996325059209564,
+            "Italy": {
+              "ap": 0.9950038597531622,
+              "roc_auc": 0.9796006944444445
+            },
+            "mean_abs_logit_change": 1.020250403748348
+          },
+          {
+            "ap": 0.9882790408006282,
+            "roc_auc": 0.9994964648259811,
+            "Italy": {
+              "ap": 0.9950038597531622,
+              "roc_auc": 0.9796006944444445
+            },
+            "mean_abs_logit_change": 1.0410347111380973
+          },
+          {
+            "ap": 0.9886104577404584,
+            "roc_auc": 0.9995761221542846,
+            "Italy": {
+              "ap": 0.9950038597531622,
+              "roc_auc": 0.9796006944444445
+            },
+            "mean_abs_logit_change": 1.0603775684692485
+          }
+        ],
+        "marginal/customer_id": [
+          {
+            "ap": 0.9903350182082098,
+            "roc_auc": 0.9997952989518055,
+            "Italy": {
+              "ap": 0.9934988391897568,
+              "roc_auc": 0.974826388888889
+            },
+            "mean_abs_logit_change": 0.7710440524890464
+          },
+          {
+            "ap": 0.9907901976548507,
+            "roc_auc": 0.9997588469701226,
+            "Italy": {
+              "ap": 0.9946189365706021,
+              "roc_auc": 0.9791666666666666
+            },
+            "mean_abs_logit_change": 0.7606315746471768
+          },
+          {
+            "ap": 0.9898804106828476,
+            "roc_auc": 0.9997140760664704,
+            "Italy": {
+              "ap": 0.9936486300183249,
+              "roc_auc": 0.9761284722222223
+            },
+            "mean_abs_logit_change": 0.7624289686169261
+          }
+        ],
+        "within_geography/customer_id": [
+          {
+            "ap": 0.9921206265951394,
+            "roc_auc": 0.9997237416494436,
+            "Italy": {
+              "ap": 0.9953351956352805,
+              "roc_auc": 0.9822048611111112
+            },
+            "mean_abs_logit_change": 0.733352971979349
+          },
+          {
+            "ap": 0.9906398661819459,
+            "roc_auc": 0.9997310347217941,
+            "Italy": {
+              "ap": 0.9949589858563218,
+              "roc_auc": 0.9804687500000001
+            },
+            "mean_abs_logit_change": 0.7282087090671344
+          },
+          {
+            "ap": 0.9914818234678181,
+            "roc_auc": 0.999751964695132,
+            "Italy": {
+              "ap": 0.9942076931475907,
+              "roc_auc": 0.9769965277777778
+            },
+            "mean_abs_logit_change": 0.6522374474323577
+          }
+        ],
+        "marginal/mcc_and_industry": [
+          {
+            "ap": 0.24311262786670831,
+            "roc_auc": 0.9920665262201149,
+            "Italy": {
+              "ap": 0.9935045683394055,
+              "roc_auc": 0.9735243055555556
+            },
+            "mean_abs_logit_change": 1.6686364483442526
+          },
+          {
+            "ap": 0.13904384977607742,
+            "roc_auc": 0.9916177603283406,
+            "Italy": {
+              "ap": 0.9961092015793099,
+              "roc_auc": 0.9830729166666667
+            },
+            "mean_abs_logit_change": 1.7140310058371422
+          },
+          {
+            "ap": 0.13029988442465898,
+            "roc_auc": 0.9899161404003611,
+            "Italy": {
+              "ap": 0.9950122446850767,
+              "roc_auc": 0.9796006944444445
+            },
+            "mean_abs_logit_change": 1.7124390998577699
+          }
+        ],
+        "within_geography/mcc_and_industry": [
+          {
+            "ap": 0.9815464954694175,
+            "roc_auc": 0.9987312699553468,
+            "Italy": {
+              "ap": 0.9958035517535619,
+              "roc_auc": 0.9830729166666666
+            },
+            "mean_abs_logit_change": 1.0771816148180924
+          },
+          {
+            "ap": 0.9786801591126667,
+            "roc_auc": 0.9983559475358417,
+            "Italy": {
+              "ap": 0.9936738787014918,
+              "roc_auc": 0.974826388888889
+            },
+            "mean_abs_logit_change": 1.1987592383069134
+          },
+          {
+            "ap": 0.9580451607323274,
+            "roc_auc": 0.9982106043411725,
+            "Italy": {
+              "ap": 0.9924494732593343,
+              "roc_auc": 0.9700520833333334
+            },
+            "mean_abs_logit_change": 1.086595984065811
+          }
+        ],
+        "marginal/state_and_zip": [
+          {
+            "ap": 0.08724901148288737,
+            "roc_auc": 0.8278099851417837,
+            "Italy": {
+              "ap": 0.9249841411328659,
+              "roc_auc": 0.7508680555555558
+            },
+            "mean_abs_logit_change": 2.7750887737724894
+          },
+          {
+            "ap": 0.16221222368072213,
+            "roc_auc": 0.8237624493966538,
+            "Italy": {
+              "ap": 0.9356285866202557,
+              "roc_auc": 0.7808159722222223
+            },
+            "mean_abs_logit_change": 2.880838089224991
+          },
+          {
+            "ap": 0.06959498470744813,
+            "roc_auc": 0.8098398210479524,
+            "Italy": {
+              "ap": 0.9244590280141036,
+              "roc_auc": 0.7473958333333335
+            },
+            "mean_abs_logit_change": 3.6364202656309024
+          }
+        ],
+        "within_geography/state_and_zip": [
+          {
+            "ap": 0.9885204222558609,
+            "roc_auc": 0.9995817853921912,
+            "Italy": {
+              "ap": 0.9950038597531622,
+              "roc_auc": 0.9796006944444445
+            },
+            "mean_abs_logit_change": 1.1238642285386888
+          },
+          {
+            "ap": 0.9719335561861762,
+            "roc_auc": 0.9993027906766377,
+            "Italy": {
+              "ap": 0.9950038597531622,
+              "roc_auc": 0.9796006944444445
+            },
+            "mean_abs_logit_change": 1.105787471756249
+          },
+          {
+            "ap": 0.988504325346033,
+            "roc_auc": 0.9995453247513101,
+            "Italy": {
+              "ap": 0.9950038597531622,
+              "roc_auc": 0.9796006944444445
+            },
+            "mean_abs_logit_change": 1.0832899309504254
+          }
+        ],
+        "marginal/geography_and_channel": [
+          {
+            "ap": 0.046106074671557855,
+            "roc_auc": 0.831911002586476,
+            "Italy": {
+              "ap": 0.888231386963775,
+              "roc_auc": 0.6996527777777779
+            },
+            "mean_abs_logit_change": 2.8957763382167263
+          },
+          {
+            "ap": 0.0045333642304900895,
+            "roc_auc": 0.8209389666282148,
+            "Italy": {
+              "ap": 0.9154001539065579,
+              "roc_auc": 0.7547743055555557
+            },
+            "mean_abs_logit_change": 3.169452302402572
+          },
+          {
+            "ap": 0.006536870232055994,
+            "roc_auc": 0.8019464429230772,
+            "Italy": {
+              "ap": 0.8885253298252622,
+              "roc_auc": 0.6901041666666667
+            },
+            "mean_abs_logit_change": 3.945503615734494
+          }
+        ],
+        "within_geography/geography_and_channel": [
+          {
+            "ap": 0.988857438172397,
+            "roc_auc": 0.9996164184616358,
+            "Italy": {
+              "ap": 0.9950038597531622,
+              "roc_auc": 0.9796006944444445
+            },
+            "mean_abs_logit_change": 1.1202948957919778
+          },
+          {
+            "ap": 0.9884149953024826,
+            "roc_auc": 0.9995063256285311,
+            "Italy": {
+              "ap": 0.9951435712856138,
+              "roc_auc": 0.9800347222222222
+            },
+            "mean_abs_logit_change": 1.1211512321116532
+          },
+          {
+            "ap": 0.9895989083253605,
+            "roc_auc": 0.999615784036406,
+            "Italy": {
+              "ap": 0.9951885390919564,
+              "roc_auc": 0.9804687500000001
+            },
+            "mean_abs_logit_change": 1.0599673010658668
+          }
+        ],
+        "marginal/customer_and_card": [
+          {
+            "ap": 0.9905593762886906,
+            "roc_auc": 0.9997920218250418,
+            "Italy": {
+              "ap": 0.9938038645626474,
+              "roc_auc": 0.9752604166666667
+            },
+            "mean_abs_logit_change": 0.8789115682244787
+          },
+          {
+            "ap": 0.9914203906424087,
+            "roc_auc": 0.9997817651091736,
+            "Italy": {
+              "ap": 0.9939612153474382,
+              "roc_auc": 0.9761284722222222
+            },
+            "mean_abs_logit_change": 0.9268394218078372
+          },
+          {
+            "ap": 0.9902095517791494,
+            "roc_auc": 0.9997037944731687,
+            "Italy": {
+              "ap": 0.9936450186966079,
+              "roc_auc": 0.974826388888889
+            },
+            "mean_abs_logit_change": 0.8620300696083082
+          }
+        ],
+        "within_geography/customer_and_card": [
+          {
+            "ap": 0.9926792886587977,
+            "roc_auc": 0.9997499899418772,
+            "Italy": {
+              "ap": 0.9961134509155408,
+              "roc_auc": 0.984375
+            },
+            "mean_abs_logit_change": 0.9057518844500669
+          },
+          {
+            "ap": 0.9904122418209322,
+            "roc_auc": 0.9997163210759358,
+            "Italy": {
+              "ap": 0.9948295047390291,
+              "roc_auc": 0.9796006944444444
+            },
+            "mean_abs_logit_change": 0.8217824455461384
+          },
+          {
+            "ap": 0.9915999511456888,
+            "roc_auc": 0.9997573408400783,
+            "Italy": {
+              "ap": 0.9943751363170895,
+              "roc_auc": 0.9774305555555556
+            },
+            "mean_abs_logit_change": 0.7033985118072806
+          }
+        ],
+        "marginal/calendar": [
+          {
+            "ap": 0.9894740212968917,
+            "roc_auc": 0.999520083576501,
+            "Italy": {
+              "ap": 0.9937797526952129,
+              "roc_auc": 0.9739583333333334
+            },
+            "mean_abs_logit_change": 1.104073966877961
+          },
+          {
+            "ap": 0.970931224369046,
+            "roc_auc": 0.9994320249814695,
+            "Italy": {
+              "ap": 0.992252819103409,
+              "roc_auc": 0.9674479166666667
+            },
+            "mean_abs_logit_change": 1.1254869148605364
+          },
+          {
+            "ap": 0.9394103186638737,
+            "roc_auc": 0.9991191911022345,
+            "Italy": {
+              "ap": 0.9898360135626629,
+              "roc_auc": 0.9557291666666667
+            },
+            "mean_abs_logit_change": 0.9884698460165131
+          }
+        ],
+        "within_geography/calendar": [
+          {
+            "ap": 0.9734734614055738,
+            "roc_auc": 0.9996068037060044,
+            "Italy": {
+              "ap": 0.9914511575552849,
+              "roc_auc": 0.9652777777777778
+            },
+            "mean_abs_logit_change": 1.0657461514069428
+          },
+          {
+            "ap": 0.9867707078652492,
+            "roc_auc": 0.9996534198447917,
+            "Italy": {
+              "ap": 0.9920185618082755,
+              "roc_auc": 0.9683159722222223
+            },
+            "mean_abs_logit_change": 1.0726391560955504
+          },
+          {
+            "ap": 0.9688540673776553,
+            "roc_auc": 0.9992221062167612,
+            "Italy": {
+              "ap": 0.9909186819795371,
+              "roc_auc": 0.9609375000000001
+            },
+            "mean_abs_logit_change": 1.0762657685148604
+          }
+        ],
+        "marginal/merchant_profile": [
+          {
+            "ap": 0.22061203272027036,
+            "roc_auc": 0.8961921173987515,
+            "Italy": {
+              "ap": 0.9439243739334281,
+              "roc_auc": 0.7973090277777779
+            },
+            "mean_abs_logit_change": 1.279741232026316
+          },
+          {
+            "ap": 0.018974227311387246,
+            "roc_auc": 0.8867178656868542,
+            "Italy": {
+              "ap": 0.9381207057984942,
+              "roc_auc": 0.8038194444444445
+            },
+            "mean_abs_logit_change": 1.5281852756279157
+          },
+          {
+            "ap": 0.24223106816575674,
+            "roc_auc": 0.9240091117528761,
+            "Italy": {
+              "ap": 0.9355888868886755,
+              "roc_auc": 0.7864583333333335
+            },
+            "mean_abs_logit_change": 1.4073611322597503
+          }
+        ],
+        "within_geography/merchant_profile": [
+          {
+            "ap": 0.94991228023452,
+            "roc_auc": 0.996472527574816,
+            "Italy": {
+              "ap": 0.9916992726278252,
+              "roc_auc": 0.9683159722222223
+            },
+            "mean_abs_logit_change": 1.455410767154758
+          },
+          {
+            "ap": 0.9675378304164993,
+            "roc_auc": 0.9956932944348782,
+            "Italy": {
+              "ap": 0.9905230560693272,
+              "roc_auc": 0.9665798611111112
+            },
+            "mean_abs_logit_change": 1.245312404348867
+          },
+          {
+            "ap": 0.9688506902439431,
+            "roc_auc": 0.9963133701449722,
+            "Italy": {
+              "ap": 0.9899028728208508,
+              "roc_auc": 0.9696180555555556
+            },
+            "mean_abs_logit_change": 1.2864653788336775
+          }
+        ],
+        "remove_history/customer": [
+          {
+            "ap": 0.8988793779501278,
+            "roc_auc": 0.9986199558773263,
+            "Italy": {
+              "ap": 0.9366334133255823,
+              "roc_auc": 0.7825520833333336
+            },
+            "mean_abs_logit_change": 4.670476673419491
+          }
+        ],
+        "remove_history/merchant": [
+          {
+            "ap": 0.9735343107631274,
+            "roc_auc": 0.9993327175439147,
+            "Italy": {
+              "ap": 0.9965921638271921,
+              "roc_auc": 0.9856770833333334
+            },
+            "mean_abs_logit_change": 4.59549074810576
+          }
+        ],
+        "remove_history/both": [
+          {
+            "ap": 0.8755486894044117,
+            "roc_auc": 0.9980493714723988,
+            "Italy": {
+              "ap": 0.9290645147312308,
+              "roc_auc": 0.7651909722222224
+            },
+            "mean_abs_logit_change": 8.673391672580644
+          }
+        ],
+        "shuffle_history/both": [
+          {
+            "ap": 0.9855908057297337,
+            "roc_auc": 0.9996293798239627,
+            "Italy": {
+              "ap": 0.9888767725341522,
+              "roc_auc": 0.9583333333333334
+            },
+            "mean_abs_logit_change": 0.7406511455571627
+          },
+          {
+            "ap": 0.9876014421125309,
+            "roc_auc": 0.9995749594824378,
+            "Italy": {
+              "ap": 0.991043225164513,
+              "roc_auc": 0.9644097222222222
+            },
+            "mean_abs_logit_change": 0.8161657839562321
+          },
+          {
+            "ap": 0.987736014324286,
+            "roc_auc": 0.999643388597709,
+            "Italy": {
+              "ap": 0.991243953826966,
+              "roc_auc": 0.967013888888889
+            },
+            "mean_abs_logit_change": 0.693440899603214
+          }
+        ]
+      },
+      "input_attribution": {
+        "customer/target_grad": {
+          "fraud": {
+            "amount": 0.3823424265301413,
+            "merchant_hash": 0.5438761693953189,
+            "industry": 0.2858879928319636,
+            "mcc": 0.46160923648488067,
+            "hour": 0.6049795517822023,
+            "weekday": 0.762869349128737,
+            "month": 0.05562664640900847,
+            "card_index": 0.11939101387529012,
+            "channel": 0.21056365098350247,
+            "zip3": 1.7389081864259002,
+            "state": 0.20350348365716805,
+            "customer_id": 0.5481099581993633
+          },
+          "legitimate": {
+            "amount": 0.18920527380477967,
+            "merchant_hash": 0.15435759277272992,
+            "industry": 0.14705191829045886,
+            "mcc": 0.21410535653512333,
+            "hour": 0.2578827102238062,
+            "weekday": 0.2420716984269836,
+            "month": 0.13756056168119982,
+            "card_index": 0.4879695517503078,
+            "channel": 0.2527774733054626,
+            "zip3": 0.42558925385351226,
+            "state": 0.17386782413821777,
+            "customer_id": 0.501862570328488
+          }
+        },
+        "customer/history_grad": {
+          "fraud": {
+            "amount": 0.49381965888051893,
+            "merchant_hash": 0.9245581528304891,
+            "industry": 0.550948640980429,
+            "mcc": 0.9083081256090849,
+            "hour": 0.25921358897008695,
+            "weekday": 0.6130686081406609,
+            "month": 0.11589995701718951,
+            "card_index": 0.24452974077315728,
+            "channel": 0.7863629159488633,
+            "zip3": 2.212774676347026,
+            "state": 0.24569690635782712,
+            "customer_id": 0.7088179625448832
+          },
+          "legitimate": {
+            "amount": 0.3366207827199326,
+            "merchant_hash": 0.26429658192069466,
+            "industry": 0.30020174501530283,
+            "mcc": 0.44850363359979,
+            "hour": 0.13938748975417153,
+            "weekday": 0.24936317835571575,
+            "month": 0.17184973468681528,
+            "card_index": 0.5608641306360839,
+            "channel": 0.7360098349380793,
+            "zip3": 0.3874313564841372,
+            "state": 0.28181082991478146,
+            "customer_id": 0.33404523906548556
+          }
+        },
+        "customer/target_rollout": {
+          "fraud": {
+            "amount": 0.010430524329115756,
+            "merchant_hash": 0.013094847076360782,
+            "industry": 0.013471990508165742,
+            "mcc": 0.012256004481466225,
+            "hour": 0.005563352776970058,
+            "weekday": 0.002396058682911693,
+            "month": 0.0024489608457700473,
+            "card_index": 0.011677197096710364,
+            "channel": 0.015986768969158755,
+            "zip3": 0.04957542577542464,
+            "state": 0.010100268840719087,
+            "customer_id": 0.010476088402155036
+          },
+          "legitimate": {
+            "amount": 0.010697961460440443,
+            "merchant_hash": 0.010331022740808311,
+            "industry": 0.013614725300261539,
+            "mcc": 0.011871013408551786,
+            "hour": 0.006969874019807024,
+            "weekday": 0.003355222622615704,
+            "month": 0.004171745636434821,
+            "card_index": 0.018036198153648993,
+            "channel": 0.009154121550896442,
+            "zip3": 0.010602121089218033,
+            "state": 0.009061245521607803,
+            "customer_id": 0.014987800542436867
+          }
+        },
+        "customer/history_rollout": {
+          "fraud": {
+            "amount": 0.04730774520365184,
+            "merchant_hash": 0.05358249569117767,
+            "industry": 0.06950665287804189,
+            "mcc": 0.059754428923194096,
+            "hour": 0.030571387387680247,
+            "weekday": 0.03456131286823498,
+            "month": 0.02145452725895514,
+            "card_index": 0.04397754043818649,
+            "channel": 0.057606655821265465,
+            "zip3": 0.050117747977217394,
+            "state": 0.045366696425888184,
+            "customer_id": 0.047387701260530865
+          },
+          "legitimate": {
+            "amount": 0.04650034583853118,
+            "merchant_hash": 0.048516707695018924,
+            "industry": 0.07495755202528123,
+            "mcc": 0.06396309471024508,
+            "hour": 0.03434301501710513,
+            "weekday": 0.03850012079131058,
+            "month": 0.026461234628720538,
+            "card_index": 0.05099550104621451,
+            "channel": 0.060620746178952516,
+            "zip3": 0.038990883244791524,
+            "state": 0.042650988443946554,
+            "customer_id": 0.047644308522935566
+          }
+        },
+        "customer/special_rollout": {
+          "fraud": {
+            "mass": 0.2813276233396807
+          },
+          "legitimate": {
+            "mass": 0.30300244576094254
+          }
+        },
+        "customer/target_last_attention": {
+          "fraud": {
+            "amount": 0.008965295443180525,
+            "merchant_hash": 0.0815392296095939,
+            "industry": 0.008600141675954982,
+            "mcc": 0.005321740057627448,
+            "hour": 0.008952986315204655,
+            "weekday": 0.003636149564029763,
+            "month": 0.011812975616313823,
+            "card_index": 0.012556077020414932,
+            "channel": 0.01818689001334563,
+            "zip3": 0.06357804016168381,
+            "state": 0.0037861839245597628,
+            "customer_id": 0.061555172435937465
+          },
+          "legitimate": {
+            "amount": 0.01353886050752417,
+            "merchant_hash": 0.018378429853105404,
+            "industry": 0.020184158853178313,
+            "mcc": 0.011637367665838321,
+            "hour": 0.013892076865147159,
+            "weekday": 0.009136062190113977,
+            "month": 0.03498550525799316,
+            "card_index": 0.028375197949767443,
+            "channel": 0.05459292707230815,
+            "zip3": 0.01478931332931881,
+            "state": 0.011855670493988774,
+            "customer_id": 0.034408530927009684
+          }
+        },
+        "customer/history_last_attention": {
+          "fraud": {
+            "amount": 0.01778790711433677,
+            "merchant_hash": 0.1281444969216014,
+            "industry": 0.03371939056217918,
+            "mcc": 0.03455767714184073,
+            "hour": 0.02700659074836589,
+            "weekday": 0.049686872220663224,
+            "month": 0.026976761986829186,
+            "card_index": 0.042749758770088096,
+            "channel": 0.04012462455067658,
+            "zip3": 0.08750313385887197,
+            "state": 0.012093422907552814,
+            "customer_id": 0.07377861603396808
+          },
+          "legitimate": {
+            "amount": 0.030369096938418792,
+            "merchant_hash": 0.0362262443639268,
+            "industry": 0.04054590764304539,
+            "mcc": 0.04594352827143069,
+            "hour": 0.036870343355934435,
+            "weekday": 0.046740584986928325,
+            "month": 0.0453038198934836,
+            "card_index": 0.06565643441456032,
+            "channel": 0.08016142673072287,
+            "zip3": 0.030800365190332763,
+            "state": 0.023029225513011987,
+            "customer_id": 0.03736358450975667
+          }
+        },
+        "customer/special_last_attention": {
+          "fraud": {
+            "mass": 0.1373798655377034
+          },
+          "legitimate": {
+            "mass": 0.2152153340122438
+          }
+        },
+        "merchant/target_grad": {
+          "fraud": {
+            "amount": 0.08897688566155398,
+            "merchant_hash": 0.13551447739995037,
+            "industry": 0.06834694401296111,
+            "mcc": 0.13652401346428036,
+            "hour": 0.11311220769129444,
+            "weekday": 0.042640302764927175,
+            "month": 0.024070188644048172,
+            "card_index": 0.17004569757627935,
+            "channel": 0.15963252547616827,
+            "zip3": 0.6646881234634717,
+            "state": 0.341012688962801,
+            "customer_id": 0.23309850418926562
+          },
+          "legitimate": {
+            "amount": 0.12537974006663205,
+            "merchant_hash": 0.27481485674770284,
+            "industry": 0.1680361251383974,
+            "mcc": 0.18585484056352536,
+            "hour": 0.3452602269698199,
+            "weekday": 0.0667374094142003,
+            "month": 0.039114830143050686,
+            "card_index": 0.35493294194369435,
+            "channel": 0.39650641937130643,
+            "zip3": 0.4453981110208316,
+            "state": 0.8683050797464648,
+            "customer_id": 0.37583014184876595
+          }
+        },
+        "merchant/history_grad": {
+          "fraud": {
+            "amount": 0.24506653628240915,
+            "merchant_hash": 0.40611922499572484,
+            "industry": 0.1400366750948181,
+            "mcc": 0.2351648063561069,
+            "hour": 0.10611738298556486,
+            "weekday": 0.16327594594003522,
+            "month": 0.03889283985749558,
+            "card_index": 0.16095617842057963,
+            "channel": 0.2916368930201135,
+            "zip3": 0.4332280389820866,
+            "state": 0.12909167395655413,
+            "customer_id": 0.26700664197688034
+          },
+          "legitimate": {
+            "amount": 0.2841750652770105,
+            "merchant_hash": 0.3517451717221451,
+            "industry": 0.23171124713412627,
+            "mcc": 0.35457600111621107,
+            "hour": 0.19389742838939825,
+            "weekday": 0.2912404276643756,
+            "month": 0.11275345675223952,
+            "card_index": 0.2590779459585922,
+            "channel": 0.8125363143032321,
+            "zip3": 0.23666162186551967,
+            "state": 0.16375060387347196,
+            "customer_id": 0.3256638010972471
+          }
+        },
+        "merchant/target_rollout": {
+          "fraud": {
+            "amount": 0.011651720124833275,
+            "merchant_hash": 0.015022213482774752,
+            "industry": 0.01505534427412406,
+            "mcc": 0.012191787326148045,
+            "hour": 0.006465257039654976,
+            "weekday": 0.0025713456818815747,
+            "month": 0.0019539130030096683,
+            "card_index": 0.017666908257830755,
+            "channel": 0.018445688360677826,
+            "zip3": 0.04509167097986078,
+            "state": 0.017218852539122857,
+            "customer_id": 0.009155221372097082
+          },
+          "legitimate": {
+            "amount": 0.012655572764502871,
+            "merchant_hash": 0.015810108618005633,
+            "industry": 0.015292155674869936,
+            "mcc": 0.012176250834559178,
+            "hour": 0.00963257298065565,
+            "weekday": 0.0033066953148128825,
+            "month": 0.0031054152965318566,
+            "card_index": 0.022948238835977235,
+            "channel": 0.010148631198403374,
+            "zip3": 0.011156053120841204,
+            "state": 0.015078533210972815,
+            "customer_id": 0.011648762575642168
+          }
+        },
+        "merchant/history_rollout": {
+          "fraud": {
+            "amount": 0.05216219396209272,
+            "merchant_hash": 0.05344670315097482,
+            "industry": 0.06491701265432213,
+            "mcc": 0.06344999862533145,
+            "hour": 0.03267805035920322,
+            "weekday": 0.034451490808661805,
+            "month": 0.018972323280646894,
+            "card_index": 0.04389263250176921,
+            "channel": 0.05952982477438268,
+            "zip3": 0.05584971972010841,
+            "state": 0.04757641173554254,
+            "customer_id": 0.03941102991631865
+          },
+          "legitimate": {
+            "amount": 0.0513877291369795,
+            "merchant_hash": 0.061148900036307664,
+            "industry": 0.06530184987089202,
+            "mcc": 0.06944270478895422,
+            "hour": 0.04138538792402665,
+            "weekday": 0.040859492767359326,
+            "month": 0.025221720268701498,
+            "card_index": 0.04978560511801925,
+            "channel": 0.058598089632110356,
+            "zip3": 0.03721123507412392,
+            "state": 0.038160559896707004,
+            "customer_id": 0.04218932717322435
+          }
+        },
+        "merchant/special_rollout": {
+          "fraud": {
+            "mass": 0.261172672464251
+          },
+          "legitimate": {
+            "mass": 0.27634841277524536
+          }
+        },
+        "merchant/target_last_attention": {
+          "fraud": {
+            "amount": 0.008974190042152979,
+            "merchant_hash": 0.0644305473420073,
+            "industry": 0.010925048815353161,
+            "mcc": 0.004026761414372041,
+            "hour": 0.007119841495479398,
+            "weekday": 0.0032848341728634696,
+            "month": 0.0038519963904365085,
+            "card_index": 0.01377680482833187,
+            "channel": 0.02228156501034455,
+            "zip3": 0.04441012548884063,
+            "state": 0.005132375809586601,
+            "customer_id": 0.06047665029383743
+          },
+          "legitimate": {
+            "amount": 0.015673945379839124,
+            "merchant_hash": 0.030767408655159256,
+            "industry": 0.020886701648152463,
+            "mcc": 0.00982060460711246,
+            "hour": 0.010741855876806065,
+            "weekday": 0.009127366384054252,
+            "month": 0.01651793778364491,
+            "card_index": 0.0373992203348918,
+            "channel": 0.056708146008910526,
+            "zip3": 0.019171517072627917,
+            "state": 0.01591249366988551,
+            "customer_id": 0.03200329497478426
+          }
+        },
+        "merchant/history_last_attention": {
+          "fraud": {
+            "amount": 0.01863039310286448,
+            "merchant_hash": 0.14413595600246265,
+            "industry": 0.032817211878239286,
+            "mcc": 0.03160673976691843,
+            "hour": 0.027112584764722374,
+            "weekday": 0.04087156888220151,
+            "month": 0.009324906075670195,
+            "card_index": 0.04274002281052073,
+            "channel": 0.044131501231896283,
+            "zip3": 0.055633033000540635,
+            "state": 0.010520741279405341,
+            "customer_id": 0.07957762657103207
+          },
+          "legitimate": {
+            "amount": 0.03707752714513763,
+            "merchant_hash": 0.06517811883096104,
+            "industry": 0.03765415868865936,
+            "mcc": 0.037530773384056235,
+            "hour": 0.03381063398942031,
+            "weekday": 0.044368008704365365,
+            "month": 0.027620357114302045,
+            "card_index": 0.07153467020925403,
+            "channel": 0.07827289987924468,
+            "zip3": 0.031710651721767145,
+            "state": 0.02479211980242014,
+            "customer_id": 0.03913892061603153
+          }
+        },
+        "merchant/special_last_attention": {
+          "fraud": {
+            "mass": 0.21420697283685358
+          },
+          "legitimate": {
+            "mass": 0.1965806686332011
+          }
+        }
+      }
+    },
+    "gru_seed42": {
+      "checkpoint": "out/recent/ft_ft2_pre_h512r.pt",
+      "match_archived_max_abs_logit": 0.0064487457275390625,
+      "match_archived_logit_correlation": 0.9999999841658707,
+      "baseline": {
+        "ap": 0.9742949494913627,
+        "roc_auc": 0.9996372076253142
+      },
+      "baseline_Italy": {
+        "ap": 0.9964262800625305,
+        "roc_auc": 0.9856770833333334
+      },
+      "perturbations": {
+        "marginal/amount": [
+          {
+            "ap": 0.9411710728479799,
+            "roc_auc": 0.999480709648767,
+            "Italy": {
+              "ap": 0.9961246982153896,
+              "roc_auc": 0.9843750000000001
+            },
+            "mean_abs_logit_change": 0.6623405446412653
+          },
+          {
+            "ap": 0.9427910462795555,
+            "roc_auc": 0.9994362937889605,
+            "Italy": {
+              "ap": 0.9969129223306715,
+              "roc_auc": 0.9874131944444445
+            },
+            "mean_abs_logit_change": 0.70462387065545
+          },
+          {
+            "ap": 0.9717942967647398,
+            "roc_auc": 0.9994831846807238,
+            "Italy": {
+              "ap": 0.9962160500295857,
+              "roc_auc": 0.9848090277777778
+            },
+            "mean_abs_logit_change": 0.6426308973980719
+          }
+        ],
+        "within_geography/amount": [
+          {
+            "ap": 0.94342684286935,
+            "roc_auc": 0.9995360917897391,
+            "Italy": {
+              "ap": 0.9962560315794863,
+              "roc_auc": 0.9852430555555556
+            },
+            "mean_abs_logit_change": 0.7122309983434639
+          },
+          {
+            "ap": 0.9630033479993679,
+            "roc_auc": 0.9996521182240519,
+            "Italy": {
+              "ap": 0.9963223788938642,
+              "roc_auc": 0.9852430555555556
+            },
+            "mean_abs_logit_change": 0.6229100851287166
+          },
+          {
+            "ap": 0.9560821341358472,
+            "roc_auc": 0.9995158586002919,
+            "Italy": {
+              "ap": 0.9955737715528925,
+              "roc_auc": 0.982638888888889
+            },
+            "mean_abs_logit_change": 0.6677043311974806
+          }
+        ],
+        "marginal/merchant_hash": [
+          {
+            "ap": 0.8413909699627106,
+            "roc_auc": 0.9987847278548803,
+            "Italy": {
+              "ap": 0.9975229777892323,
+              "roc_auc": 0.9900173611111112
+            },
+            "mean_abs_logit_change": 1.5219167488036234
+          },
+          {
+            "ap": 0.8891730384689491,
+            "roc_auc": 0.9988020912363041,
+            "Italy": {
+              "ap": 0.995623810370069,
+              "roc_auc": 0.9830729166666666
+            },
+            "mean_abs_logit_change": 1.645960214033628
+          },
+          {
+            "ap": 0.867293107699038,
+            "roc_auc": 0.9987031577412321,
+            "Italy": {
+              "ap": 0.9965106174252865,
+              "roc_auc": 0.986545138888889
+            },
+            "mean_abs_logit_change": 1.5955801438198924
+          }
+        ],
+        "within_geography/merchant_hash": [
+          {
+            "ap": 0.9893215224529163,
+            "roc_auc": 0.9998178074114191,
+            "Italy": {
+              "ap": 0.9958661238682449,
+              "roc_auc": 0.9839409722222222
+            },
+            "mean_abs_logit_change": 1.2764998702178176
+          },
+          {
+            "ap": 0.937942650017016,
+            "roc_auc": 0.9993509747878417,
+            "Italy": {
+              "ap": 0.996425495635847,
+              "roc_auc": 0.9861111111111112
+            },
+            "mean_abs_logit_change": 1.3880499901084644
+          },
+          {
+            "ap": 0.9717841150985571,
+            "roc_auc": 0.9994106342332019,
+            "Italy": {
+              "ap": 0.9976594278492835,
+              "roc_auc": 0.990451388888889
+            },
+            "mean_abs_logit_change": 1.366313437035944
+          }
+        ],
+        "marginal/industry": [
+          {
+            "ap": 0.9564714771399944,
+            "roc_auc": 0.9992361760163784,
+            "Italy": {
+              "ap": 0.996334782331809,
+              "roc_auc": 0.9848090277777778
+            },
+            "mean_abs_logit_change": 1.6138637034320475
+          },
+          {
+            "ap": 0.9434301651190534,
+            "roc_auc": 0.9992898715423661,
+            "Italy": {
+              "ap": 0.9959657601571984,
+              "roc_auc": 0.9839409722222222
+            },
+            "mean_abs_logit_change": 1.4358850164422627
+          },
+          {
+            "ap": 0.9358591020320465,
+            "roc_auc": 0.999005031021019,
+            "Italy": {
+              "ap": 0.994625922488791,
+              "roc_auc": 0.9778645833333334
+            },
+            "mean_abs_logit_change": 1.368247814942739
+          }
+        ],
+        "within_geography/industry": [
+          {
+            "ap": 0.9905764111529088,
+            "roc_auc": 0.9996223896746693,
+            "Italy": {
+              "ap": 0.9956925225653862,
+              "roc_auc": 0.9830729166666667
+            },
+            "mean_abs_logit_change": 1.2855006299485356
+          },
+          {
+            "ap": 0.97566006470076,
+            "roc_auc": 0.999506492828999,
+            "Italy": {
+              "ap": 0.995636255612385,
+              "roc_auc": 0.9822048611111112
+            },
+            "mean_abs_logit_change": 1.2655146393041754
+          },
+          {
+            "ap": 0.9753589901582124,
+            "roc_auc": 0.9994416182461826,
+            "Italy": {
+              "ap": 0.9959966297095398,
+              "roc_auc": 0.9835069444444444
+            },
+            "mean_abs_logit_change": 1.2760048828920936
+          }
+        ],
+        "marginal/mcc": [
+          {
+            "ap": 0.9539560214126324,
+            "roc_auc": 0.9993266841193724,
+            "Italy": {
+              "ap": 0.9951983927663002,
+              "roc_auc": 0.9817708333333334
+            },
+            "mean_abs_logit_change": 1.7594971301008329
+          },
+          {
+            "ap": 0.9139052588297383,
+            "roc_auc": 0.9993246396845423,
+            "Italy": {
+              "ap": 0.9945742115968306,
+              "roc_auc": 0.9809027777777778
+            },
+            "mean_abs_logit_change": 1.8724211263141604
+          },
+          {
+            "ap": 0.9046378465105476,
+            "roc_auc": 0.9990515076341908,
+            "Italy": {
+              "ap": 0.994395961368272,
+              "roc_auc": 0.9791666666666667
+            },
+            "mean_abs_logit_change": 1.8011515733368153
+          }
+        ],
+        "within_geography/mcc": [
+          {
+            "ap": 0.9858778421132851,
+            "roc_auc": 0.9997179509302309,
+            "Italy": {
+              "ap": 0.9943705917692278,
+              "roc_auc": 0.9800347222222222
+            },
+            "mean_abs_logit_change": 1.575413838338167
+          },
+          {
+            "ap": 0.8745814458634916,
+            "roc_auc": 0.9991328822775127,
+            "Italy": {
+              "ap": 0.9932736886385036,
+              "roc_auc": 0.974826388888889
+            },
+            "mean_abs_logit_change": 1.8554888966825351
+          },
+          {
+            "ap": 0.9896142624442418,
+            "roc_auc": 0.9997080432261279,
+            "Italy": {
+              "ap": 0.9961837127448634,
+              "roc_auc": 0.9861111111111112
+            },
+            "mean_abs_logit_change": 1.6926754548215686
+          }
+        ],
+        "marginal/hour": [
+          {
+            "ap": 0.9314112903340305,
+            "roc_auc": 0.9994438323142681,
+            "Italy": {
+              "ap": 0.9951037837505079,
+              "roc_auc": 0.9800347222222223
+            },
+            "mean_abs_logit_change": 1.7774292354143428
+          },
+          {
+            "ap": 0.9597113762340383,
+            "roc_auc": 0.9991697770037067,
+            "Italy": {
+              "ap": 0.9956607985040443,
+              "roc_auc": 0.9817708333333335
+            },
+            "mean_abs_logit_change": 1.851823276017958
+          },
+          {
+            "ap": 0.9212988530528275,
+            "roc_auc": 0.9967069511463202,
+            "Italy": {
+              "ap": 0.9904232130372506,
+              "roc_auc": 0.95703125
+            },
+            "mean_abs_logit_change": 1.893900466901776
+          }
+        ],
+        "within_geography/hour": [
+          {
+            "ap": 0.9731133589168393,
+            "roc_auc": 0.9996665313425508,
+            "Italy": {
+              "ap": 0.9953119226869478,
+              "roc_auc": 0.9813368055555556
+            },
+            "mean_abs_logit_change": 1.881057152134401
+          },
+          {
+            "ap": 0.9559707067590755,
+            "roc_auc": 0.9995915591655152,
+            "Italy": {
+              "ap": 0.9948070765644107,
+              "roc_auc": 0.9791666666666666
+            },
+            "mean_abs_logit_change": 1.8862034356922315
+          },
+          {
+            "ap": 0.9746710750230241,
+            "roc_auc": 0.9995342607114738,
+            "Italy": {
+              "ap": 0.9959731325363057,
+              "roc_auc": 0.9835069444444445
+            },
+            "mean_abs_logit_change": 1.7040131209806937
+          }
+        ],
+        "marginal/weekday": [
+          {
+            "ap": 0.9781106426173948,
+            "roc_auc": 0.9997417221262079,
+            "Italy": {
+              "ap": 0.996768494055176,
+              "roc_auc": 0.9869791666666666
+            },
+            "mean_abs_logit_change": 0.7575273636870918
+          },
+          {
+            "ap": 0.9910407460252869,
+            "roc_auc": 0.9998278840717552,
+            "Italy": {
+              "ap": 0.9962772832595949,
+              "roc_auc": 0.9852430555555556
+            },
+            "mean_abs_logit_change": 0.7487611957451135
+          },
+          {
+            "ap": 0.9613995738196803,
+            "roc_auc": 0.9996270260192146,
+            "Italy": {
+              "ap": 0.9963900130832697,
+              "roc_auc": 0.9856770833333334
+            },
+            "mean_abs_logit_change": 0.7604684913228886
+          }
+        ],
+        "within_geography/weekday": [
+          {
+            "ap": 0.9729024759401359,
+            "roc_auc": 0.999601948690583,
+            "Italy": {
+              "ap": 0.9954633126853523,
+              "roc_auc": 0.9822048611111112
+            },
+            "mean_abs_logit_change": 0.6857738048474136
+          },
+          {
+            "ap": 0.9588655553197759,
+            "roc_auc": 0.9995801265084774,
+            "Italy": {
+              "ap": 0.996254761580862,
+              "roc_auc": 0.9852430555555556
+            },
+            "mean_abs_logit_change": 0.6606247703767929
+          },
+          {
+            "ap": 0.9640229593249655,
+            "roc_auc": 0.9997181176051705,
+            "Italy": {
+              "ap": 0.9963386348186598,
+              "roc_auc": 0.9852430555555556
+            },
+            "mean_abs_logit_change": 0.7226607793566944
+          }
+        ],
+        "marginal/month": [
+          {
+            "ap": 0.9749888516932879,
+            "roc_auc": 0.9996296047092343,
+            "Italy": {
+              "ap": 0.9971277178654716,
+              "roc_auc": 0.98828125
+            },
+            "mean_abs_logit_change": 0.39958769179276366
+          },
+          {
+            "ap": 0.9745629336124965,
+            "roc_auc": 0.999579671246009,
+            "Italy": {
+              "ap": 0.9972471009689925,
+              "roc_auc": 0.9887152777777778
+            },
+            "mean_abs_logit_change": 0.3985970583541592
+          },
+          {
+            "ap": 0.9756978826660224,
+            "roc_auc": 0.9996537266894585,
+            "Italy": {
+              "ap": 0.996991187645919,
+              "roc_auc": 0.9878472222222222
+            },
+            "mean_abs_logit_change": 0.42144741133028624
+          }
+        ],
+        "within_geography/month": [
+          {
+            "ap": 0.961392957009591,
+            "roc_auc": 0.9995956435990081,
+            "Italy": {
+              "ap": 0.9972471009689925,
+              "roc_auc": 0.9887152777777778
+            },
+            "mean_abs_logit_change": 0.4004481846860035
+          },
+          {
+            "ap": 0.9756224138870166,
+            "roc_auc": 0.9996732918376404,
+            "Italy": {
+              "ap": 0.9966986144663124,
+              "roc_auc": 0.986545138888889
+            },
+            "mean_abs_logit_change": 0.46381443460902977
+          },
+          {
+            "ap": 0.9758074700120889,
+            "roc_auc": 0.9996828387468656,
+            "Italy": {
+              "ap": 0.9972046111764913,
+              "roc_auc": 0.9887152777777778
+            },
+            "mean_abs_logit_change": 0.4345526029607556
+          }
+        ],
+        "marginal/card_index": [
+          {
+            "ap": 0.9919637490888861,
+            "roc_auc": 0.9997783134663405,
+            "Italy": {
+              "ap": 0.9973231069375637,
+              "roc_auc": 0.9891493055555556
+            },
+            "mean_abs_logit_change": 0.46279490843856214
+          },
+          {
+            "ap": 0.9743822085567364,
+            "roc_auc": 0.9995993290281793,
+            "Italy": {
+              "ap": 0.9966415278862983,
+              "roc_auc": 0.986545138888889
+            },
+            "mean_abs_logit_change": 0.3531124341755972
+          },
+          {
+            "ap": 0.977953245224893,
+            "roc_auc": 0.9997448778032234,
+            "Italy": {
+              "ap": 0.9969638831272678,
+              "roc_auc": 0.9878472222222222
+            },
+            "mean_abs_logit_change": 0.4580233239453759
+          }
+        ],
+        "within_geography/card_index": [
+          {
+            "ap": 0.9778156098548454,
+            "roc_auc": 0.9997394204349346,
+            "Italy": {
+              "ap": 0.9968498989390537,
+              "roc_auc": 0.9874131944444445
+            },
+            "mean_abs_logit_change": 0.44745458322142273
+          },
+          {
+            "ap": 0.9917057987763762,
+            "roc_auc": 0.999802666352424,
+            "Italy": {
+              "ap": 0.9970893515703034,
+              "roc_auc": 0.98828125
+            },
+            "mean_abs_logit_change": 0.44010198173261555
+          },
+          {
+            "ap": 0.9780811785981768,
+            "roc_auc": 0.9997778739671026,
+            "Italy": {
+              "ap": 0.9971014945951925,
+              "roc_auc": 0.98828125
+            },
+            "mean_abs_logit_change": 0.4425666041396425
+          }
+        ],
+        "marginal/channel": [
+          {
+            "ap": 0.9007449527456458,
+            "roc_auc": 0.9985744598966136,
+            "Italy": {
+              "ap": 0.9934849766795539,
+              "roc_auc": 0.9752604166666667
+            },
+            "mean_abs_logit_change": 1.1196346746796542
+          },
+          {
+            "ap": 0.9177545995414368,
+            "roc_auc": 0.9988216932351835,
+            "Italy": {
+              "ap": 0.9952716600241641,
+              "roc_auc": 0.9817708333333334
+            },
+            "mean_abs_logit_change": 1.0168669708034088
+          },
+          {
+            "ap": 0.8554257531651167,
+            "roc_auc": 0.9978011345564992,
+            "Italy": {
+              "ap": 0.9932765847862202,
+              "roc_auc": 0.974826388888889
+            },
+            "mean_abs_logit_change": 1.3055861406564344
+          }
+        ],
+        "within_geography/channel": [
+          {
+            "ap": 0.9742363593375255,
+            "roc_auc": 0.9996181863344407,
+            "Italy": {
+              "ap": 0.9964262800625305,
+              "roc_auc": 0.9856770833333334
+            },
+            "mean_abs_logit_change": 0.3805180117034277
+          },
+          {
+            "ap": 0.9741344232643261,
+            "roc_auc": 0.999626334178736,
+            "Italy": {
+              "ap": 0.99620123044974,
+              "roc_auc": 0.9848090277777778
+            },
+            "mean_abs_logit_change": 0.4237944912059025
+          },
+          {
+            "ap": 0.9740231730688482,
+            "roc_auc": 0.9995937201427271,
+            "Italy": {
+              "ap": 0.9962975302234679,
+              "roc_auc": 0.9852430555555556
+            },
+            "mean_abs_logit_change": 0.47325377080258413
+          }
+        ],
+        "marginal/zip3": [
+          {
+            "ap": 0.8297446557758077,
+            "roc_auc": 0.991734267144391,
+            "Italy": {
+              "ap": 0.9822754149016333,
+              "roc_auc": 0.9392361111111112
+            },
+            "mean_abs_logit_change": 2.4235494306010703
+          },
+          {
+            "ap": 0.7465078969659127,
+            "roc_auc": 0.9876353574650373,
+            "Italy": {
+              "ap": 0.9836948233660208,
+              "roc_auc": 0.9479166666666666
+            },
+            "mean_abs_logit_change": 2.5538074037376792
+          },
+          {
+            "ap": 0.5527108031151604,
+            "roc_auc": 0.9771214396692306,
+            "Italy": {
+              "ap": 0.9832294802503895,
+              "roc_auc": 0.9405381944444445
+            },
+            "mean_abs_logit_change": 3.137660310724732
+          }
+        ],
+        "within_geography/zip3": [
+          {
+            "ap": 0.9745482258893703,
+            "roc_auc": 0.9995973547842586,
+            "Italy": {
+              "ap": 0.9964262800625305,
+              "roc_auc": 0.9856770833333334
+            },
+            "mean_abs_logit_change": 1.2527771436439983
+          },
+          {
+            "ap": 0.9742470742456726,
+            "roc_auc": 0.9995690750614639,
+            "Italy": {
+              "ap": 0.9964262800625305,
+              "roc_auc": 0.9856770833333334
+            },
+            "mean_abs_logit_change": 1.2898734760869175
+          },
+          {
+            "ap": 0.9745627070864288,
+            "roc_auc": 0.9995973452557972,
+            "Italy": {
+              "ap": 0.9964262800625305,
+              "roc_auc": 0.9856770833333334
+            },
+            "mean_abs_logit_change": 1.2561645687085723
+          }
+        ],
+        "marginal/state": [
+          {
+            "ap": 0.7969608255363246,
+            "roc_auc": 0.9956332840436553,
+            "Italy": {
+              "ap": 0.9880088200102493,
+              "roc_auc": 0.9574652777777778
+            },
+            "mean_abs_logit_change": 3.725668509059863
+          },
+          {
+            "ap": 0.8675822643656731,
+            "roc_auc": 0.9907091864342603,
+            "Italy": {
+              "ap": 0.9864098906667829,
+              "roc_auc": 0.9496527777777778
+            },
+            "mean_abs_logit_change": 3.523983409633317
+          },
+          {
+            "ap": 0.7496695803180506,
+            "roc_auc": 0.9882736621400583,
+            "Italy": {
+              "ap": 0.9852452773775162,
+              "roc_auc": 0.9453125000000001
+            },
+            "mean_abs_logit_change": 3.8810674656788535
+          }
+        ],
+        "within_geography/state": [
+          {
+            "ap": 0.9732169699542798,
+            "roc_auc": 0.9991281554049114,
+            "Italy": {
+              "ap": 0.9964262800625305,
+              "roc_auc": 0.9856770833333334
+            },
+            "mean_abs_logit_change": 2.720865580763205
+          },
+          {
+            "ap": 0.9732081151836338,
+            "roc_auc": 0.9991148460061283,
+            "Italy": {
+              "ap": 0.9964262800625305,
+              "roc_auc": 0.9856770833333334
+            },
+            "mean_abs_logit_change": 2.6924948598051195
+          },
+          {
+            "ap": 0.9334674432473482,
+            "roc_auc": 0.9987736871419803,
+            "Italy": {
+              "ap": 0.9964262800625305,
+              "roc_auc": 0.9856770833333334
+            },
+            "mean_abs_logit_change": 2.772498949335744
+          }
+        ],
+        "marginal/customer_id": [
+          {
+            "ap": 0.8848316659749013,
+            "roc_auc": 0.9985548545204587,
+            "Italy": {
+              "ap": 0.9953282609934766,
+              "roc_auc": 0.9813368055555556
+            },
+            "mean_abs_logit_change": 3.6977864667720186
+          },
+          {
+            "ap": 0.9017340194777316,
+            "roc_auc": 0.9983884949697859,
+            "Italy": {
+              "ap": 0.9940552215250356,
+              "roc_auc": 0.9769965277777778
+            },
+            "mean_abs_logit_change": 3.5358415872106224
+          },
+          {
+            "ap": 0.9210097581673421,
+            "roc_auc": 0.9990036350455257,
+            "Italy": {
+              "ap": 0.9949817265828945,
+              "roc_auc": 0.9804687500000001
+            },
+            "mean_abs_logit_change": 3.866814009074519
+          }
+        ],
+        "within_geography/customer_id": [
+          {
+            "ap": 0.9397238754841051,
+            "roc_auc": 0.9989822347104518,
+            "Italy": {
+              "ap": 0.9957455489407294,
+              "roc_auc": 0.9835069444444445
+            },
+            "mean_abs_logit_change": 3.674288276366145
+          },
+          {
+            "ap": 0.9247354342102678,
+            "roc_auc": 0.9990947694954533,
+            "Italy": {
+              "ap": 0.9949907079490468,
+              "roc_auc": 0.9804687500000001
+            },
+            "mean_abs_logit_change": 3.655125447021382
+          },
+          {
+            "ap": 0.9280854433007236,
+            "roc_auc": 0.9993535568081215,
+            "Italy": {
+              "ap": 0.9957309922919126,
+              "roc_auc": 0.9835069444444445
+            },
+            "mean_abs_logit_change": 3.790648664611696
+          }
+        ],
+        "marginal/mcc_and_industry": [
+          {
+            "ap": 0.8808215661605122,
+            "roc_auc": 0.9985202342428691,
+            "Italy": {
+              "ap": 0.9948046810227805,
+              "roc_auc": 0.9800347222222222
+            },
+            "mean_abs_logit_change": 3.040997743930933
+          },
+          {
+            "ap": 0.8965824668951753,
+            "roc_auc": 0.9983789980860281,
+            "Italy": {
+              "ap": 0.9947893302097142,
+              "roc_auc": 0.9809027777777778
+            },
+            "mean_abs_logit_change": 3.06088732289268
+          },
+          {
+            "ap": 0.9108857897535331,
+            "roc_auc": 0.9972345178598452,
+            "Italy": {
+              "ap": 0.9935725167674798,
+              "roc_auc": 0.9739583333333334
+            },
+            "mean_abs_logit_change": 3.0174100222017524
+          }
+        ],
+        "within_geography/mcc_and_industry": [
+          {
+            "ap": 0.9843355059454935,
+            "roc_auc": 0.9995065280069919,
+            "Italy": {
+              "ap": 0.9933765330089703,
+              "roc_auc": 0.9769965277777778
+            },
+            "mean_abs_logit_change": 2.6053358891920686
+          },
+          {
+            "ap": 0.94707953594395,
+            "roc_auc": 0.9991190570457544,
+            "Italy": {
+              "ap": 0.9923264738729102,
+              "roc_auc": 0.970920138888889
+            },
+            "mean_abs_logit_change": 2.881401792170759
+          },
+          {
+            "ap": 0.9879177842182295,
+            "roc_auc": 0.9994763951948724,
+            "Italy": {
+              "ap": 0.9956846326313735,
+              "roc_auc": 0.9830729166666666
+            },
+            "mean_abs_logit_change": 2.68102145087366
+          }
+        ],
+        "marginal/state_and_zip": [
+          {
+            "ap": 0.15327008118278307,
+            "roc_auc": 0.861721380000569,
+            "Italy": {
+              "ap": 0.9592602930477374,
+              "roc_auc": 0.8611111111111113
+            },
+            "mean_abs_logit_change": 6.38494895358079
+          },
+          {
+            "ap": 0.16930866677578751,
+            "roc_auc": 0.8560905841405673,
+            "Italy": {
+              "ap": 0.964565257614916,
+              "roc_auc": 0.8797743055555558
+            },
+            "mean_abs_logit_change": 6.283414638660891
+          },
+          {
+            "ap": 0.03034330891491472,
+            "roc_auc": 0.826635008108223,
+            "Italy": {
+              "ap": 0.9600664518857112,
+              "roc_auc": 0.8602430555555557
+            },
+            "mean_abs_logit_change": 7.101228162106726
+          }
+        ],
+        "within_geography/state_and_zip": [
+          {
+            "ap": 0.9144398461401475,
+            "roc_auc": 0.9978507520066235,
+            "Italy": {
+              "ap": 0.9964262800625305,
+              "roc_auc": 0.9856770833333334
+            },
+            "mean_abs_logit_change": 4.156781965639457
+          },
+          {
+            "ap": 0.898896743087066,
+            "roc_auc": 0.99800429879858,
+            "Italy": {
+              "ap": 0.9964262800625305,
+              "roc_auc": 0.9856770833333334
+            },
+            "mean_abs_logit_change": 4.237820917030848
+          },
+          {
+            "ap": 0.8947369269918845,
+            "roc_auc": 0.997880229280449,
+            "Italy": {
+              "ap": 0.9964262800625305,
+              "roc_auc": 0.9856770833333334
+            },
+            "mean_abs_logit_change": 4.158285395213175
+          }
+        ],
+        "marginal/geography_and_channel": [
+          {
+            "ap": 0.12955550968296214,
+            "roc_auc": 0.8690048572007181,
+            "Italy": {
+              "ap": 0.9432478111567796,
+              "roc_auc": 0.8198784722222224
+            },
+            "mean_abs_logit_change": 6.400465697532361
+          },
+          {
+            "ap": 0.048477976841830896,
+            "roc_auc": 0.8661995327001297,
+            "Italy": {
+              "ap": 0.9622682445165618,
+              "roc_auc": 0.8750000000000002
+            },
+            "mean_abs_logit_change": 6.320561183371137
+          },
+          {
+            "ap": 0.1059820471446473,
+            "roc_auc": 0.8326199270615964,
+            "Italy": {
+              "ap": 0.9471925691782777,
+              "roc_auc": 0.8307291666666669
+            },
+            "mean_abs_logit_change": 7.075538958702644
+          }
+        ],
+        "within_geography/geography_and_channel": [
+          {
+            "ap": 0.8952685139715754,
+            "roc_auc": 0.9974195492871216,
+            "Italy": {
+              "ap": 0.9964262800625305,
+              "roc_auc": 0.9856770833333334
+            },
+            "mean_abs_logit_change": 4.142241099447793
+          },
+          {
+            "ap": 0.8984273420255616,
+            "roc_auc": 0.9980586699818113,
+            "Italy": {
+              "ap": 0.99620123044974,
+              "roc_auc": 0.9848090277777778
+            },
+            "mean_abs_logit_change": 4.138271487089736
+          },
+          {
+            "ap": 0.8750780822601034,
+            "roc_auc": 0.9979114855692145,
+            "Italy": {
+              "ap": 0.9962975302234679,
+              "roc_auc": 0.9852430555555556
+            },
+            "mean_abs_logit_change": 4.084679658345344
+          }
+        ],
+        "marginal/customer_and_card": [
+          {
+            "ap": 0.8886740485463449,
+            "roc_auc": 0.9987235898597744,
+            "Italy": {
+              "ap": 0.995589218314787,
+              "roc_auc": 0.9822048611111112
+            },
+            "mean_abs_logit_change": 4.0560685803836956
+          },
+          {
+            "ap": 0.9017678958019743,
+            "roc_auc": 0.9982717777888872,
+            "Italy": {
+              "ap": 0.9944399456022472,
+              "roc_auc": 0.9782986111111112
+            },
+            "mean_abs_logit_change": 3.8130370293556792
+          },
+          {
+            "ap": 0.9229933602076749,
+            "roc_auc": 0.999129273925445,
+            "Italy": {
+              "ap": 0.9956278901236135,
+              "roc_auc": 0.982638888888889
+            },
+            "mean_abs_logit_change": 4.1730461951757984
+          }
+        ],
+        "within_geography/customer_and_card": [
+          {
+            "ap": 0.9393243989121817,
+            "roc_auc": 0.9989974215823314,
+            "Italy": {
+              "ap": 0.9960559684311583,
+              "roc_auc": 0.984375
+            },
+            "mean_abs_logit_change": 4.0292945207595015
+          },
+          {
+            "ap": 0.9264744799467228,
+            "roc_auc": 0.9991612178269569,
+            "Italy": {
+              "ap": 0.9955908674323856,
+              "roc_auc": 0.982638888888889
+            },
+            "mean_abs_logit_change": 3.9326191078490504
+          },
+          {
+            "ap": 0.960035269298772,
+            "roc_auc": 0.9995570378428779,
+            "Italy": {
+              "ap": 0.9965750311108756,
+              "roc_auc": 0.986545138888889
+            },
+            "mean_abs_logit_change": 4.1413404540785415
+          }
+        ],
+        "marginal/calendar": [
+          {
+            "ap": 0.9216193290261471,
+            "roc_auc": 0.9994456737286158,
+            "Italy": {
+              "ap": 0.9955076691461331,
+              "roc_auc": 0.9813368055555556
+            },
+            "mean_abs_logit_change": 2.148824641063308
+          },
+          {
+            "ap": 0.9766484510332826,
+            "roc_auc": 0.9996816759183005,
+            "Italy": {
+              "ap": 0.9963157131941359,
+              "roc_auc": 0.984375
+            },
+            "mean_abs_logit_change": 2.2333292689997863
+          },
+          {
+            "ap": 0.9192525417171586,
+            "roc_auc": 0.9970849575591221,
+            "Italy": {
+              "ap": 0.9906995198979671,
+              "roc_auc": 0.9578993055555556
+            },
+            "mean_abs_logit_change": 2.179691685570921
+          }
+        ],
+        "within_geography/calendar": [
+          {
+            "ap": 0.9606453785660027,
+            "roc_auc": 0.9996308626562922,
+            "Italy": {
+              "ap": 0.9953797473918979,
+              "roc_auc": 0.9809027777777779
+            },
+            "mean_abs_logit_change": 2.2235598998139343
+          },
+          {
+            "ap": 0.9407193231961325,
+            "roc_auc": 0.9995084715806549,
+            "Italy": {
+              "ap": 0.9954372893327009,
+              "roc_auc": 0.9813368055555556
+            },
+            "mean_abs_logit_change": 2.115133251883246
+          },
+          {
+            "ap": 0.9762188928194184,
+            "roc_auc": 0.9996225717210441,
+            "Italy": {
+              "ap": 0.9959690774330512,
+              "roc_auc": 0.9830729166666666
+            },
+            "mean_abs_logit_change": 1.9210101988778734
+          }
+        ],
+        "marginal/merchant_profile": [
+          {
+            "ap": 0.141728618323574,
+            "roc_auc": 0.9009637552959682,
+            "Italy": {
+              "ap": 0.9557054724570486,
+              "roc_auc": 0.8541666666666667
+            },
+            "mean_abs_logit_change": 8.468397975800922
+          },
+          {
+            "ap": 0.10959197296740968,
+            "roc_auc": 0.8751833548080024,
+            "Italy": {
+              "ap": 0.9545740270193135,
+              "roc_auc": 0.8641493055555557
+            },
+            "mean_abs_logit_change": 8.704258477870992
+          },
+          {
+            "ap": 0.2452490045183701,
+            "roc_auc": 0.8745432882388748,
+            "Italy": {
+              "ap": 0.9399701610062852,
+              "roc_auc": 0.8506944444444445
+            },
+            "mean_abs_logit_change": 9.128982486385468
+          }
+        ],
+        "within_geography/merchant_profile": [
+          {
+            "ap": 0.8890816510353042,
+            "roc_auc": 0.9966951310582998,
+            "Italy": {
+              "ap": 0.9898924110912293,
+              "roc_auc": 0.9674479166666666
+            },
+            "mean_abs_logit_change": 7.655820924323483
+          },
+          {
+            "ap": 0.9313599845283941,
+            "roc_auc": 0.9937634491443985,
+            "Italy": {
+              "ap": 0.9914130302389288,
+              "roc_auc": 0.96875
+            },
+            "mean_abs_logit_change": 8.092584272576634
+          },
+          {
+            "ap": 0.951442611625493,
+            "roc_auc": 0.9969731288307279,
+            "Italy": {
+              "ap": 0.9957069281456425,
+              "roc_auc": 0.9852430555555556
+            },
+            "mean_abs_logit_change": 7.856299567113804
+          }
+        ],
+        "remove_history/customer": [
+          {
+            "ap": 0.6119069657710764,
+            "roc_auc": 0.9906364390630477,
+            "Italy": {
+              "ap": 0.9727053760929988,
+              "roc_auc": 0.9010416666666669
+            },
+            "mean_abs_logit_change": 9.729978805572685
+          }
+        ],
+        "remove_history/merchant": [
+          {
+            "ap": 0.7103398174287,
+            "roc_auc": 0.9949970530771353,
+            "Italy": {
+              "ap": 0.9971752313898159,
+              "roc_auc": 0.98828125
+            },
+            "mean_abs_logit_change": 8.56877618968189
+          }
+        ],
+        "remove_history/both": [
+          {
+            "ap": 0.3866729546589017,
+            "roc_auc": 0.9487911206391411,
+            "Italy": {
+              "ap": 0.9570720981658399,
+              "roc_auc": 0.8554687500000002
+            },
+            "mean_abs_logit_change": 16.548759817701725
+          }
+        ],
+        "shuffle_history/both": [
+          {
+            "ap": 0.98671684967199,
+            "roc_auc": 0.9998121497448416,
+            "Italy": {
+              "ap": 0.9927591108348794,
+              "roc_auc": 0.9743923611111112
+            },
+            "mean_abs_logit_change": 1.4689993266746642
+          },
+          {
+            "ap": 0.9749770805197966,
+            "roc_auc": 0.999680787358975,
+            "Italy": {
+              "ap": 0.9951880779614228,
+              "roc_auc": 0.9804687500000001
+            },
+            "mean_abs_logit_change": 1.593000382246393
+          },
+          {
+            "ap": 0.9869038944716104,
+            "roc_auc": 0.9997219628622668,
+            "Italy": {
+              "ap": 0.9952319914410293,
+              "roc_auc": 0.982638888888889
+            },
+            "mean_abs_logit_change": 1.4465970184804346
+          }
+        ]
+      },
+      "input_attribution": {
+        "customer/target_grad": {
+          "fraud": {
+            "amount": 0.29968332014795857,
+            "merchant_hash": 0.3876256206919001,
+            "industry": 0.38126307927645897,
+            "mcc": 0.32287863064791916,
+            "hour": 0.2001069150911661,
+            "weekday": 0.1934062460214415,
+            "month": 0.11270153786796755,
+            "card_index": 0.2295262838390544,
+            "channel": 0.5778427625232777,
+            "zip3": 1.9250330707330445,
+            "state": 1.299368587000389,
+            "customer_id": 0.8394177663905129
+          },
+          "legitimate": {
+            "amount": 0.7477684292354339,
+            "merchant_hash": 1.2195042804798693,
+            "industry": 0.8989704309893418,
+            "mcc": 0.8878098264318091,
+            "hour": 0.9118406282415968,
+            "weekday": 0.399653492081191,
+            "month": 0.2776340863085349,
+            "card_index": 0.5269222324899246,
+            "channel": 0.718469027898648,
+            "zip3": 1.1364282930469853,
+            "state": 1.3074365714090905,
+            "customer_id": 1.1113355914856486
+          }
+        },
+        "customer/history_grad": {
+          "fraud": {
+            "amount": 0.6704841165936309,
+            "merchant_hash": 0.8257909807802737,
+            "industry": 0.7177984234135869,
+            "mcc": 0.8461707831164427,
+            "hour": 0.5397515681230105,
+            "weekday": 0.35518072142141893,
+            "month": 0.25674737534278685,
+            "card_index": 0.4778144470894179,
+            "channel": 1.4091175867370698,
+            "zip3": 0.8008775360451147,
+            "state": 0.8548432109019652,
+            "customer_id": 0.8376994517089668
+          },
+          "legitimate": {
+            "amount": 1.3759336292004385,
+            "merchant_hash": 2.0494575051439345,
+            "industry": 1.6770287767572487,
+            "mcc": 1.798199059537866,
+            "hour": 1.2783729941890485,
+            "weekday": 0.8476342776623943,
+            "month": 0.5519173384503807,
+            "card_index": 1.0612863488262354,
+            "channel": 2.579595043126731,
+            "zip3": 1.7839192275292555,
+            "state": 1.4649359989255952,
+            "customer_id": 2.100637823544926
+          }
+        },
+        "merchant/target_grad": {
+          "fraud": {
+            "amount": 0.12362838520308628,
+            "merchant_hash": 0.24754884643041553,
+            "industry": 0.165790134064543,
+            "mcc": 0.20672737225290738,
+            "hour": 0.17487199299469494,
+            "weekday": 0.09801395870835383,
+            "month": 0.052769726161450294,
+            "card_index": 0.11451647337457525,
+            "channel": 0.170603917971776,
+            "zip3": 0.24127029380289408,
+            "state": 0.18088389932067206,
+            "customer_id": 0.1731756741456212
+          },
+          "legitimate": {
+            "amount": 0.23442455824246594,
+            "merchant_hash": 0.40664033189836496,
+            "industry": 0.28456488479313247,
+            "mcc": 0.3711019436524693,
+            "hour": 0.4683146830784587,
+            "weekday": 0.2097467047882087,
+            "month": 0.09942936824304542,
+            "card_index": 0.2595622302000651,
+            "channel": 0.3923284105608448,
+            "zip3": 0.20874468319637693,
+            "state": 0.17407222687325302,
+            "customer_id": 0.3311116195128354
+          }
+        },
+        "merchant/history_grad": {
+          "fraud": {
+            "amount": 0.20243630039568786,
+            "merchant_hash": 0.3409445880764602,
+            "industry": 0.31023443305700354,
+            "mcc": 0.4437518040394879,
+            "hour": 0.3404302081384001,
+            "weekday": 0.17022439917682874,
+            "month": 0.10159604028290979,
+            "card_index": 0.219273927798417,
+            "channel": 0.3545551622503313,
+            "zip3": 0.29765832205818127,
+            "state": 0.2836067938600606,
+            "customer_id": 0.39406961953628467
+          },
+          "legitimate": {
+            "amount": 0.5997039671391303,
+            "merchant_hash": 0.9496712458824763,
+            "industry": 0.7455617196932006,
+            "mcc": 1.016665513149212,
+            "hour": 0.8098212075310401,
+            "weekday": 0.4711347202109726,
+            "month": 0.4044085415151169,
+            "card_index": 0.7664478673388482,
+            "channel": 1.020950482390054,
+            "zip3": 0.6849977767485762,
+            "state": 0.60927326988494,
+            "customer_id": 1.0175901057322563
+          }
+        }
+      },
+      "input_gate_projection": {
+        "reset": {
+          "amount": 0.19561408047261855,
+          "merchant_hash": 0.2422601982207653,
+          "industry": 0.28050600616553145,
+          "mcc": 0.3934418133274677,
+          "hour": 0.5644703594542859,
+          "weekday": 0.16117377879817837,
+          "month": 0.14102038521700516,
+          "card_index": 0.1457971632305114,
+          "channel": 0.08529843313061519,
+          "zip3": 0.21475248692472476,
+          "state": 0.19625106880580814,
+          "customer_id": 0.25529232953252956
+        },
+        "update": {
+          "amount": 0.12987928352382763,
+          "merchant_hash": 0.3321066591201457,
+          "industry": 0.4334468017715179,
+          "mcc": 0.7171971765880175,
+          "hour": 0.32192509568570343,
+          "weekday": 0.1709963488136113,
+          "month": 0.11513521347341493,
+          "card_index": 0.15792451098930982,
+          "channel": 0.17392867936092188,
+          "zip3": 0.2602651554943436,
+          "state": 0.21832116971697682,
+          "customer_id": 0.2983890707653363
+        },
+        "new": {
+          "amount": 0.0827380184808312,
+          "merchant_hash": 0.2108482331378503,
+          "industry": 0.2509562311786567,
+          "mcc": 0.31014289411935414,
+          "hour": 0.3441163007403818,
+          "weekday": 0.2002463789828388,
+          "month": 0.14656266370829046,
+          "card_index": 0.1159856180116584,
+          "channel": 0.07870830100788044,
+          "zip3": 0.18895117388750962,
+          "state": 0.1642074708754362,
+          "customer_id": 0.23637986929455382
+        }
+      }
+    },
+    "gru_classic_seed1": {
+      "checkpoint": "out/recent_c512_o05_s1/ft_ft2_pre_h512.pt",
+      "match_archived_max_abs_logit": 0.0042285919189453125,
+      "match_archived_logit_correlation": 0.999999985611079,
+      "baseline": {
+        "ap": 0.952851918906549,
+        "roc_auc": 0.9994377263403722
+      },
+      "baseline_Italy": {
+        "ap": 0.9925197821711851,
+        "roc_auc": 0.9722222222222222
+      },
+      "perturbations": {
+        "marginal/amount": [
+          {
+            "ap": 0.9219615911068251,
+            "roc_auc": 0.9992836223411725,
+            "Italy": {
+              "ap": 0.9919186385429236,
+              "roc_auc": 0.9696180555555556
+            },
+            "mean_abs_logit_change": 0.39358164020334807
+          },
+          {
+            "ap": 0.9214912018231013,
+            "roc_auc": 0.9992696507190226,
+            "Italy": {
+              "ap": 0.991966093116339,
+              "roc_auc": 0.9696180555555557
+            },
+            "mean_abs_logit_change": 0.40541509739482395
+          },
+          {
+            "ap": 0.9201388254979295,
+            "roc_auc": 0.9991546374631466,
+            "Italy": {
+              "ap": 0.9910284099365849,
+              "roc_auc": 0.9661458333333334
+            },
+            "mean_abs_logit_change": 0.3591534644664403
+          }
+        ],
+        "within_geography/amount": [
+          {
+            "ap": 0.9366530341791234,
+            "roc_auc": 0.9993880954329613,
+            "Italy": {
+              "ap": 0.9919089544964368,
+              "roc_auc": 0.9713541666666667
+            },
+            "mean_abs_logit_change": 0.4051435584434086
+          },
+          {
+            "ap": 0.9377898437702773,
+            "roc_auc": 0.9993781612879001,
+            "Italy": {
+              "ap": 0.990453379649685,
+              "roc_auc": 0.96484375
+            },
+            "mean_abs_logit_change": 0.38019599493989276
+          },
+          {
+            "ap": 0.9233684177042215,
+            "roc_auc": 0.9993274872955347,
+            "Italy": {
+              "ap": 0.9907462771224147,
+              "roc_auc": 0.9652777777777778
+            },
+            "mean_abs_logit_change": 0.3586781165135996
+          }
+        ],
+        "marginal/merchant_hash": [
+          {
+            "ap": 0.8147966268729356,
+            "roc_auc": 0.9982278903998045,
+            "Italy": {
+              "ap": 0.9946411564168144,
+              "roc_auc": 0.9782986111111112
+            },
+            "mean_abs_logit_change": 0.9482795811842507
+          },
+          {
+            "ap": 0.8259900139517171,
+            "roc_auc": 0.9985815435418451,
+            "Italy": {
+              "ap": 0.9919148756609364,
+              "roc_auc": 0.9700520833333334
+            },
+            "mean_abs_logit_change": 0.9114442435169745
+          },
+          {
+            "ap": 0.7989185631158309,
+            "roc_auc": 0.9982405233264098,
+            "Italy": {
+              "ap": 0.9927737991537986,
+              "roc_auc": 0.9726562500000001
+            },
+            "mean_abs_logit_change": 0.9975418741606842
+          }
+        ],
+        "within_geography/merchant_hash": [
+          {
+            "ap": 0.9706964985504009,
+            "roc_auc": 0.9996586203959706,
+            "Italy": {
+              "ap": 0.9909094528268083,
+              "roc_auc": 0.9661458333333334
+            },
+            "mean_abs_logit_change": 0.8731374760615426
+          },
+          {
+            "ap": 0.9175910401147211,
+            "roc_auc": 0.9989545642881652,
+            "Italy": {
+              "ap": 0.9936595009925071,
+              "roc_auc": 0.9765625
+            },
+            "mean_abs_logit_change": 0.9024931975209314
+          },
+          {
+            "ap": 0.9511209476403913,
+            "roc_auc": 0.9991011568203211,
+            "Italy": {
+              "ap": 0.992943351920686,
+              "roc_auc": 0.9717881944444446
+            },
+            "mean_abs_logit_change": 0.8692309015598007
+          }
+        ],
+        "marginal/industry": [
+          {
+            "ap": 0.9510085858628985,
+            "roc_auc": 0.9991969699875525,
+            "Italy": {
+              "ap": 0.9910269298170096,
+              "roc_auc": 0.967013888888889
+            },
+            "mean_abs_logit_change": 0.9236847324273105
+          },
+          {
+            "ap": 0.9337890340517637,
+            "roc_auc": 0.9990946905236279,
+            "Italy": {
+              "ap": 0.9922937913723793,
+              "roc_auc": 0.9704861111111112
+            },
+            "mean_abs_logit_change": 0.9319466981315301
+          },
+          {
+            "ap": 0.895276116439232,
+            "roc_auc": 0.998225627984866,
+            "Italy": {
+              "ap": 0.9900180166272615,
+              "roc_auc": 0.9600694444444445
+            },
+            "mean_abs_logit_change": 0.8900884524046889
+          }
+        ],
+        "within_geography/industry": [
+          {
+            "ap": 0.9863233065572817,
+            "roc_auc": 0.9995802383707337,
+            "Italy": {
+              "ap": 0.9910739958809254,
+              "roc_auc": 0.9661458333333334
+            },
+            "mean_abs_logit_change": 0.8124688776327508
+          },
+          {
+            "ap": 0.9684469170424423,
+            "roc_auc": 0.9993722125322136,
+            "Italy": {
+              "ap": 0.9903553515767396,
+              "roc_auc": 0.963107638888889
+            },
+            "mean_abs_logit_change": 0.756949041728182
+          },
+          {
+            "ap": 0.9868459534349395,
+            "roc_auc": 0.9995418569706903,
+            "Italy": {
+              "ap": 0.9917537674608834,
+              "roc_auc": 0.9678819444444445
+            },
+            "mean_abs_logit_change": 0.7829340987207102
+          }
+        ],
+        "marginal/mcc": [
+          {
+            "ap": 0.8779771754860596,
+            "roc_auc": 0.9988957572751442,
+            "Italy": {
+              "ap": 0.9903309019160662,
+              "roc_auc": 0.963107638888889
+            },
+            "mean_abs_logit_change": 1.1353066699034335
+          },
+          {
+            "ap": 0.7763649938963061,
+            "roc_auc": 0.997849081317236,
+            "Italy": {
+              "ap": 0.9907540956210606,
+              "roc_auc": 0.9691840277777779
+            },
+            "mean_abs_logit_change": 1.2421549854855114
+          },
+          {
+            "ap": 0.8294120412051559,
+            "roc_auc": 0.9988180127212148,
+            "Italy": {
+              "ap": 0.9898714547936328,
+              "roc_auc": 0.9678819444444445
+            },
+            "mean_abs_logit_change": 1.2128154598315424
+          }
+        ],
+        "within_geography/mcc": [
+          {
+            "ap": 0.9314893331842392,
+            "roc_auc": 0.99920606817938,
+            "Italy": {
+              "ap": 0.9898532385905869,
+              "roc_auc": 0.9657118055555556
+            },
+            "mean_abs_logit_change": 1.1455041057335187
+          },
+          {
+            "ap": 0.7896388693409367,
+            "roc_auc": 0.998657107198123,
+            "Italy": {
+              "ap": 0.9868628078504014,
+              "roc_auc": 0.9561631944444445
+            },
+            "mean_abs_logit_change": 1.2244524144371054
+          },
+          {
+            "ap": 0.9328827789709006,
+            "roc_auc": 0.9992305430156648,
+            "Italy": {
+              "ap": 0.9908956142770486,
+              "roc_auc": 0.9661458333333334
+            },
+            "mean_abs_logit_change": 1.1017127206416293
+          }
+        ],
+        "marginal/hour": [
+          {
+            "ap": 0.9134186530815963,
+            "roc_auc": 0.9982668393138865,
+            "Italy": {
+              "ap": 0.9896784322615917,
+              "roc_auc": 0.9578993055555556
+            },
+            "mean_abs_logit_change": 1.445236965362183
+          },
+          {
+            "ap": 0.9531040891792454,
+            "roc_auc": 0.9990637073708335,
+            "Italy": {
+              "ap": 0.9908696548153887,
+              "roc_auc": 0.9657118055555557
+            },
+            "mean_abs_logit_change": 1.3734251815034368
+          },
+          {
+            "ap": 0.9325687430376859,
+            "roc_auc": 0.997859703642983,
+            "Italy": {
+              "ap": 0.9862423651156842,
+              "roc_auc": 0.9453125
+            },
+            "mean_abs_logit_change": 1.5657219587474869
+          }
+        ],
+        "within_geography/hour": [
+          {
+            "ap": 0.9421724597012759,
+            "roc_auc": 0.9995208691485171,
+            "Italy": {
+              "ap": 0.991044818693517,
+              "roc_auc": 0.9674479166666667
+            },
+            "mean_abs_logit_change": 1.4855229856155039
+          },
+          {
+            "ap": 0.9511003753737812,
+            "roc_auc": 0.9994557941686797,
+            "Italy": {
+              "ap": 0.9913334113356131,
+              "roc_auc": 0.9678819444444445
+            },
+            "mean_abs_logit_change": 1.453414083339567
+          },
+          {
+            "ap": 0.9825560954457174,
+            "roc_auc": 0.9995716965454546,
+            "Italy": {
+              "ap": 0.9923648015944802,
+              "roc_auc": 0.9722222222222223
+            },
+            "mean_abs_logit_change": 1.4184336631886987
+          }
+        ],
+        "marginal/weekday": [
+          {
+            "ap": 0.9576126550088603,
+            "roc_auc": 0.9994959203653078,
+            "Italy": {
+              "ap": 0.9942476651908565,
+              "roc_auc": 0.9782986111111112
+            },
+            "mean_abs_logit_change": 0.47093039138634946
+          },
+          {
+            "ap": 0.9876333484574888,
+            "roc_auc": 0.9997539464939106,
+            "Italy": {
+              "ap": 0.9947101844844505,
+              "roc_auc": 0.9800347222222222
+            },
+            "mean_abs_logit_change": 0.4799634771404278
+          },
+          {
+            "ap": 0.9329762291792615,
+            "roc_auc": 0.99951500896191,
+            "Italy": {
+              "ap": 0.9939625751325091,
+              "roc_auc": 0.9765625000000001
+            },
+            "mean_abs_logit_change": 0.505648960258211
+          }
+        ],
+        "within_geography/weekday": [
+          {
+            "ap": 0.9471638534896104,
+            "roc_auc": 0.9996235167950116,
+            "Italy": {
+              "ap": 0.9931721745574758,
+              "roc_auc": 0.9743923611111112
+            },
+            "mean_abs_logit_change": 0.48707279239819845
+          },
+          {
+            "ap": 0.9585896964775092,
+            "roc_auc": 0.9995626392753391,
+            "Italy": {
+              "ap": 0.9943516596356392,
+              "roc_auc": 0.9791666666666666
+            },
+            "mean_abs_logit_change": 0.44695015870708665
+          },
+          {
+            "ap": 0.94290365775766,
+            "roc_auc": 0.9995293639620183,
+            "Italy": {
+              "ap": 0.99393848728714,
+              "roc_auc": 0.9765625000000001
+            },
+            "mean_abs_logit_change": 0.4932014845042707
+          }
+        ],
+        "marginal/month": [
+          {
+            "ap": 0.9443669252752473,
+            "roc_auc": 0.9995129765562402,
+            "Italy": {
+              "ap": 0.9932258570925241,
+              "roc_auc": 0.9739583333333334
+            },
+            "mean_abs_logit_change": 0.3147065762850237
+          },
+          {
+            "ap": 0.9569164652207431,
+            "roc_auc": 0.9995019443677936,
+            "Italy": {
+              "ap": 0.9928649012130455,
+              "roc_auc": 0.9722222222222223
+            },
+            "mean_abs_logit_change": 0.32210615276655474
+          },
+          {
+            "ap": 0.9585598737252308,
+            "roc_auc": 0.9995278899012018,
+            "Italy": {
+              "ap": 0.9927898980957013,
+              "roc_auc": 0.9730902777777778
+            },
+            "mean_abs_logit_change": 0.33274289429184
+          }
+        ],
+        "within_geography/month": [
+          {
+            "ap": 0.9582684892180656,
+            "roc_auc": 0.9995515771223887,
+            "Italy": {
+              "ap": 0.9934325584925681,
+              "roc_auc": 0.9761284722222222
+            },
+            "mean_abs_logit_change": 0.3050390040796122
+          },
+          {
+            "ap": 0.9567159415078058,
+            "roc_auc": 0.9995098426494605,
+            "Italy": {
+              "ap": 0.9930407381435334,
+              "roc_auc": 0.9730902777777778
+            },
+            "mean_abs_logit_change": 0.32148036011819336
+          },
+          {
+            "ap": 0.9449311438279213,
+            "roc_auc": 0.9995044181224977,
+            "Italy": {
+              "ap": 0.9938018506128936,
+              "roc_auc": 0.9769965277777778
+            },
+            "mean_abs_logit_change": 0.30843696910967466
+          }
+        ],
+        "marginal/card_index": [
+          {
+            "ap": 0.9420725311563095,
+            "roc_auc": 0.9994385667261163,
+            "Italy": {
+              "ap": 0.993206679280388,
+              "roc_auc": 0.9743923611111112
+            },
+            "mean_abs_logit_change": 0.2885090741609749
+          },
+          {
+            "ap": 0.9420465381834113,
+            "roc_auc": 0.9994457557789075,
+            "Italy": {
+              "ap": 0.9930784957274217,
+              "roc_auc": 0.9743923611111112
+            },
+            "mean_abs_logit_change": 0.22671756325321404
+          },
+          {
+            "ap": 0.959221047858713,
+            "roc_auc": 0.9995414924798768,
+            "Italy": {
+              "ap": 0.9937693140578238,
+              "roc_auc": 0.9765625
+            },
+            "mean_abs_logit_change": 0.3217218512502629
+          }
+        ],
+        "within_geography/card_index": [
+          {
+            "ap": 0.9582561426836362,
+            "roc_auc": 0.9995450708486346,
+            "Italy": {
+              "ap": 0.9930774011676633,
+              "roc_auc": 0.9748263888888891
+            },
+            "mean_abs_logit_change": 0.32396038790779114
+          },
+          {
+            "ap": 0.9715666890748562,
+            "roc_auc": 0.9995988805886954,
+            "Italy": {
+              "ap": 0.9934409233062884,
+              "roc_auc": 0.9752604166666666
+            },
+            "mean_abs_logit_change": 0.2866153891356275
+          },
+          {
+            "ap": 0.9424943806622965,
+            "roc_auc": 0.9994717354345509,
+            "Italy": {
+              "ap": 0.9935906209783772,
+              "roc_auc": 0.9756944444444444
+            },
+            "mean_abs_logit_change": 0.30592553490539026
+          }
+        ],
+        "marginal/channel": [
+          {
+            "ap": 0.8191479940386278,
+            "roc_auc": 0.9977645532024448,
+            "Italy": {
+              "ap": 0.9854231822665906,
+              "roc_auc": 0.9479166666666667
+            },
+            "mean_abs_logit_change": 0.9159955974305806
+          },
+          {
+            "ap": 0.8409930141067523,
+            "roc_auc": 0.9981594670507151,
+            "Italy": {
+              "ap": 0.9902089860900862,
+              "roc_auc": 0.9648437500000001
+            },
+            "mean_abs_logit_change": 0.8383553376200419
+          },
+          {
+            "ap": 0.774363163031185,
+            "roc_auc": 0.9976950061322292,
+            "Italy": {
+              "ap": 0.9862042155159976,
+              "roc_auc": 0.94921875
+            },
+            "mean_abs_logit_change": 1.0500631454971827
+          }
+        ],
+        "within_geography/channel": [
+          {
+            "ap": 0.9533419660747388,
+            "roc_auc": 0.9994295802967679,
+            "Italy": {
+              "ap": 0.9923390337777053,
+              "roc_auc": 0.9717881944444445
+            },
+            "mean_abs_logit_change": 0.36042106155390224
+          },
+          {
+            "ap": 0.9529458597426159,
+            "roc_auc": 0.9994592335425737,
+            "Italy": {
+              "ap": 0.9920021842274376,
+              "roc_auc": 0.9704861111111113
+            },
+            "mean_abs_logit_change": 0.403606688844023
+          },
+          {
+            "ap": 0.9526792480230984,
+            "roc_auc": 0.999426646863279,
+            "Italy": {
+              "ap": 0.9923737547633651,
+              "roc_auc": 0.9717881944444445
+            },
+            "mean_abs_logit_change": 0.47858225890374606
+          }
+        ],
+        "marginal/zip3": [
+          {
+            "ap": 0.7091656033688409,
+            "roc_auc": 0.9850910951678621,
+            "Italy": {
+              "ap": 0.9740160721980096,
+              "roc_auc": 0.906684027777778
+            },
+            "mean_abs_logit_change": 1.8685685978594055
+          },
+          {
+            "ap": 0.6260254156004543,
+            "roc_auc": 0.9780399961049502,
+            "Italy": {
+              "ap": 0.9732217700794613,
+              "roc_auc": 0.9127604166666667
+            },
+            "mean_abs_logit_change": 1.9542531234200216
+          },
+          {
+            "ap": 0.4829828452901939,
+            "roc_auc": 0.9684801388249266,
+            "Italy": {
+              "ap": 0.9728581310861439,
+              "roc_auc": 0.906684027777778
+            },
+            "mean_abs_logit_change": 2.277080842885501
+          }
+        ],
+        "within_geography/zip3": [
+          {
+            "ap": 0.9533389728934926,
+            "roc_auc": 0.9993496382539626,
+            "Italy": {
+              "ap": 0.9925197821711851,
+              "roc_auc": 0.9722222222222222
+            },
+            "mean_abs_logit_change": 0.9208501084198492
+          },
+          {
+            "ap": 0.949249064671901,
+            "roc_auc": 0.999008205906778,
+            "Italy": {
+              "ap": 0.9925197821711851,
+              "roc_auc": 0.9722222222222222
+            },
+            "mean_abs_logit_change": 0.9333292411238793
+          },
+          {
+            "ap": 0.9531172935359523,
+            "roc_auc": 0.9994528742489938,
+            "Italy": {
+              "ap": 0.9925197821711851,
+              "roc_auc": 0.9722222222222222
+            },
+            "mean_abs_logit_change": 0.9465782402460488
+          }
+        ],
+        "marginal/state": [
+          {
+            "ap": 0.8060783079311382,
+            "roc_auc": 0.9937372393789258,
+            "Italy": {
+              "ap": 0.9811508346349489,
+              "roc_auc": 0.9353298611111113
+            },
+            "mean_abs_logit_change": 2.6632864781620382
+          },
+          {
+            "ap": 0.5874078321084224,
+            "roc_auc": 0.9904493525108065,
+            "Italy": {
+              "ap": 0.9808620363731594,
+              "roc_auc": 0.9344618055555557
+            },
+            "mean_abs_logit_change": 2.5383643765851858
+          },
+          {
+            "ap": 0.6529581304850001,
+            "roc_auc": 0.9839279394519392,
+            "Italy": {
+              "ap": 0.9775579235565964,
+              "roc_auc": 0.9257812500000001
+            },
+            "mean_abs_logit_change": 2.802478701593672
+          }
+        ],
+        "within_geography/state": [
+          {
+            "ap": 0.9478256260970482,
+            "roc_auc": 0.9983779113787168,
+            "Italy": {
+              "ap": 0.9925197821711851,
+              "roc_auc": 0.9722222222222222
+            },
+            "mean_abs_logit_change": 2.0824695353555622
+          },
+          {
+            "ap": 0.9476447444793105,
+            "roc_auc": 0.9983451983658148,
+            "Italy": {
+              "ap": 0.9925197821711851,
+              "roc_auc": 0.9722222222222222
+            },
+            "mean_abs_logit_change": 1.9612954904490765
+          },
+          {
+            "ap": 0.9292496866048788,
+            "roc_auc": 0.9979328714907603,
+            "Italy": {
+              "ap": 0.9925197821711851,
+              "roc_auc": 0.9722222222222222
+            },
+            "mean_abs_logit_change": 2.1166903254781437
+          }
+        ],
+        "marginal/customer_id": [
+          {
+            "ap": 0.8792888741686291,
+            "roc_auc": 0.9980114104862654,
+            "Italy": {
+              "ap": 0.9894550264581831,
+              "roc_auc": 0.9587673611111112
+            },
+            "mean_abs_logit_change": 2.3713105117611475
+          },
+          {
+            "ap": 0.9869744604835334,
+            "roc_auc": 0.9996966693284577,
+            "Italy": {
+              "ap": 0.9903536790380738,
+              "roc_auc": 0.9644097222222222
+            },
+            "mean_abs_logit_change": 2.165877405356073
+          },
+          {
+            "ap": 0.9495504530953705,
+            "roc_auc": 0.9991346952833717,
+            "Italy": {
+              "ap": 0.9902893368883535,
+              "roc_auc": 0.9639756944444445
+            },
+            "mean_abs_logit_change": 2.4655960290282235
+          }
+        ],
+        "within_geography/customer_id": [
+          {
+            "ap": 0.9544530083200242,
+            "roc_auc": 0.9992273085503474,
+            "Italy": {
+              "ap": 0.9912384283441098,
+              "roc_auc": 0.9674479166666667
+            },
+            "mean_abs_logit_change": 2.2633455339523287
+          },
+          {
+            "ap": 0.9436103096126466,
+            "roc_auc": 0.9995036501133583,
+            "Italy": {
+              "ap": 0.9909821071057862,
+              "roc_auc": 0.967013888888889
+            },
+            "mean_abs_logit_change": 2.2812526114820058
+          },
+          {
+            "ap": 0.9565191168285447,
+            "roc_auc": 0.9995068929726614,
+            "Italy": {
+              "ap": 0.991994771182316,
+              "roc_auc": 0.970920138888889
+            },
+            "mean_abs_logit_change": 2.3600199605005945
+          }
+        ],
+        "marginal/mcc_and_industry": [
+          {
+            "ap": 0.8346730463535409,
+            "roc_auc": 0.996326977279606,
+            "Italy": {
+              "ap": 0.9911202091249112,
+              "roc_auc": 0.9674479166666667
+            },
+            "mean_abs_logit_change": 1.7567176646751428
+          },
+          {
+            "ap": 0.6677389404984149,
+            "roc_auc": 0.9951230524499888,
+            "Italy": {
+              "ap": 0.9921010833176597,
+              "roc_auc": 0.9730902777777778
+            },
+            "mean_abs_logit_change": 1.889384507808234
+          },
+          {
+            "ap": 0.7851294313432118,
+            "roc_auc": 0.9946807775197272,
+            "Italy": {
+              "ap": 0.9876620445364147,
+              "roc_auc": 0.953125
+            },
+            "mean_abs_logit_change": 1.863578549305314
+          }
+        ],
+        "within_geography/mcc_and_industry": [
+          {
+            "ap": 0.9628421686334192,
+            "roc_auc": 0.9992287152676593,
+            "Italy": {
+              "ap": 0.9872601008102075,
+              "roc_auc": 0.9548611111111112
+            },
+            "mean_abs_logit_change": 1.7343545790427923
+          },
+          {
+            "ap": 0.8975887069220033,
+            "roc_auc": 0.9989615842856644,
+            "Italy": {
+              "ap": 0.9858138493308946,
+              "roc_auc": 0.9544270833333334
+            },
+            "mean_abs_logit_change": 1.8161512887985443
+          },
+          {
+            "ap": 0.9801192851201805,
+            "roc_auc": 0.9993341070227565,
+            "Italy": {
+              "ap": 0.992472222443906,
+              "roc_auc": 0.9704861111111112
+            },
+            "mean_abs_logit_change": 1.5811344354240302
+          }
+        ],
+        "marginal/state_and_zip": [
+          {
+            "ap": 0.04999001339362966,
+            "roc_auc": 0.8482634179761841,
+            "Italy": {
+              "ap": 0.9365335501366593,
+              "roc_auc": 0.7816840277777779
+            },
+            "mean_abs_logit_change": 4.449060259697098
+          },
+          {
+            "ap": 0.11039244315844925,
+            "roc_auc": 0.8457307660480554,
+            "Italy": {
+              "ap": 0.9410150686624565,
+              "roc_auc": 0.7947048611111113
+            },
+            "mean_abs_logit_change": 4.426687845032299
+          },
+          {
+            "ap": 0.0066911101150414175,
+            "roc_auc": 0.8223739990916251,
+            "Italy": {
+              "ap": 0.9335348196391714,
+              "roc_auc": 0.7782118055555558
+            },
+            "mean_abs_logit_change": 4.921645572447147
+          }
+        ],
+        "within_geography/state_and_zip": [
+          {
+            "ap": 0.9116058538056319,
+            "roc_auc": 0.997802310234317,
+            "Italy": {
+              "ap": 0.9925197821711851,
+              "roc_auc": 0.9722222222222222
+            },
+            "mean_abs_logit_change": 3.0144108442073865
+          },
+          {
+            "ap": 0.8540601224337108,
+            "roc_auc": 0.9963303747131533,
+            "Italy": {
+              "ap": 0.9925197821711851,
+              "roc_auc": 0.9722222222222222
+            },
+            "mean_abs_logit_change": 2.92255222980377
+          },
+          {
+            "ap": 0.909651409536686,
+            "roc_auc": 0.9972624843995088,
+            "Italy": {
+              "ap": 0.9925197821711851,
+              "roc_auc": 0.9722222222222222
+            },
+            "mean_abs_logit_change": 3.0642663886772135
+          }
+        ],
+        "marginal/geography_and_channel": [
+          {
+            "ap": 0.1284596084525735,
+            "roc_auc": 0.8723479692194945,
+            "Italy": {
+              "ap": 0.9161479512620461,
+              "roc_auc": 0.7378472222222224
+            },
+            "mean_abs_logit_change": 4.391267422808765
+          },
+          {
+            "ap": 0.17555474292159579,
+            "roc_auc": 0.8707801204539801,
+            "Italy": {
+              "ap": 0.9340084753088034,
+              "roc_auc": 0.7803819444444446
+            },
+            "mean_abs_logit_change": 4.375591407043493
+          },
+          {
+            "ap": 0.02837467727974112,
+            "roc_auc": 0.8421810443956875,
+            "Italy": {
+              "ap": 0.9155470197479929,
+              "roc_auc": 0.7456597222222223
+            },
+            "mean_abs_logit_change": 4.8051071384940585
+          }
+        ],
+        "within_geography/geography_and_channel": [
+          {
+            "ap": 0.9121449907343695,
+            "roc_auc": 0.9981232694111714,
+            "Italy": {
+              "ap": 0.9923390337777053,
+              "roc_auc": 0.9717881944444445
+            },
+            "mean_abs_logit_change": 3.024900429262139
+          },
+          {
+            "ap": 0.9475950890614324,
+            "roc_auc": 0.9982274098379389,
+            "Italy": {
+              "ap": 0.9920021842274376,
+              "roc_auc": 0.9704861111111113
+            },
+            "mean_abs_logit_change": 2.8974146002801344
+          },
+          {
+            "ap": 0.8408117625709192,
+            "roc_auc": 0.9975029491180364,
+            "Italy": {
+              "ap": 0.9923737547633651,
+              "roc_auc": 0.9717881944444445
+            },
+            "mean_abs_logit_change": 3.069674841823402
+          }
+        ],
+        "marginal/customer_and_card": [
+          {
+            "ap": 0.8838430811527774,
+            "roc_auc": 0.9981615554936899,
+            "Italy": {
+              "ap": 0.9899710736869228,
+              "roc_auc": 0.9600694444444445
+            },
+            "mean_abs_logit_change": 2.63481110806499
+          },
+          {
+            "ap": 0.9869939803425172,
+            "roc_auc": 0.9996858225615717,
+            "Italy": {
+              "ap": 0.9900422682126608,
+              "roc_auc": 0.9635416666666667
+            },
+            "mean_abs_logit_change": 2.3247556250915067
+          },
+          {
+            "ap": 0.9508005571020927,
+            "roc_auc": 0.9991551364549972,
+            "Italy": {
+              "ap": 0.9907475041086563,
+              "roc_auc": 0.9648437500000001
+            },
+            "mean_abs_logit_change": 2.6808192330279117
+          }
+        ],
+        "within_geography/customer_and_card": [
+          {
+            "ap": 0.9418708136039876,
+            "roc_auc": 0.9991763166578967,
+            "Italy": {
+              "ap": 0.9921489737264887,
+              "roc_auc": 0.9704861111111112
+            },
+            "mean_abs_logit_change": 2.5457351421719356
+          },
+          {
+            "ap": 0.9708099438698936,
+            "roc_auc": 0.9996327350386618,
+            "Italy": {
+              "ap": 0.9913289742697157,
+              "roc_auc": 0.9683159722222222
+            },
+            "mean_abs_logit_change": 2.4791821454006993
+          },
+          {
+            "ap": 0.9550122960552472,
+            "roc_auc": 0.9993674746604492,
+            "Italy": {
+              "ap": 0.9923186565481776,
+              "roc_auc": 0.9717881944444445
+            },
+            "mean_abs_logit_change": 2.604207282936681
+          }
+        ],
+        "marginal/calendar": [
+          {
+            "ap": 0.9174217573595868,
+            "roc_auc": 0.9988944668891669,
+            "Italy": {
+              "ap": 0.992499820321073,
+              "roc_auc": 0.9696180555555556
+            },
+            "mean_abs_logit_change": 1.5709205140138296
+          },
+          {
+            "ap": 0.9688810280340863,
+            "roc_auc": 0.999244372994578,
+            "Italy": {
+              "ap": 0.9927046022701029,
+              "roc_auc": 0.9717881944444444
+            },
+            "mean_abs_logit_change": 1.5358790906333004
+          },
+          {
+            "ap": 0.9339468894611079,
+            "roc_auc": 0.9982934450977436,
+            "Italy": {
+              "ap": 0.9876402121769216,
+              "roc_auc": 0.9496527777777779
+            },
+            "mean_abs_logit_change": 1.6973938545258462
+          }
+        ],
+        "within_geography/calendar": [
+          {
+            "ap": 0.9583885745040087,
+            "roc_auc": 0.9996359023086387,
+            "Italy": {
+              "ap": 0.9909586875117509,
+              "roc_auc": 0.9665798611111113
+            },
+            "mean_abs_logit_change": 1.6789645709423493
+          },
+          {
+            "ap": 0.9287324404636086,
+            "roc_auc": 0.9994891176038648,
+            "Italy": {
+              "ap": 0.9933454014390486,
+              "roc_auc": 0.9756944444444445
+            },
+            "mean_abs_logit_change": 1.5735696163572068
+          },
+          {
+            "ap": 0.9694478448690582,
+            "roc_auc": 0.9995923722488742,
+            "Italy": {
+              "ap": 0.9930276873753096,
+              "roc_auc": 0.9739583333333334
+            },
+            "mean_abs_logit_change": 1.553699872855542
+          }
+        ],
+        "marginal/merchant_profile": [
+          {
+            "ap": 0.15264793250869535,
+            "roc_auc": 0.8771549700090984,
+            "Italy": {
+              "ap": 0.9161439392492358,
+              "roc_auc": 0.7348090277777779
+            },
+            "mean_abs_logit_change": 5.114162411068571
+          },
+          {
+            "ap": 0.24216531876005784,
+            "roc_auc": 0.8658784959896652,
+            "Italy": {
+              "ap": 0.8989438920903157,
+              "roc_auc": 0.7157118055555558
+            },
+            "mean_abs_logit_change": 5.2252573555135156
+          },
+          {
+            "ap": 0.25556849323756364,
+            "roc_auc": 0.8737329579709672,
+            "Italy": {
+              "ap": 0.8887728414115481,
+              "roc_auc": 0.6944444444444445
+            },
+            "mean_abs_logit_change": 5.405229953824544
+          }
+        ],
+        "within_geography/merchant_profile": [
+          {
+            "ap": 0.8535479899948514,
+            "roc_auc": 0.993019129222229,
+            "Italy": {
+              "ap": 0.9886237582418648,
+              "roc_auc": 0.9600694444444445
+            },
+            "mean_abs_logit_change": 5.0450055391581365
+          },
+          {
+            "ap": 0.9508086929384758,
+            "roc_auc": 0.995297333153052,
+            "Italy": {
+              "ap": 0.9864459806181543,
+              "roc_auc": 0.959201388888889
+            },
+            "mean_abs_logit_change": 5.026846711685056
+          },
+          {
+            "ap": 0.8939775054969303,
+            "roc_auc": 0.9950930734381872,
+            "Italy": {
+              "ap": 0.9921654139375466,
+              "roc_auc": 0.970486111111111
+            },
+            "mean_abs_logit_change": 4.932756779985993
+          }
+        ],
+        "remove_history/customer": [
+          {
+            "ap": 0.4415481226601955,
+            "roc_auc": 0.978744375676497,
+            "Italy": {
+              "ap": 0.9514733547376042,
+              "roc_auc": 0.8172743055555558
+            },
+            "mean_abs_logit_change": 6.576069239044594
+          }
+        ],
+        "remove_history/merchant": [
+          {
+            "ap": 0.47451685300236435,
+            "roc_auc": 0.9916016764802299,
+            "Italy": {
+              "ap": 0.9940489972673019,
+              "roc_auc": 0.9765625000000001
+            },
+            "mean_abs_logit_change": 5.013759410063061
+          }
+        ],
+        "remove_history/both": [
+          {
+            "ap": 0.19705957870593535,
+            "roc_auc": 0.9199671627565684,
+            "Italy": {
+              "ap": 0.9330452063628133,
+              "roc_auc": 0.7703993055555557
+            },
+            "mean_abs_logit_change": 10.83305223893116
+          }
+        ],
+        "shuffle_history/both": [
+          {
+            "ap": 0.9538351070722036,
+            "roc_auc": 0.9995612237701565,
+            "Italy": {
+              "ap": 0.990284003724827,
+              "roc_auc": 0.9683159722222222
+            },
+            "mean_abs_logit_change": 0.992894062485505
+          },
+          {
+            "ap": 0.9686607414178812,
+            "roc_auc": 0.999410044395843,
+            "Italy": {
+              "ap": 0.9936571385234017,
+              "roc_auc": 0.9765625
+            },
+            "mean_abs_logit_change": 1.0327744795381264
+          },
+          {
+            "ap": 0.9489703477506519,
+            "roc_auc": 0.9993110999775185,
+            "Italy": {
+              "ap": 0.9934767867309026,
+              "roc_auc": 0.978732638888889
+            },
+            "mean_abs_logit_change": 1.0593313036131327
+          }
+        ]
+      },
+      "input_attribution": {
+        "customer/target_grad": {
+          "fraud": {
+            "amount": 0.5010482927865835,
+            "merchant_hash": 0.39430907373630253,
+            "industry": 0.3872616691737793,
+            "mcc": 0.43795164302938755,
+            "hour": 0.20182501438902462,
+            "weekday": 0.19166906670938544,
+            "month": 0.11487777897278315,
+            "card_index": 0.2890654610385937,
+            "channel": 0.5992851536734237,
+            "zip3": 1.5631505786264905,
+            "state": 0.8504210509549883,
+            "customer_id": 0.9716304702213266
+          },
+          "legitimate": {
+            "amount": 0.6008420274635271,
+            "merchant_hash": 0.8698945710258302,
+            "industry": 0.5452723026250441,
+            "mcc": 0.6112761914833802,
+            "hour": 0.6507266067338427,
+            "weekday": 0.28406013567378374,
+            "month": 0.1720991744560259,
+            "card_index": 0.3311065065740498,
+            "channel": 0.6160197819516106,
+            "zip3": 0.8235227220030839,
+            "state": 0.8720814517491978,
+            "customer_id": 0.6944555862789448
+          }
+        },
+        "customer/history_grad": {
+          "fraud": {
+            "amount": 0.442899968391196,
+            "merchant_hash": 0.7457098321930427,
+            "industry": 0.6799832965674469,
+            "mcc": 0.7671829254836672,
+            "hour": 0.5335936647107844,
+            "weekday": 0.31276780116302627,
+            "month": 0.21269780758164467,
+            "card_index": 0.4579329386756101,
+            "channel": 1.1666843113059804,
+            "zip3": 0.6855686991951897,
+            "state": 0.7617429204758838,
+            "customer_id": 0.748766672605071
+          },
+          "legitimate": {
+            "amount": 0.8398811455937044,
+            "merchant_hash": 1.5066688935332255,
+            "industry": 1.114203569607603,
+            "mcc": 1.247951972380201,
+            "hour": 0.8699413989055073,
+            "weekday": 0.6646018663789095,
+            "month": 0.3879897398842439,
+            "card_index": 0.8642435750041957,
+            "channel": 1.9540802343213903,
+            "zip3": 1.456106358336723,
+            "state": 1.1104600432422225,
+            "customer_id": 1.625950676167743
+          }
+        },
+        "merchant/target_grad": {
+          "fraud": {
+            "amount": 0.08267669573869882,
+            "merchant_hash": 0.13290058531318497,
+            "industry": 0.09276623949705981,
+            "mcc": 0.15988084497890606,
+            "hour": 0.09277904138868807,
+            "weekday": 0.04698740405160639,
+            "month": 0.037268652660162854,
+            "card_index": 0.05921038806502078,
+            "channel": 0.09743023741682048,
+            "zip3": 0.16643756834039758,
+            "state": 0.21028373415011306,
+            "customer_id": 0.1136733089899465
+          },
+          "legitimate": {
+            "amount": 0.12076874679229149,
+            "merchant_hash": 0.17501960818121454,
+            "industry": 0.14782627186204314,
+            "mcc": 0.22789190750053004,
+            "hour": 0.28781824265396405,
+            "weekday": 0.08526867600962497,
+            "month": 0.056458920336089145,
+            "card_index": 0.07981069653756129,
+            "channel": 0.20032471799353335,
+            "zip3": 0.15043584704499416,
+            "state": 0.11794641414272933,
+            "customer_id": 0.19804670550084824
+          }
+        },
+        "merchant/history_grad": {
+          "fraud": {
+            "amount": 0.18303529474480768,
+            "merchant_hash": 0.2905106341600187,
+            "industry": 0.32667747978035566,
+            "mcc": 0.3742547750639865,
+            "hour": 0.29096686676608646,
+            "weekday": 0.13575101419763208,
+            "month": 0.10538976911585135,
+            "card_index": 0.149649102915004,
+            "channel": 0.2874957835709465,
+            "zip3": 0.2709170180348162,
+            "state": 0.28181417217082455,
+            "customer_id": 0.3639802712280091
+          },
+          "legitimate": {
+            "amount": 0.3336204515171306,
+            "merchant_hash": 0.5583085006316593,
+            "industry": 0.44510680842565903,
+            "mcc": 0.6186728153977364,
+            "hour": 0.4949176301601804,
+            "weekday": 0.2595180034188608,
+            "month": 0.223037141213144,
+            "card_index": 0.33702653230546586,
+            "channel": 0.5285354909136464,
+            "zip3": 0.4065613824600144,
+            "state": 0.4102048349316042,
+            "customer_id": 0.6189162276461984
+          }
+        }
+      },
+      "input_gate_projection": {
+        "reset": {
+          "amount": 0.2975923277728753,
+          "merchant_hash": 0.39585224147183995,
+          "industry": 0.4185305130925539,
+          "mcc": 0.5660161148750811,
+          "hour": 0.7796860046441316,
+          "weekday": 0.25188564097466,
+          "month": 0.24336045263465075,
+          "card_index": 0.25634264793156664,
+          "channel": 0.13218815757335078,
+          "zip3": 0.35107049960834413,
+          "state": 0.31363068975059555,
+          "customer_id": 0.4142318852083982
+        },
+        "update": {
+          "amount": 0.19140364645594643,
+          "merchant_hash": 0.4127852020651188,
+          "industry": 0.5115146480593695,
+          "mcc": 0.797689298885804,
+          "hour": 0.35773105313203674,
+          "weekday": 0.22704186846002553,
+          "month": 0.17602234079634263,
+          "card_index": 0.19479030960618296,
+          "channel": 0.19265409417364301,
+          "zip3": 0.3590252574713734,
+          "state": 0.30677931722959223,
+          "customer_id": 0.4068310508318515
+        },
+        "new": {
+          "amount": 0.11414194361471304,
+          "merchant_hash": 0.3193314757133817,
+          "industry": 0.32284394479039913,
+          "mcc": 0.392552900384488,
+          "hour": 0.4055263647539297,
+          "weekday": 0.2968818523225432,
+          "month": 0.23181859964955678,
+          "card_index": 0.17826284926575686,
+          "channel": 0.1186597930011377,
+          "zip3": 0.2987607755149871,
+          "state": 0.2723040320580918,
+          "customer_id": 0.3594392501417232
+        }
+      }
+    }
+  }
+}

@@ -33,7 +33,14 @@ Test: every transaction from 2018-10-12 to Feb 2020, **2,442,795 rows, 2,724 fra
 
 Caveats: the 3 transformer seeds share one pretrained checkpoint (fine-tuning noise only). The rule "merchant state = Italy" alone scores 0.764 AP on this test (2,573 of the 2,724 frauds), so the dataset rewards a simulator artefact. On unseen customers (grouped-by-user split) the GRU drops to 0.753 AP. TabFormer is synthetic, and its fraud comes in bursts on the same card, which favours sequence models. See [approach 10](approaches/10_evaluation_and_leakage/README.md).
 
+Latest input analysis: [fraud variable audit](meetings/03_2026-11-19_to_2026-12-03/reports/fraud-variables/README.md), with its [exact metrics](meetings/03_2026-11-19_to_2026-12-03/reports/fraud-variables/metrics.json) and [reproduction script](scripts/r4_fraud_variables.py). Its frozen-checkpoint perturbations are diagnostic on a weighted sample; full-test scores use the archived predictions.
+
 Every experiment is indexed in [EXPERIMENTS.md](EXPERIMENTS.md); every score with its script is in [RESULTS.md](RESULTS.md).
+
+## Presentations
+
+- [SIA project presentation (Dec 3)](SIA_presentation.pdf)
+- [Results-focused presentation (Dec 3)](meetings/03_2026-11-19_to_2026-12-03/reports/presentation_2026-12-03/report_2026-12-03.pdf)
 
 ## Reproduce
 

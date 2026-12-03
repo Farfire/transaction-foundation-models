@@ -405,3 +405,11 @@ Meeting folders: [meetings/](meetings/README.md). The French reports presented a
 - [RAPPORT-REUNION3](meetings/03_2026-11-19_to_2026-12-03/reports/RAPPORT-REUNION3.md)
 
 The weekly reports also map every Colab score to its Drive folder.
+
+# Dec 2, 2026: Frozen-checkpoint fraud variable audit
+
+| Work | Data and protocol | Score | Script | Result |
+|---|---|---|---|---|
+| Geography, merchant fields and sequence context | IBM TabFormer fixed 2,442,795-row test, 2,724 frauds; archived scores and a weighted 311-target perturbation sample; no training | Raw Italy rule AP 0.764089, encoded `XX` and ZIP `000` each 0.008302. Outside Italy (151 frauds), transformer 0.714160–0.799095, 40k GRU 0.454789–0.464590, selected CatBoost 0.000487. Both histories removed, weighted sample AP 0.991435 → 0.875549 (transformer), 0.974295 → 0.386673 (GRU). | [r4_fraud_variables.py](scripts/r4_fraud_variables.py) | [Fraud variable audit](meetings/03_2026-11-19_to_2026-12-03/reports/fraud-variables/README.md) · [Aggregate metrics](meetings/03_2026-11-19_to_2026-12-03/reports/fraud-variables/metrics.json) |
+
+Caveat on the Nov 25 CatBoost rebuild row above. The selected `recent` CatBoost fit uses the 1,374,357 rows in `val_early` (583 frauds) and refits with all 2,435,982 rows across the two validation segments (2,109 frauds). Only the separate `old_recent` configuration concatenates the old 1M sample. The archived results and their measured scores are unchanged. [Fit and refit code](scripts/r3_catboost.py)

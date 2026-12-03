@@ -27,6 +27,7 @@ Status values: **tested** (done, conclusion reached), **not tested** (planned, n
 | Per-field surprise features from the causal model | new folder | prediction error on each of the 12 fields |
 | Autoencoder anomaly score | new folder | reconstruction error of the current transaction |
 | Expanding-window walk-forward over 2004, 2007, 2010, 2013, 2016 | 10 | train on all labels before each test year |
+| End-to-end fine-tuning of the strongest Gemma-style transformer (`gemma_local` initially) | new folder | matched recent protocol: 20k pre-training steps, 5% old rows, Colab L4; compare with causal baseline 0.948 ± 0.002 AP (3 seeds); optional unseen-customer evaluation; not tested yet |
 
 ## How to find things
 
@@ -34,3 +35,8 @@ Status values: **tested** (done, conclusion reached), **not tested** (planned, n
 - Work by supervisor-meeting period, with weekly agent reports: [meetings/](meetings/README.md).
 - Reports and presentations live in each period's `reports/` folder (latest: [meetings/03_.../reports/presentation_2026-12-03](meetings/03_2026-11-19_to_2026-12-03/reports/presentation_2026-12-03/README.md), the Dec 3 deck).
 - Script prefixes map to periods: `nvidia_*` / `fraud_*` = Nov 18, `pragmatiq-benchmark/` = Nov 19, `r3_*` = Nov 20–26, `r4_*` = Nov 26–28.
+
+## Dec 2 audit of approaches 03, 06, 09 and 10
+
+- [Fraud variable audit](meetings/03_2026-11-19_to_2026-12-03/reports/fraud-variables/README.md) · [Week 2026-W49 notes](meetings/03_2026-11-19_to_2026-12-03/week_2026-W49_nov30-dec03.md) · [Aggregate metrics](meetings/03_2026-11-19_to_2026-12-03/reports/fraud-variables/metrics.json).
+- The headline model remains the causal transformer (0.948 AP across three fine-tuning seeds). On the fixed test, its AP outside raw Italy is 0.714–0.799, against 0.455–0.465 for the 40k-step GRU and 0.000487 for the selected CatBoost. No new model trained or selected.

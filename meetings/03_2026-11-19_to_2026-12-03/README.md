@@ -59,3 +59,4 @@ Later: PaySim / PersonaLedger / NeMo Data Designer; downstream tasks (churn, seg
 ## Other documents
 
 - [reports/presentation_2026-12-03/](reports/presentation_2026-12-03/README.md): Beamer deck for the CentraleSupélec presentation of Dec 3 (`report_2026-12-03.pdf` and its LaTeX source), built on Dec 2.
+- [reports/fraud-variables/](reports/fraud-variables/README.md): frozen-checkpoint analysis of the input signals in the transformer, GRU and CatBoost models, using the fixed chronological test and a weighted perturbation sample.

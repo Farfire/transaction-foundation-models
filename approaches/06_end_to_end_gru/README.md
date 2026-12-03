@@ -26,3 +26,7 @@ End-to-end fine-tuning took the 2.44M AP from 0.46 to **0.889** (3-seed mean). L
 
 ## Scripts
 [`r3_colab_export.py`](../../scripts/r3_colab_export.py) (builds `data/colab/ibm_events.npz`), [`r3_colab_train.py`](../../scripts/r3_colab_train.py) (pretraining, fine-tuning, probes; resumable), [`r3_probe.py`](../../scripts/r3_probe.py), [`r3_ensemble.py`](../../scripts/r3_ensemble.py), [`r3_overnight_figs.py`](../../scripts/r3_overnight_figs.py). Report: [`results/r3/OVERNIGHT-RECAP.md`](../../results/r3/OVERNIGHT-RECAP.md), figures in `results/r3/overnight/figs/`.
+
+## Dec 2 input audit
+
+On the weighted perturbation sample, removing both histories drops the 40k-step seed 42 model from 0.974295 to 0.386673 AP. Joint current state and ZIP3 replacement gives 0.117641. The three 40k-step seeds score 0.454789–0.464590 AP outside raw Italy on the fixed test. [Fraud variable audit](../../meetings/03_2026-11-19_to_2026-12-03/reports/fraud-variables/README.md)

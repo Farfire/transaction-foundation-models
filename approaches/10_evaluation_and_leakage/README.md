@@ -28,3 +28,7 @@ How much the score depends on the split, whether anything leaks, and why some ye
 
 ## Scripts
 [`r4_leak_audit.py`](../../scripts/r4_leak_audit.py) → [`results/r4/leak_audit.json`](../../results/r4/leak_audit.json), [`r4_why_years.py`](../../scripts/r4_why_years.py), [`r3_catboost_hypotheses.py`](../../scripts/r3_catboost_hypotheses.py) (random-split check), splits in [`r3_colab_train.py`](../../scripts/r3_colab_train.py) `--split group:K:F | rolling:T`.
+
+## Dec 2 input audit
+
+NVIDIA tokenization maps raw Italy to the common `XX` state category. On the fixed test, raw Italy gives 0.764089 AP, while `XX` and ZIP `000` each give 0.008302. At the original alert budget, transformer seed 42 detects 84.2% of frauds without an earlier same-card fraud in the previous 24h and 83.8% with one. [Fraud variable audit](../../meetings/03_2026-11-19_to_2026-12-03/reports/fraud-variables/README.md)

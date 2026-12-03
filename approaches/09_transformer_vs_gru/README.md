@@ -23,3 +23,7 @@ The causal transformer beats the same-size GRU by **+0.09 AP** and causal beats 
 
 ## Scripts
 [`r3_fm.py`](../../scripts/r3_fm.py) (variants `causal`, `mlm_field`), wrapped by [`r3_colab_train.py`](../../scripts/r3_colab_train.py) `--plans ...:causal`. Results: [`results/r4/summary.json`](../../results/r4/summary.json), [`results/r4/OVERNIGHT-RECAP.md`](../../results/r4/OVERNIGHT-RECAP.md).
+
+## Dec 2 input audit
+
+Current ZIP3, merchant category and merchant identity show the largest marginal current-field effects. Removing both histories reduces sample AP from 0.991435 to 0.875549. The three seeds score 0.714160–0.799095 AP outside raw Italy on the fixed test. [Fraud variable audit](../../meetings/03_2026-11-19_to_2026-12-03/reports/fraud-variables/README.md)

@@ -1,0 +1,5 @@
+/data/
+/results/
+/out/
+/checkpoints/finetuned/
+/.venv/

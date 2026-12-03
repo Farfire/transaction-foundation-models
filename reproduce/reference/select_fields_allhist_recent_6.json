@@ -1,0 +1,42 @@
+{
+  "variant": "fields_allhist",
+  "train_on": "recent",
+  "params": {
+    "depth": 6,
+    "learning_rate": 0.08,
+    "l2_leaf_reg": 3
+  },
+  "best_iteration": 17,
+  "fit_rows": 1374357,
+  "fit_frauds": 583,
+  "val_late": {
+    "ap": 0.989294315877364,
+    "roc_auc": 0.9999867615420676,
+    "alert_budget": 1061,
+    "fraud_caught": 1050,
+    "fraud_total": 1526
+  },
+  "importance_top20": {
+    "hour": 14.7,
+    "user_error_all": 7.19,
+    "card_online_all": 6.65,
+    "card_newm_all": 6.34,
+    "state": 5.89,
+    "card_newc_all": 5.59,
+    "mcc": 5.57,
+    "merch_error_all": 5.3,
+    "card_prev_state": 4.72,
+    "card_newm_7d": 3.31,
+    "merch_error_24h": 3.0,
+    "merchant_n24h": 2.86,
+    "card_past": 2.82,
+    "merchant_amt30": 2.16,
+    "user_newc_7d": 2.02,
+    "card_error_all": 1.83,
+    "user_newc_all": 1.74,
+    "amount": 1.72,
+    "user_newm_7d": 1.66,
+    "weekday": 1.64
+  },
+  "seconds": 190.5
+}

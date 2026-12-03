@@ -45,3 +45,5 @@
 ## 2026-12-03 18:15 CET · Pull request #5
 
 - Opened [PR #5](https://github.com/Farfire/transaction-foundation-models/pull/5) from `Farfire/sia-publish-2026-12-03` to `main`; left open for review.
+
+- **2026-12-03 19:02**: Published the [benchmark reproduction package](../../reproduce/README.md) with the IBM dataset fingerprint, preprocessing and training code, and checkpoint evaluation. Verified exact token IDs on 128 input rows, both test cohort digests, and sampled logits from all six final models against the archived outputs. Full GPU runs were not repeated.

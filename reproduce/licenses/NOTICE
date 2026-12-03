@@ -1,0 +1,12 @@
+This repository is licensed under the MIT License (see LICENSE), except for the
+parts listed below.
+
+scripts/nvidia_port.py contains token constants and field rules adapted from the
+NVIDIA AI Blueprint "transaction-foundation-model"
+(https://github.com/NVIDIA-AI-Blueprints/transaction-foundation-model,
+commit 04ffa4d3f216b2b6d21bc875ef3c815cbf6b3547),
+Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES.
+That file is licensed under the Apache License, Version 2.0 (see LICENSE-NVIDIA).
+
+No NVIDIA model weights, IBM TabFormer data or third-party source trees are
+included; scripts/download.sh and the README explain how to fetch them.

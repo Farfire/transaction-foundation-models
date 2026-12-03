@@ -33,3 +33,7 @@ The label-shuffle control and the brute-force feature check pass. **Artefact:** 
 
 ## Scripts
 [`r3_trees.py`](../../scripts/r3_trees.py) (stages A–H), [`r3_catboost.py`](../../scripts/r3_catboost.py), `r3_cat_*.py`, [`r3_catboost_hypotheses.py`](../../scripts/r3_catboost_hypotheses.py), [`r3_hist_features.py`](../../scripts/r3_hist_features.py), queues `r3_queue_trees*.sh`. Results: `results/r3/trees/`, `results/r3/catboost/`, `results/r3/trees_rank_blend.json`, `results/r3/catboost_hypotheses.json`.
+
+## Dec 2 input audit
+
+The selected model catches zero of the 151 non-Italy frauds at the 2,442-alert test budget (AP 0.000487 outside Italy). The archived validation fit drops AP from 0.984960 to 0.558038 without the six-field current-transaction group. [Fraud variable audit](../../meetings/03_2026-11-19_to_2026-12-03/reports/fraud-variables/README.md)

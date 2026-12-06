@@ -37,3 +37,89 @@
 - Weighted perturbation AP (transformer seed 42 / 40k-step GRU seed 42): unchanged 0.991435 / 0.974295, replace current ZIP3 0.141184 / 0.709654, replace current state and ZIP3 jointly 0.106352 / 0.117641, remove customer history 0.898879 / 0.611907, remove both histories 0.875549 / 0.386673, shuffle both histories 0.986976 / 0.982866. For the 14k-step GRU seed 1, unchanged 0.952852, joint state and ZIP3 replacement 0.055691, remove both histories 0.197060, shuffle histories 0.957155. These sampled AP values are diagnostic. Full performance comes from the archived scores.
 - PCA: PC1 explains 6.569% of the class-balanced sample variance and gives the largest class-mean gap. State and ZIP3 contribute 39.365% and 37.922% of its squared loadings. Archived CatBoost validation AP falls from 0.984960 to 0.558038 after refitting without hour, MCC, state, ZIP3, channel and errors. The evidence supports a shared location proxy plus merchant and history signals. No real-data or field-removal retraining result was produced.
 - Drive sources (under `My Drive/sia_colab/`): transformer `out4a/tf`, `out4b/tc_s1`, `out4b/tc_s2` with `ft_ft2_pre_tcausal.pt` and `scores_ft2_pre_tcausal_test.npy`; 40k GRU `out/recent`, `out/recent_r512_o05_s1`, `out/recent_r512_o05_s2` with `ft_ft2_pre_h512r.pt` and `scores_ft2_pre_h512r_test.npy`; 14k GRU `out/recent_c512_o05_s{1,2,3}` with `ft_ft2_pre_h512.pt` and `scores_ft2_pre_h512_test.npy`. Existing CatBoost `results/r3/catboost/final_{best_on_validation,best_fields_reference}.npz`, `trial_fields_allhist_recent_6_lr0.1_100it.json`, `audit_abl_*.json`. No new Colab output.
+
+---
+
+## Local notes from the Mac checkout (written Nov 30 to Dec 4, added Dec 5)
+
+These entries were kept in an untracked local copy of this report while `main` was behind. Private connection values were removed. The local Dec 2 fraud-variable entry is omitted because the section above already covers it. Statements below such as "no commits on `main` yet" describe the time they were written.
+
+## Mon Nov 30
+
+### Planned experiment added to [EXPERIMENTS.md](../../EXPERIMENTS.md) (Orca item #27)
+- Recorded in `EXPERIMENTS.md` under "Ideas pending (not tested)" (uncommitted working-tree edit on `main`):
+  - **Idea:** end-to-end fine-tuning of the strongest Gemma-style transformer variant (`gemma_local` initially) in a new approach folder.
+  - **Planned protocol:** matched recent protocol — 20k pre-training steps, 5% old rows, Colab L4; compare directly against the causal transformer baseline (**AP 0.948 ± 0.002** across 3 seeds on the 2.44M chronological test, without tuning on the test set); optional unseen-customer / grouped-by-user generalization evaluation.
+  - **Status:** **planned / not tested yet** (no training runs, scripts, or scores recorded).
+
+## Tue Dec 1
+
+### HubIA DGX access investigation (Orca item #36)
+- Investigated CentraleSupélec HubIA DGX cluster access for the SIA project account from official documentation (`https://hubia_dgx.pages.centralesupelec.fr`), tracked under worker `dispatch:ctx_70e1cbc8f31d` and worktree `dgx-setup` (branch `Farfire/dgx-setup` at `e01e2bb`, clean working tree).
+- **Documented cluster details:** SSH-key-only login (`ssh hubia-dgx`); Slurm A100 partitions `interactive10`, `prod10`, `prod40`, `prod80` (24h max walltime).
+- **Status:** **incomplete / blocked off-campus** — host is unreachable off-campus; requires CentraleSupélec Saclay eduroam or VPN connection and SSH key confirmation before live login and job-submission testing.
+
+## Wed Dec 2
+
+### HubIA DGX access decision (Orca item #36)
+- Fabian chose **"Close it now"** for HubIA DGX access; the `dgx-setup` worktree (branch `Farfire/dgx-setup`) was removed and Orca item #36 was closed (`Done`).
+- The documentation gathered on Dec 1 stands. Live SSH login and Slurm job-submission testing remain **untested**; testing later still requires CentraleSupélec Saclay eduroam or VPN and SSH key confirmation.
+
+## Commits
+- No commits on `main` yet in `2026-W49` (HEAD remains `e01e2bb`; `EXPERIMENTS.md` has the uncommitted Nov 30 edit above).
+
+## Open items for meeting 4 (Thu Dec 3)
+- Orca item #36 (HubIA DGX access) is closed (`Done`); live SSH login and Slurm job-submission testing remain untested and require Saclay eduroam or VPN plus SSH key confirmation if tested later.
+- Ideas pending (not tested yet; see [EXPERIMENTS.md](../../EXPERIMENTS.md)): end-to-end fine-tuning of Gemma-style transformer (`gemma_local`, Orca item #27); 80k-step pretraining (transformer or GRU h256 L3); separate history and current-transaction embeddings fine-tuned end to end; per-field surprise features; autoencoder anomaly score; expanding-window walk-forward over 2004 / 2007 / 2010 / 2013 / 2016.
+- Check how much of the 0.948 causal transformer AP comes from the merchant-state artefact (Italy rule alone: 0.764) and from fraud bursts.
+- Still missing: the supervisor's CatBoost notebook; a real dataset with confirmed fraud labels; access for the third supervisor to the repo.
+
+## 2026-12-04 09:55 CET · VPN and DGX access check (Orca item #58)
+
+- Opened the FileSender transfer from the provided screenshot. It contains `Procedure VPN et connexion DGX _ Francais (2).pdf` and the VPN profile file; the transfer page requires a one-time email verification code before downloading. The tokenized link and VPN configuration were kept out of the repository and logs.
+- Triggered FileSender's verification email. Connected Gmail searches for recent verification messages and Outlook search for a FileSender message returned no matching email; the connected Gmail mailbox is the personal mailbox, while the transfer is addressed to the student's account. No code was obtained, files were not downloaded, and VPN/SSH/GPU checks could not proceed. Awaiting a code from an accessible mailbox or other authorized delivery route.
+- At 09:56 CET, Fabian supplied a Base64-encoded value. Its first component was tried as the verification code, but FileSender returned HTTP 400 `rest_bad_parameter`; the second component was not submitted. Asked Fabian which component is the code. Temporary transfer page and session files were removed after the failed check.
+
+## 2026-12-04 10:54 CET · VPN DNS and DGX route diagnostics
+
+- Read-only local checks while the VPN was connected: macOS selected the pushed DNS servers on `en0`, but `route -n get` sent both through the Wi-Fi gateway. Querying the pushed DNS server for the DGX A record timed out; the public resolver `1.1.1.1` returned an address.
+- `route -n get` for the DGX address also selected `en0`, not the VPN interface. TCP checks to port 22 on the DGX hostname and on its address both timed out. No SSH authentication was reached and no configuration was changed.
+- Conclusion: current DNS and DGX traffic are routed outside the VPN. The VPN session itself establishes successfully, but this profile/session does not route these destinations through the tunnel; VPN routing needs to be corrected by the school support team.
+
+## 2026-12-03 18:15 CET · SIA publication PR
+
+- Branch `Farfire/sia-publish-2026-12-03` records publication of root-level `SIA_presentation.pdf`, the fraud-variable audit, and updates to result/experiment indexes. PR [#5](https://github.com/Farfire/transaction-foundation-models/pull/5) was opened and left open for review (`cf93ab0`); no merge is recorded in the inspected refs.
+
+## 2026-12-03 19:02 CET · Reproduction package
+
+- Branch `Farfire/sia-reproducibility-2026-12-03` adds [`reproduce/README.md`](../../reproduce/README.md), a checksum-verified data/preprocessing/evaluation guide, run records, and checksums for two pretrained initializations and six fine-tuned checkpoints. Verification matched token IDs on 128 input rows, both test-cohort digests, and sampled logits from all six final models against archived outputs; full GPU runs were not repeated. Recorded by commit `9b95512`; this branch is present in the inspected refs, separate from local `main`.
+
+## 2026-12-04 13:38 CET · Orca worktree audit
+
+- GitHub main (`fe638cc`) already contains the commit checked out by both Orca worktrees (`e01e2bb`). Their local Git pointers reference the old repository path. Inspected both through the current Git metadata. The Glasscn checkout has an untracked `results/r3/dashboard/glass.html` prototype and browser artifacts. The project-status checkout in `mola` has only an ignored `.impeccable/hook.cache.json`.
+- The clean temporary reproducibility checkout is pushed at `9b95512` and has three commits outside GitHub main. It has no pull request. The older publication PR #5 was closed without merging. No checkout or branch was removed or merged during this audit.
+
+## 2026-12-04 21:05 CET · Evening review: Dec 2 presentation (missing from this local copy)
+
+- Fabian ordered a presentation of the approaches for a school audience, then 15 follow-ups. The current French deck is `report_2026-12-03.tex` / `.pdf` (21 slides as of the fourteenth follow-up); no new experiment. Merged by PRs [#2](https://github.com/Farfire/transaction-foundation-models/pull/2), [#3](https://github.com/Farfire/transaction-foundation-models/pull/3) and [#4](https://github.com/Farfire/transaction-foundation-models/pull/4). Every order and change is in the [GitHub `main` version of this report](https://github.com/Farfire/transaction-foundation-models/blob/fe638cc/meetings/03_2026-11-19_to_2026-12-03/week_2026-W49_nov30-dec03.md); the [deck folder](https://github.com/Farfire/transaction-foundation-models/tree/fe638cc/meetings/03_2026-11-19_to_2026-12-03/reports/presentation_2026-12-03) is also there.
+
+## 2026-12-04 21:05 CET · Evening review: SIA team repository publication (Dec 3)
+
+- After an SIA request to push the slides, [PR #1 of the private repo `adrie1999/TFM_CS_2026`](https://github.com/adrie1999/TFM_CS_2026/pull/1) was merged on Dec 3 at 19:06 CET (`9718d5a`): French presentation, December 3 status, reproduction guide, run records and six fine-tuned checkpoints with two pretrained initializations. Commit `455655a` (19:22 CET) moved the December 3 files under `status_2026-12-03/`. Orca items #47 (fraud-variable audit) and #50 (publication) are Done.
+- PR verification record: IBM archive checksum and both test-cohort digests matched; token IDs matched on 128 CSV rows; all eight checkpoints loaded strictly; largest absolute difference from the original CUDA logits 0.0047 on eight test histories per fine-tuned checkpoint. No full GPU run.
+- Caveat stated in the [published status](https://github.com/Farfire/transaction-foundation-models/blob/9b95512/status_2026-12-03/README.md): the 5% old-row fraction was retained after looking at test results, so the headline scores are not an untouched estimate.
+
+## 2026-12-04 21:05 CET · Evening review: correction to the Nov 25 CatBoost protocol
+
+- The selected CatBoost (`recent`, 2.44M AP 0.860) did **not** use the 1M old training sample. [`scripts/r3_catboost.py`](../../scripts/r3_catboost.py) fits `recent` on `val_early` only (1,374,357 rows, 583 frauds) and refits on the whole validation period only (2,435,982 rows, 2,109 frauds); only `old_recent` adds the 1M sample. Scores are unchanged. The audit recorded this caveat in [RESULTS.md on GitHub `main`](https://github.com/Farfire/transaction-foundation-models/blob/fe638cc/RESULTS.md). The "1M sample + ..." wording in [week 2026-W48](week_2026-W48.md) and in the twelfth deck follow-up on GitHub `main` is wrong.
+
+## 2026-12-04 21:05 CET · Evening review: Dec 4 DGX, backlog and branches
+
+- Before the 10:54 diagnostics: Tunnelblick had one `AUTH_FAILED` attempt, then connected; "Route all IPv4 traffic through the VPN" was unchecked (split tunnel); `ssh -v` stalled at `Connecting to ... port 22`, before authentication. A French support email was drafted in the project chat; no record that it was sent. DGX SSH and GPU access remain untested.
+- Orca items #58 (VPN / DGX access) and #27 (end-to-end Gemma-style transformer) were canceled with the reason "Removed from active task list at Fabian's request". The Gemma experiment was never run.
+- Branch review (about 19:46 CET): nothing was deleted. `Farfire/sia-reproducibility-2026-12-03` keeps three commits outside GitHub `main`; `Farfire/glasscn-dashboard` holds an untracked prototype.
+- Repository state at review time: local `main` is 27 commits behind `origin/main` (`fe638cc`), and this report is untracked locally while `origin/main` tracks a different version of the same file, so the two need a manual merge. GitHub reports `Farfire/transaction-foundation-models` as **public** (the Nov 28 order in week 2026-W48 said private). No record found here of whether meeting 4 took place; period 04 was not created.
+
+## 2026-12-06 10:56 · Repository cleanup
+
+- Local `main` was fast-forwarded to `origin/main` (`fe638cc`) and `Farfire/a100-rules` was merged (DGX A100 rule in `AGENTS.md`). The local W48/W49 reports and the Gemma-style idea row were kept and merged; private DGX values were removed from the local W49 notes. Worktrees `tfm-personal-repro`, `glasscn-dashboard` and `mola` were removed (the unfinished `glass.html` dashboard prototype was deleted at Fabian's request); branches `Farfire/sia-publish-2026-12-03` and `Farfire/sia-reproducibility-2026-12-03` were kept because they hold work outside `main`. No experiment was run.

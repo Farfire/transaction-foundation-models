@@ -27,6 +27,7 @@ Status values: **tested** (done, conclusion reached), **not tested** (planned, n
 | Per-field surprise features from the causal model | new folder | prediction error on each of the 12 fields |
 | Autoencoder anomaly score | new folder | reconstruction error of the current transaction |
 | Expanding-window walk-forward over 2004, 2007, 2010, 2013, 2016 | 10 | train on all labels before each test year |
+| End-to-end fine-tuning of the strongest Gemma-style transformer (`gemma_local` initially) | new folder | matched recent protocol: 20k pre-training steps, 5% old rows, Colab L4; compare with causal baseline 0.948 ± 0.002 AP (3 seeds); optional unseen-customer / grouped-by-user evaluation; not tested yet; Orca item #27 |
 
 ## How to find things
 

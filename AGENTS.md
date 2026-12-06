@@ -24,12 +24,15 @@ These rules apply to humans and AI assistants alike. `CLAUDE.md` points here.
 ## Protocol
 - **Choose models and hyperparameters on validation only.** The test sets are records: 100k (id digest `6f4c13c9765df4b3`) and 2.44M (`aaa9fb34a6a63301`). Never tune on them.
 - Splits must respect time: training data comes before validation, validation before test. Random splits leak the future (see approach 10).
-- **No training or dry runs on the Mac.** Train on a GPU (Google Colab); the Mac only prepares data, collects results and writes docs.
+- **No training or dry runs on the Mac.** Train on the HubIA DGX A100 (skill `hubia-dgx`); the Mac only prepares data, collects results and writes docs.
 
 ## Compute
 - Never run training (even tiny `--quick` dry runs) or heavy NumPy jobs on the full 24.4M events on the Mac (the M1 16 GB overheats). On the Mac, only read, edit and run short checks on small tensors. Smoke tests are the first minutes of the real Colab run.
 - Colab (Pro) is steered through Drive files (`sia_colab/run.sh` + `restart.flag` + `pre_restart.sh`); mounting Drive needs Fabian's click. Scripts find the synced Drive folder through `COLAB_DRIVE_DIR`.
 - Measured speeds: Colab T4 vs M1 Pro MPS on the GRU: training 1.5× (batch 64) to 2.9× (batch 256) faster, inference 1.6×; an L4 is about 6×. XGBoost is 1.7× slower on a T4 GPU and 8× slower on Colab CPU (2 vCPU). A100 untested. Scoring flat decoders on the 2.44M test takes ~2.5 h per small model and ~7 h for NVIDIA's on the M1.
+
+- **Always use the A100 for heavy work** that runs drastically faster there than on the M1 Pro: training transformers or GRUs, many epochs, pretraining, fine-tuning, full-test scoring, sweeps, multi-seed runs. Follow the `hubia-dgx` skill: it turns on the VPN by command (you always have access), runs Slurm jobs, backs results up, and says to email Fabian immediately with ❌ if access fails. Colab is only a fallback when Fabian approves it.
+- DGX folders for this project: HOME `~/sia_fraud/`, SCRATCH `~/scratch/sia_fraud/`; never touch `~/anomalydino/`. The SIA legacy `~/venv` at the HOME root is not portable: create `~/sia_fraud/venv` instead. SCRATCH is wiped at 4 am for the whole account after 4 days without Slurm jobs, so never leave results only there. Private connection values stay out of this public repo (see the skill).
 
 ## Local data (never committed)
 `data/` (raw IBM TabFormer CSV, embeddings, tokens, checkpoints), raw run outputs inside `results/` (`*.npz`, `*.npy`, `*.log`, `*.out`, checkpoints), `pragmatiq-benchmark/data/` and `vendor/` live only on Fabian's Mac. There is no backup of derived data (Fabian's decision): rebuild it with the commands in [README.md](README.md). `.venv` is rebuilt from `requirements.txt` (Python 3.12); the PRAGMATIQ scripts also need `vendor/pragmatiq` (see `pragmatiq-benchmark/README.md`).

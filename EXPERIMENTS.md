@@ -17,6 +17,7 @@ Status values: **tested** (done, conclusion reached), **not tested** (planned, n
 | 09 | Causal transformer vs GRU (end-to-end) | Nov 27–28 | **0.948 ± 0.002** (3 seeds) | tested; ideas pending | **kept: current best** | [09_transformer_vs_gru](approaches/09_transformer_vs_gru/README.md) |
 | 10 | Evaluation protocols and leakage audit | Nov 20, Nov 26–28 | grouped-by-user 0.753; audit OK; 24-month fine-tuning window beats 10 months | tested; ideas pending | chronological = headline | [10_evaluation_and_leakage](approaches/10_evaluation_and_leakage/README.md) |
 | 11 | PaySim as a second fraud benchmark | Nov 28 | 0.410 (no balance columns) | tested | dropped: simulator artefact, no customer history | [RESULTS.md](RESULTS.md) |
+| 12 | Fraud foundation-model transfer to Berka credit risk | Dec 7 | 0.571 aggregates-only; 0.403 mean with fraud-fine-tuned Transformer (25-fold CV) | tested | dropped for this transfer setup | [12_berka_foundation_transfer](approaches/12_berka_foundation_transfer/README.md) |
 
 ## Ideas pending (not tested)
 
@@ -28,6 +29,7 @@ Status values: **tested** (done, conclusion reached), **not tested** (planned, n
 | Autoencoder anomaly score | new folder | reconstruction error of the current transaction |
 | Expanding-window walk-forward over 2004, 2007, 2010, 2013, 2016 | 10 | train on all labels before each test year |
 | End-to-end fine-tuning of the strongest Gemma-style transformer (`gemma_local` initially) | new folder | matched recent protocol: 20k pre-training steps, 5% old rows, Colab L4; compare with causal baseline 0.948 ± 0.002 AP (3 seeds); optional unseen-customer / grouped-by-user evaluation; not tested yet; Orca item #27 |
+| Berka-specific foundation input adapter or fine-tuning | 12 | fraud-trained embeddings did not improve the completed-loan A/B probe with only amount-rank, weekday and month mapped; 31 positive loans limit any follow-up; not tested |
 
 ## How to find things
 
@@ -66,3 +68,11 @@ Status values: **tested** (done, conclusion reached), **not tested** (planned, n
 - Compared four methods on identical repeated 5×5 stratified folds, with scaling inside each inner 3-fold AP search: matched amount/calendar baseline AP 0.366 ± 0.123 (ROC-AUC 0.574); loan/history aggregates AP 0.571 ± 0.130 (0.801); frozen foundation embedding AP 0.317 ± 0.142 (0.614); aggregates plus embedding AP 0.421 ± 0.150 (0.721). Random-ranking AP is 0.132. Fold SD is not a confidence interval; the 25 folds overlap.
 - The run completed on the MacBook MPS device in 7.0 seconds.
 - Conclusion: this limited frozen-field probe does not show benefit from the foundation embedding. It uses only 3 of 12 Berka fields. A chronological 60/20/20 split has 3 B in the final segment and cannot support a stable test estimate. No fine-tuning was run. See [`scripts/r3_berka_foundation.py`](scripts/r3_berka_foundation.py), [`results/r3/berka/foundation_eval.json`](results/r3/berka/foundation_eval.json), and [RESULTS.md](RESULTS.md).
+
+## 2026-12-07 12:25 CET · Fraud-fine-tuned Transformer and GRU transfer to Berka
+
+- On the HubIA A100 `interactive10` MIG slice, loaded the release's pretrained and three fraud-fine-tuned checkpoints for both the causal Transformer and GRU. The eight checkpoint SHA-256 values matched `reproduce/reference/checkpoints.sha256`. Models stayed frozen; the same logistic head and repeated 5×5 stratified folds were used throughout.
+- Berka endpoint: 234 completed loans (A repaid, B not fully repaid), 31 B outcomes. Inputs use up to eight pre-origination account transactions; only amount-rank, weekday and month map to IBM vocabulary fields, with all other fields padded.
+- Aggregates alone: AP 0.571 ± 0.130, ROC-AUC 0.801. Fraud-fine-tuned Transformer embeddings: AP 0.196 / 0.211 / 0.204 by seed (mean 0.204, seed SD 0.006); aggregates plus embeddings: 0.400 / 0.449 / 0.360 (mean 0.403, seed SD 0.036). Fraud-fine-tuned GRU embeddings: 0.211 / 0.214 / 0.213 (mean 0.213); aggregates plus embeddings: 0.384 / 0.373 / 0.386 (mean 0.381). Fold SDs are in the result JSON; overlapping folds are not confidence intervals.
+- Conclusion: the fraud-fine-tuned Transformer does not transfer its IBM fraud performance to this credit-risk probe; its embeddings are weak alone, and adding them lowers AP versus aggregates. The same holds for the GRU. This is exploratory evidence only: 31 positive loans, only three compatible transaction fields, and no viable chronological holdout (three defaults in the last 20%).
+- Script: [`r3_berka_transfer.py`](../../scripts/r3_berka_transfer.py). Results: [`fraud_finetuned_transfer.json`](../../results/r3/berka/fraud_finetuned_transfer.json). Slurm job 13088, A100 MIG 1g.10gb.

@@ -27,3 +27,16 @@ The causal transformer beats the same-size GRU by **+0.09 AP** and causal beats 
 ## Dec 2 input audit
 
 Current ZIP3, merchant category and merchant identity show the largest marginal current-field effects. Removing both histories reduces sample AP from 0.991435 to 0.875549. The three seeds score 0.714160–0.799095 AP outside raw Italy on the fixed test. [Fraud variable audit](../../meetings/03_2026-11-19_to_2026-12-03/reports/fraud-variables/README.md)
+
+## ROC-AUC on the fixed test (Dec 7)
+
+These metrics were read from the six saved seed records; no model was rerun. They use the same fixed 2,442,795-row test cohort with 2,724 frauds (ID digest `aaa9fb34a6a63301`). “±” is the sample standard deviation across three fine-tuning seeds, not a confidence interval.
+
+ROC-AUC is the area under the receiver operating characteristic curve, which plots true-positive rate against false-positive rate as the score threshold changes. Equivalently, it measures how often a randomly selected fraud scores above a randomly selected legitimate transaction. AP summarizes the precision-recall curve and is more revealing when positives are rare, as they are here.
+
+| Model | AP, seeds 1 / 2 / 42 | AP mean ± SD | ROC-AUC, seeds 1 / 2 / 42 | ROC-AUC mean ± SD |
+|---|---|---:|---|---:|
+| Causal Transformer | 0.947199 / 0.949481 / 0.945978 | **0.947553 ± 0.001778** | 0.999602 / 0.999551 / 0.999580 | **0.999578 ± 0.000025** |
+| GRU h512 L2, 40k pretraining steps | 0.885984 / 0.891557 / 0.888262 | **0.888601 ± 0.002802** | 0.999348 / 0.999293 / 0.999023 | **0.999221 ± 0.000174** |
+
+The saved metrics are in [`reproduce/reference/causal_transformer_seed_1.json`](../../reproduce/reference/causal_transformer_seed_1.json), [`causal_transformer_seed_2.json`](../../reproduce/reference/causal_transformer_seed_2.json), [`causal_transformer_seed_42.json`](../../reproduce/reference/causal_transformer_seed_42.json), and the corresponding [`GRU seed records`](../../reproduce/reference/).

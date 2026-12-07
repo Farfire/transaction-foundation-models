@@ -442,3 +442,12 @@ Completed PKDD'99 Berka loans only (A vs B): 234 loans, 31 B. Encoders are froze
 | Aggregates + fraud-fine-tuned GRU, seed 1 / 2 / 42 | 0.384 ± 0.142 / 0.373 ± 0.126 / 0.386 ± 0.120 | 0.670 / 0.665 / 0.671 | same |
 
 Across the three fine-tuning seeds, Transformer embedding AP is 0.204 (seed SD 0.006), and aggregates plus Transformer is 0.403 (seed SD 0.036). The corresponding GRU values are 0.213 (0.001) and 0.381 (0.005). This probe does not show transfer of IBM fraud performance to Berka credit risk. The cohort has 31 positives, and the final chronological 20% contains only 3; no reliable future-period estimate is available. See [approach 12](approaches/12_berka_foundation_transfer/README.md).
+
+# Dec 7, 2026: ROC-AUC for last week's Transformer and GRU
+
+Read from the saved per-seed result JSONs for the fixed 2,442,795-row IBM TabFormer test, with 2,724 frauds (ID digest `aaa9fb34a6a63301`). No model rerun was needed. “±” is sample SD across the three fine-tuning seeds.
+
+| Model | AP, seeds 1 / 2 / 42 | AP mean ± SD | ROC-AUC, seeds 1 / 2 / 42 | ROC-AUC mean ± SD | Saved records |
+|---|---|---:|---|---:|---|
+| Causal Transformer | 0.947199 / 0.949481 / 0.945978 | **0.947553 ± 0.001778** | 0.999602 / 0.999551 / 0.999580 | **0.999578 ± 0.000025** | [`causal_transformer_seed_*.json`](reproduce/reference/) |
+| GRU h512 L2, 40k pretraining steps | 0.885984 / 0.891557 / 0.888262 | **0.888601 ± 0.002802** | 0.999348 / 0.999293 / 0.999023 | **0.999221 ± 0.000174** | [`gru_seed_*.json`](reproduce/reference/) |

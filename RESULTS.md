@@ -148,6 +148,8 @@ Embeddings beat client habit on next-purchase category, but merchant id alone ne
 | Customer segmentation | IBM | spend η² 0.03–0.06 vs RFM 0.59 (worse) | same |
 | Berka credit risk | real Czech bank, 682 loans, 5×5 CV | aggregates 0.654 AP; + CoLES 0.663; embeddings alone 0.50–0.59 | [r3_berka.py](scripts/r3_berka.py) |
 
+> **Berka target caveat (Dec 7, 2026):** the historical scores above use status B/D as positive and A/C as negative. The standard completed-loan task is A vs B at origination; C/D are unfinished loans. No A/B-only score has been produced. See the [target audit](approaches/04_small_foundation_models/README.md).
+
 # Nov 25, 2026: more training rows, Mac vs Colab
 
 | Experiment | Architecture / method | Data | Score | Script |

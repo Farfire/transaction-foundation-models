@@ -52,3 +52,10 @@ Status values: **tested** (done, conclusion reached), **not tested** (planned, n
 
 - Merged `Farfire/sia-reproducibility-2026-12-03` and its ancestor `Farfire/sia-publish-2026-12-03` into `main` (`a718601`), and merged `Farfire/meeting4-goals-dec03` (`9c0a251`). This brings the previously closed PR #5 work and the reproduction package into `main` while preserving Fabian's saved `GOALS.md` edits.
 - Added a project rule requiring all branches with unique commits to be integrated into `main` before completing future work. No experiments were run; no scores changed.
+
+## 2026-12-07 09:12 CET · Berka credit-risk target audit
+
+- Inspected the local PKDD'99 Berka data and `scripts/r3_berka.py`. The tables contain 1,056,320 transactions, 4,500 accounts and 682 loans (A=203, B=31, C=403, D=45). The current script treats B/D as positive and A/C as negative; CTU's dataset documentation identifies the benchmark as completed loans A vs B at origination and warns about mixing A/B/C/D.
+- The completed A/B cohort is 234 loans with 31 unpaid B loans. Its latest chronological 20% has 3 B; the existing mixed-cohort chronological test also has only 3 positives. Existing repeated 5×5 CV scores (aggregates AP 0.654 ± 0.102; aggregates + CoLES 0.663 ± 0.102) were not rerun and do not measure the standard A/B task. No new model result is claimed.
+- The script uses strictly pre-loan transactions for loan accounts, but its unsupervised corpus includes all transactions from accounts without loans. A strict chronological evaluation should time-bound the pretraining/tokenization pool to the training cutoff; this was identified from code, not experimentally measured.
+- Updated period goals and the approach caveat. Next step: define the mature A/B cohort and point-in-time protocol before rerunning any models. Dataset source: [CTU PKDD'99 Financial documentation](https://relational.fel.cvut.cz/dataset/Financial).

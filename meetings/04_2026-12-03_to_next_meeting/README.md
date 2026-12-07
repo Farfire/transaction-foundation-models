@@ -8,7 +8,7 @@ Notes provided by Fabian from the Dec 3 meeting: [Notion meeting record](https:/
 
 ## Goals for the next meeting
 
-See [GOALS.md](GOALS.md). The main thread is to validate the reported NVIDIA-embedding PR-AUC on IEEE-CIS and assess whether the existing transaction model can transfer to credit-risk prediction with interpretable outputs.
+See [GOALS.md](GOALS.md). The main thread is to evaluate the Berka completed-loan credit-risk task with a defensible target and point-in-time features, then assess whether transaction representations add value.
 
 ## Weekly reports
 

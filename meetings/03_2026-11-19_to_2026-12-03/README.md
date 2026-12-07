@@ -1,6 +1,6 @@
-# Period 03: after meeting 3 (Nov 19, 2026), toward meeting 4 (Thu Dec 3, 2026)
+# Period 03: after meeting 3 (Nov 19, 2026), before meeting 4 (Thu Dec 3, 2026)
 
-**Status: current period.** Do not start period 04 until Fabian says meeting 4 happened.
+**Status: closed.** Meeting 4 took place on Thu Dec 3, 2026. Its notes are recorded in [Notion](https://app.notion.com/p/42f7751c4031816c8605c7adcb7f238d).
 
 **Best result so far:** causal transformer (Llama-like decoder, d 256, 4 blocks, 6.15M parameters), pretrained by next-event prediction (20k steps) and fine-tuned end to end, **AP 0.948 ± 0.002 on the 2.44M test** (3 fine-tuning seeds; validation 0.965 ± 0.003; 2,277 of 2,724 frauds in the top 2,442 alerts). See [approaches/09](../../approaches/09_transformer_vs_gru/README.md).
 

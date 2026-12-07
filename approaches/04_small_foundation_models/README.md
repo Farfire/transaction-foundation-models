@@ -33,6 +33,8 @@ Pretraining 1,200 steps × 64 windows. Embedding + XGBoost / CatBoost head, **pi
 
 **Other tasks.** MCC categorisation 0.718 accuracy vs 0.224 for client habit (but merchant id alone nearly solves it); next-purchase MCC HR@1 0.247 vs 0.224; customer segmentation worse than RFM; Berka (real Czech bank, 682 loans, 5×5 CV) credit risk 0.654 AP with aggregates, 0.663 with + CoLES.
 
+**Berka target caveat (Dec 7).** [`r3_berka.py`](../../scripts/r3_berka.py) labels B/D as positive and A/C as negative across all 682 loans. However, the standard PKDD'99 task predicts A vs B for completed loans at origination; C/D are unfinished, with C meaning “OK so far” ([CTU dataset documentation](https://relational.fel.cvut.cz/dataset/Financial)). The existing scores therefore describe a mixed status-at-snapshot task, not the standard completed-loan outcome. The A/B cohort has only 234 loans (31 B); its latest chronological 20% has 3 B. No corrected A/B score has been run. In addition, the current chronological model test on the mixed cohort has only 3 positive loans, so it cannot support a stable test estimate.
+
 Caveat: these short runs were explored on the same test sets, so treat them as indicative.
 
 ## Scripts

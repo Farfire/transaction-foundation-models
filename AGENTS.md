@@ -43,3 +43,4 @@ Data (`data/`, csv / npz / parquet / zip), model weights (`*.pt`, `*.safetensors
 
 ## Git
 One feature branch per approach or piece of work, merged into `main` with a short English description.
+At task completion, integrate all branches with unique commits into `main`, including older branches already present on the remote. Do not finish with a task branch's work left unmerged.

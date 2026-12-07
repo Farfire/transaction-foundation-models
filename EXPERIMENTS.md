@@ -47,3 +47,8 @@ Status values: **tested** (done, conclusion reached), **not tested** (planned, n
 - Recorded Fabian's Dec 3 meeting notes in [Notion](https://app.notion.com/p/42f7751c4031816c8605c7adcb7f238d) and opened period 04 with [`GOALS.md`](meetings/04_2026-12-03_to_next_meeting/GOALS.md).
 - Conclusion: the next interval prioritizes validating Yassine's reported PR-AUC ≈ 0.8 on IEEE-CIS, assessing Czech credit-risk transfer and interpretability, resolving compute budget/access, and preparing code for GitHub publication. These are goals; no experiments were run and no result is claimed.
 - The next meeting date and evaluation details behind the ≈0.8 result remain open.
+
+## 2026-12-07 08:55 CET · Merge all pending SIA branches into main
+
+- Merged `Farfire/sia-reproducibility-2026-12-03` and its ancestor `Farfire/sia-publish-2026-12-03` into `main` (`a718601`), and merged `Farfire/meeting4-goals-dec03` (`9c0a251`). This brings the previously closed PR #5 work and the reproduction package into `main` while preserving Fabian's saved `GOALS.md` edits.
+- Added a project rule requiring all branches with unique commits to be integrated into `main` before completing future work. No experiments were run; no scores changed.

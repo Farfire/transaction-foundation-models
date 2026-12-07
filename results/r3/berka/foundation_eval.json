@@ -1,0 +1,58 @@
+{
+  "dataset": {
+    "source": "PKDD'99 Berka",
+    "endpoint": "completed loans only: A=0 repaid, B=1 not fully repaid",
+    "loans": 234,
+    "defaults": 31,
+    "positive_rate": 0.13247863247863248,
+    "loan_dates": [
+      "1993-07-05",
+      "1997-12-28"
+    ],
+    "chronological_positive_counts_60_20_20": [
+      20,
+      8,
+      3
+    ]
+  },
+  "foundation_checkpoint": "data/r3_fm/causal.pt (IBM-pretrained, frozen)",
+  "protocol": {
+    "split": "5-fold stratified CV, repeated 5 times; identical folds for all methods",
+    "head": "standardized logistic regression; C selected by inner 3-fold AP",
+    "foundation_input": "only semantically shared amount, weekday and month fields; other Berka fields padded",
+    "amount_mapping": "within-account pre-loan rank bins mapped to IBM amount token slots; no cross-account or post-loan data",
+    "feature_limit": "transfer probe uses a subset of Berka fields; aggregate baseline uses available loan and transaction summaries",
+    "uncertainty": "SD across 25 fold scores; folds overlap, so this is not a confidence interval",
+    "chronology": "loan-date split counts are reported; final 20% has too few defaults for a reliable score"
+  },
+  "random_ap_baseline": 0.13247863247863248,
+  "methods": {
+    "matched_amount_calendar_logistic": {
+      "ap_mean": 0.365833567991674,
+      "ap_sd": 0.12254127260523748,
+      "roc_auc_mean": 0.5736544715447154,
+      "folds": 25
+    },
+    "aggregates_logistic": {
+      "ap_mean": 0.5713531450303384,
+      "ap_sd": 0.13020872064658798,
+      "roc_auc_mean": 0.8013193960511035,
+      "folds": 25
+    },
+    "foundation_frozen_logistic": {
+      "ap_mean": 0.31696336231494854,
+      "ap_sd": 0.14171160817509526,
+      "roc_auc_mean": 0.6140778164924506,
+      "folds": 25
+    },
+    "aggregates_plus_foundation_logistic": {
+      "ap_mean": 0.4208951917649004,
+      "ap_sd": 0.1500348658572387,
+      "roc_auc_mean": 0.7209006968641115,
+      "folds": 25
+    }
+  },
+  "seconds": 7.0,
+  "seed": 42,
+  "inference_device": "mps"
+}

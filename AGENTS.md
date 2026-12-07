@@ -10,8 +10,9 @@ These rules apply to humans and AI assistants alike. `CLAUDE.md` points here.
 
 ## Meetings, periods and weekly reports
 - The project is organised by **supervisor meetings** in [`meetings/`](meetings/README.md). Folder `meetings/NN_<start>_to_<end>/` holds the work done **after** meeting NN and **before** meeting NN+1: its `README.md` (the meeting's orders and decisions, what was done, best results, links), one weekly report per week, and that period's documents.
-- **The current period** is the highest-numbered folder (now `03_2026-11-19_to_2026-12-03`: after meeting 3, toward meeting 4 on Thu 2026-12-03). All new work and reports go there.
+- **The current period** is the highest-numbered folder (now `04_2026-12-03_to_next_meeting`: after meeting 4 on Thu 2026-12-03). All new work and reports go there.
 - **Never start a new period yourself.** Create the next folder only when Fabian says the meeting took place. Then write the meeting's orders in the new README and set the end date of the previous folder.
+- **One folder per interval between meetings**, with weekly report files inside it (never a separate folder per week). Each interval has a root `GOALS.md` with goals and deliverables for the next meeting, updated weekly with concise checkpoints as priorities progress.
 - **One weekly report per calendar week** (Monday–Sunday): `week_<YYYY>-W<ww>.md` in the current period; when a meeting falls inside a week, split it in two files (`week_2026-W47_nov16-19.md` / `week_2026-W47_nov19-22.md`). Create the file at the start of the week and update it after every result.
 - Weekly reports are **written for agents, not for Fabian**: complete and precise, facts only. Each one lists every order Fabian gave that week (close to his words), what was tested, the protocol, **exact scores** (for example "AP 0.948 ± 0.002 on the 2.44M test, 3 seeds"), and the exact path of every script, result file, Colab / Drive output (`My Drive/sia_colab/...`) and commit. Say plainly when a week had no recorded work.
 
@@ -42,3 +43,4 @@ Data (`data/`, csv / npz / parquet / zip), model weights (`*.pt`, `*.safetensors
 
 ## Git
 One feature branch per approach or piece of work, merged into `main` with a short English description.
+At task completion, integrate all branches with unique commits into `main`, including older branches already present on the remote. Do not finish with a task branch's work left unmerged.

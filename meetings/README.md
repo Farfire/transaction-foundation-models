@@ -6,8 +6,8 @@ The project is organised by **periods between supervisor meetings**. Each folder
 |---|---|---|---|---|
 | 1 | Kick-off (SIA × CentraleSupélec) | Fri 2026-10-16 | [01_2026-10-16_to_2026-10-28](01_2026-10-16_to_2026-10-28/README.md) | closed |
 | 2 | Progress review | Wed 2026-10-28 | [02_2026-10-28_to_2026-11-19](02_2026-10-28_to_2026-11-19/README.md) | closed |
-| 3 | "Sia X CS — Point d'avancement projet TFM" (Teams, 17:00, 43 min) | Thu 2026-11-19 | [03_2026-11-19_to_2026-12-03](03_2026-11-19_to_2026-12-03/README.md) | **current period** |
-| 4 | Next meeting | Thu 2026-12-03 | — (created by an agent only when Fabian says meeting 4 happened) | upcoming |
+| 3 | "Sia X CS — Point d'avancement projet TFM" (Teams, 17:00, 43 min) | Thu 2026-11-19 | [03_2026-11-19_to_2026-12-03](03_2026-11-19_to_2026-12-03/README.md) | closed |
+| 4 | Project meeting (notes supplied by Fabian) | Thu 2026-12-03 | [04_2026-12-03_to_next_meeting](04_2026-12-03_to_next_meeting/README.md) | **current period** |
 
 Meetings come every 2–3 weeks, usually on Thursday afternoons.
 
@@ -30,5 +30,6 @@ Supervisors are named by role in this repo ("SIA supervisor"), as in the rest of
 
 ## Rules (full text in [AGENTS.md](../AGENTS.md))
 
-- New work always goes into the **current period** folder. Never create the next period folder until Fabian says the meeting took place.
-- Add one `week_<ISO week>.md` per calendar week (Monday–Sunday) to the current period; split a week at a meeting date.
+- The project is organised in **one folder per interval between meetings**; weekly reports are files inside that folder, never separate weekly folders. New work goes into the current interval. Start the next interval only after Fabian confirms that meeting took place.
+- Each interval has a root `GOALS.md` with the goals and deliverables for the next meeting. Add weekly checkpoints there as needed.
+- Add one `week_<ISO week>.md` per calendar week (Monday–Sunday) to the current interval; split a week at a meeting date.

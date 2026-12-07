@@ -40,5 +40,10 @@ Status values: **tested** (done, conclusion reached), **not tested** (planned, n
 
 - [Fraud variable audit](meetings/03_2026-11-19_to_2026-12-03/reports/fraud-variables/README.md) · [Week 2026-W49 notes](meetings/03_2026-11-19_to_2026-12-03/week_2026-W49_nov30-dec03.md) · [Aggregate metrics](meetings/03_2026-11-19_to_2026-12-03/reports/fraud-variables/metrics.json).
 - The headline model remains the causal transformer (0.948 AP across three fine-tuning seeds). On the fixed test, its AP outside raw Italy is 0.714–0.799, against 0.455–0.465 for the 40k-step GRU and 0.000487 for the selected CatBoost. No new model trained or selected.
-
 - **2026-12-03 19:02**: Added the [December 3 reproduction guide](reproduce/README.md), covering the checksum-verified IBM download, exact tokenizer and cohort preparation, checkpoint evaluation, and training recipes. Included run records and checksums for two pretrained initializations and six fine-tuned checkpoints.
+
+# 2026-12-07 08:40 CET · Meeting 4 notes and interval goals
+
+- Recorded Fabian's Dec 3 meeting notes in [Notion](https://app.notion.com/p/42f7751c4031816c8605c7adcb7f238d) and opened period 04 with [`GOALS.md`](meetings/04_2026-12-03_to_next_meeting/GOALS.md).
+- Conclusion: the next interval prioritizes validating Yassine's reported PR-AUC ≈ 0.8 on IEEE-CIS, assessing Czech credit-risk transfer and interpretability, resolving compute budget/access, and preparing code for GitHub publication. These are goals; no experiments were run and no result is claimed.
+- The next meeting date and evaluation details behind the ≈0.8 result remain open.

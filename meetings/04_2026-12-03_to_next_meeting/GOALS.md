@@ -19,3 +19,9 @@ The active focus is credit risk on the Czech PKDD'99 Berka dataset. These are go
 - A transparent baseline and, only if the cohort supports it, a matched comparison with the existing transaction representation.
 - A results table with PR-AUC, ROC-AUC, positive counts, split, features, model and uncertainty, plus a plain statement of the small-sample limits.
 - A concise summary of how bank underwriting and post-origination monitoring relate to the dataset's available fields.
+
+## Progress (Dec 7)
+
+- **Completed for the first probe:** defined A/B as the outcome, restricted features to pre-loan history, built matched amount/calendar and aggregate baselines, and compared the frozen IBM-pretrained model on identical repeated CV folds.
+- **Still limited:** the frozen model can use only amount, weekday and month through the current input adapter. The chronological test has only 3 defaults, so it cannot support a reliable future-period score. See [the recorded metrics](../../results/r3/berka/foundation_eval.json).
+- **Not started:** practical interpretability analysis and a full-field adaptation method.

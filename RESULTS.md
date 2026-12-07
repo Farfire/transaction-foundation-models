@@ -146,9 +146,20 @@ Embeddings beat client habit on next-purchase category, but merchant id alone ne
 | MCC categorisation | IBM, 100k | PRAGMA-masked 0.718 accuracy vs client habit 0.224 | [r3_tasks.py](scripts/r3_tasks.py) |
 | Next-purchase MCC | IBM | HR@1 0.247 vs habit 0.224 | same |
 | Customer segmentation | IBM | spend η² 0.03–0.06 vs RFM 0.59 (worse) | same |
-| Berka credit risk | real Czech bank, 682 loans, 5×5 CV | aggregates 0.654 AP; + CoLES 0.663; embeddings alone 0.50–0.59 | [r3_berka.py](scripts/r3_berka.py) |
+| Berka historical mixed-status task | real Czech bank, 682 loans, 5×5 CV | aggregates 0.654 AP; + CoLES 0.663; embeddings alone 0.50–0.59; B/D vs A/C | [r3_berka.py](scripts/r3_berka.py) |
 
-> **Berka target caveat (Dec 7, 2026):** the historical scores above use status B/D as positive and A/C as negative. The standard completed-loan task is A vs B at origination; C/D are unfinished loans. No A/B-only score has been produced. See the [target audit](approaches/04_small_foundation_models/README.md).
+> **Berka target caveat (Dec 7, 2026):** the historical scores above use status B/D as positive and A/C as negative. The standard completed-loan task is A vs B at origination; C/D are unfinished loans. The corrected A/B frozen-foundation-model probe is reported below; it uses only the semantically shared transaction fields and is exploratory. See the [target audit](approaches/04_small_foundation_models/README.md).
+
+# Dec 7, 2026: Berka credit-risk transfer probe
+
+| Method | Data and protocol | AP | ROC-AUC | Script / result |
+|---|---|---:|---:|---|
+| Matched amount/calendar aggregates + logistic | 234 completed loans (31 B); repeated 5×5 stratified CV | 0.366 ± 0.123 | 0.574 | [r3_berka_foundation.py](scripts/r3_berka_foundation.py) · [metrics](results/r3/berka/foundation_eval.json) |
+| Loan and transaction aggregates + logistic | same loans and folds | 0.571 ± 0.130 | 0.801 | same |
+| Frozen IBM-pretrained foundation embeddings + logistic | same loans and folds; amount, weekday and month only | 0.317 ± 0.142 | 0.614 | same |
+| Aggregates + frozen foundation embeddings + logistic | same loans and folds | 0.421 ± 0.150 | 0.721 | same |
+
+Random-ranking AP is the 0.132 positive rate. The SD is across 25 overlapping fold scores, not a confidence interval. The final 20% of the chronological A/B split has only 3 defaults, so it cannot support a stable chronological test score. The frozen model probe underperforms the matched and full aggregate controls; this does not establish that the foundation model helps on Berka. Its Berka adapter uses only 3 of 12 fields, with amount represented by within-account pre-loan rank bins; the result is a limited transfer probe, not a full-feature benchmark.
 
 # Nov 25, 2026: more training rows, Mac vs Colab
 

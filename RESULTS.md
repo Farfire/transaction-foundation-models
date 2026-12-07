@@ -426,3 +426,19 @@ The weekly reports also map every Colab score to its Drive folder.
 | Geography, merchant fields and sequence context | IBM TabFormer fixed 2,442,795-row test, 2,724 frauds; archived scores and a weighted 311-target perturbation sample; no training | Raw Italy rule AP 0.764089, encoded `XX` and ZIP `000` each 0.008302. Outside Italy (151 frauds), transformer 0.714160–0.799095, 40k GRU 0.454789–0.464590, selected CatBoost 0.000487. Both histories removed, weighted sample AP 0.991435 → 0.875549 (transformer), 0.974295 → 0.386673 (GRU). | [r4_fraud_variables.py](scripts/r4_fraud_variables.py) | [Fraud variable audit](meetings/03_2026-11-19_to_2026-12-03/reports/fraud-variables/README.md) · [Aggregate metrics](meetings/03_2026-11-19_to_2026-12-03/reports/fraud-variables/metrics.json) |
 
 Caveat on the Nov 25 CatBoost rebuild row above. The selected `recent` CatBoost fit uses the 1,374,357 rows in `val_early` (583 frauds) and refits with all 2,435,982 rows across the two validation segments (2,109 frauds). Only the separate `old_recent` configuration concatenates the old 1M sample. The archived results and their measured scores are unchanged. [Fit and refit code](scripts/r3_catboost.py)
+
+# Dec 7, 2026: fraud-foundation transfer to Berka credit risk
+
+Completed PKDD'99 Berka loans only (A vs B): 234 loans, 31 B. Encoders are frozen; each method uses standardized logistic regression with inner 3-fold AP selection on identical repeated 5-fold stratified CV (25 overlapping outer folds). Every sequence has up to eight account transactions strictly before origination. Only amount rank, weekday and month map to IBM token slots; all other fields are padded. Fold SD is descriptive, not a confidence interval. Random-ranking AP is 0.132.
+
+| Method | AP (mean ± fold SD) | ROC-AUC | Script / result |
+|---|---:|---:|---|
+| Amount/calendar baseline | 0.366 ± 0.123 | 0.574 | [r3_berka_transfer.py](scripts/r3_berka_transfer.py) · [metrics](results/r3/berka/fraud_finetuned_transfer.json) |
+| Loan/history aggregates | **0.571 ± 0.130** | **0.801** | same |
+| Pretrained causal Transformer embedding | 0.231 ± 0.068 | 0.542 | same |
+| Fraud-fine-tuned causal Transformer embedding, seed 1 / 2 / 42 | 0.196 ± 0.057 / 0.211 ± 0.070 / 0.204 ± 0.056 | 0.502 / 0.536 / 0.524 | same |
+| Aggregates + fraud-fine-tuned Transformer, seed 1 / 2 / 42 | 0.400 ± 0.094 / 0.449 ± 0.118 / 0.360 ± 0.098 | 0.655 / 0.732 / 0.662 | same |
+| Fraud-fine-tuned GRU embedding, seed 1 / 2 / 42 | 0.211 ± 0.068 / 0.214 ± 0.071 / 0.213 ± 0.071 | 0.527 / 0.526 / 0.525 | same |
+| Aggregates + fraud-fine-tuned GRU, seed 1 / 2 / 42 | 0.384 ± 0.142 / 0.373 ± 0.126 / 0.386 ± 0.120 | 0.670 / 0.665 / 0.671 | same |
+
+Across the three fine-tuning seeds, Transformer embedding AP is 0.204 (seed SD 0.006), and aggregates plus Transformer is 0.403 (seed SD 0.036). The corresponding GRU values are 0.213 (0.001) and 0.381 (0.005). This probe does not show transfer of IBM fraud performance to Berka credit risk. The cohort has 31 positives, and the final chronological 20% contains only 3; no reliable future-period estimate is available. See [approach 12](approaches/12_berka_foundation_transfer/README.md).

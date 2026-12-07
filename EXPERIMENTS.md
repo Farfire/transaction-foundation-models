@@ -76,3 +76,10 @@ Status values: **tested** (done, conclusion reached), **not tested** (planned, n
 - Aggregates alone: AP 0.571 ± 0.130, ROC-AUC 0.801. Fraud-fine-tuned Transformer embeddings: AP 0.196 / 0.211 / 0.204 by seed (mean 0.204, seed SD 0.006); aggregates plus embeddings: 0.400 / 0.449 / 0.360 (mean 0.403, seed SD 0.036). Fraud-fine-tuned GRU embeddings: 0.211 / 0.214 / 0.213 (mean 0.213); aggregates plus embeddings: 0.384 / 0.373 / 0.386 (mean 0.381). Fold SDs are in the result JSON; overlapping folds are not confidence intervals.
 - Conclusion: the fraud-fine-tuned Transformer does not transfer its IBM fraud performance to this credit-risk probe; its embeddings are weak alone, and adding them lowers AP versus aggregates. The same holds for the GRU. This is exploratory evidence only: 31 positive loans, only three compatible transaction fields, and no viable chronological holdout (three defaults in the last 20%).
 - Script: [`r3_berka_transfer.py`](../../scripts/r3_berka_transfer.py). Results: [`fraud_finetuned_transfer.json`](../../results/r3/berka/fraud_finetuned_transfer.json). Slurm job 13088, A100 MIG 1g.10gb.
+
+## 2026-12-07 13:50 CET · ROC-AUC for the Nov 28 Transformer and GRU runs
+
+- Read AP and ROC-AUC from the six saved per-seed JSON records. The test cohort is the fixed 2,442,795-row IBM TabFormer test with 2,724 frauds; no model scoring was rerun.
+- Transformer, seeds 1/2/42: AP 0.947199 / 0.949481 / 0.945978 (mean 0.947553 ± 0.001778); ROC-AUC 0.999602 / 0.999551 / 0.999580 (mean 0.999578 ± 0.000025).
+- GRU h512 L2, 40k-step pretraining, seeds 1/2/42: AP 0.885984 / 0.891557 / 0.888262 (mean 0.888601 ± 0.002802); ROC-AUC 0.999348 / 0.999293 / 0.999023 (mean 0.999221 ± 0.000174).
+- Conclusion: Transformer leads on both measures, though ROC-AUC compresses the gap near 1.0; AP better reflects ranking quality when fraud is only about 0.11% of the test rows. The reported standard deviations are across seeds, not confidence intervals. Details: [approach 09](approaches/09_transformer_vs_gru/README.md) and [RESULTS.md](RESULTS.md).

@@ -1,0 +1,437 @@
+\documentclass[aspectratio=169,9pt]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern,amsmath,amssymb,booktabs,tabularx,array,graphicx,tikz}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\definecolor{bordeaux}{HTML}{6C1F45}
+\definecolor{rouge}{HTML}{B5182E}
+\definecolor{mauve}{HTML}{9986B2}
+\definecolor{pale}{HTML}{F6F1F5}
+\definecolor{rose}{HTML}{F9ECEE}
+\definecolor{ink}{HTML}{262626}
+\definecolor{gris}{HTML}{6E6E6E}
+\setbeamercolor{normal text}{fg=ink,bg=white}
+\setbeamercolor{frametitle}{fg=bordeaux,bg=white}
+\setbeamercolor{structure}{fg=bordeaux}
+\setbeamerfont{frametitle}{size=\fontsize{14.3}{17}\selectfont,series=\bfseries}
+\setbeamercolor{block title}{fg=bordeaux,bg=mauve!22!white}
+\setbeamercolor{block body}{fg=ink,bg=pale}
+\setbeamerfont{block title}{size=\normalsize,series=\bfseries}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=4mm,text margin right=4mm}
+\setbeamertemplate{itemize item}{\raisebox{.12ex}{\color{rouge}\rule{1.4mm}{1.4mm}}}
+\setbeamertemplate{itemize subitem}{\color{mauve}\textbullet}
+\setbeamertemplate{headline}{\vskip1.6mm\hbox to \paperwidth{\hskip4mm\color{mauve}\fontsize{7}{8}\selectfont\insertsectionhead\ifx\insertsubsectionhead\empty\else\enspace\textendash\enspace\insertsubsectionhead\fi\hfil\includegraphics[width=23mm]{assets/logo.png}\hskip4mm}\vskip.8mm}
+\setbeamertemplate{frametitle}{\vskip.4mm\usebeamerfont{frametitle}\insertframetitle\par\vskip1mm{\color{mauve!70}\hrule height .35pt}\vskip1.5mm}
+\setbeamertemplate{footline}{\hbox to \paperwidth{\hfil\color{gris}\fontsize{7}{8}\selectfont\insertframenumber\hskip4mm}\vskip2mm}
+\newcommand{\source}[1]{\par\vfill{\fontsize{6}{7}\selectfont\color{gris}#1\par}}
+\newcommand{\key}[1]{\textcolor{bordeaux}{\textbf{#1}}}
+\newcommand{\focus}[1]{\textcolor{rouge}{\textbf{#1}}}
+\newcommand{\subtitleline}[1]{{\color{gris}\small #1\par}\vspace{1mm}}
+\newcommand{\takeaway}[1]{\par\vspace{.8mm}\begingroup\setlength{\fboxsep}{1.3mm}\noindent\fcolorbox{mauve!70}{pale}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\small #1}}\par\endgroup}
+\newcommand{\smallgap}{\par\vspace{1.3mm}}
+\newcommand{\tabhead}[1]{\textcolor{bordeaux}{\textbf{#1}}}
+\newcommand{\apbar}[4]{\node[anchor=east,font=\scriptsize] at (0,#1) {#2};\fill[#4] (0,#1-.16) rectangle ({#3*6},#1+.16);\node[anchor=west,font=\scriptsize] at ({#3*6+.08},#1) {\pgfmathprintnumber[fixed,precision=3,zerofill,use comma]{#3}};}
+\tikzset{flow/.style={draw=mauve,fill=mauve!14,rounded corners=1pt,align=center,font=\small,minimum height=8mm,inner sep=2mm},model/.style={flow,fill=bordeaux,draw=bordeaux,text=white},result/.style={flow,fill=mauve!36},arr/.style={-{Stealth[length=2mm]},draw=mauve,thick},every node/.style={align=center}}
+
+\definecolor{bleu}{HTML}{285A91}
+\definecolor{grisfonce}{HTML}{505050}
+\newcommand{\tocpage}[2]{\begingroup\setbeamertemplate{headline}{\vspace{2mm}\hfill\includegraphics[width=23mm]{assets/logo.png}\hspace{4mm}}\begin{frame}{Plan}
+\vspace{3mm}
+\foreach \n/\label in {1/Contexte et état de l'art,2/Données et protocole expérimental,3/Analyse expérimentale,4/Discussion et bilan}{%
+\par\vspace{2.1mm}\ifnum\n=#1\relax{\color{bordeaux}\large\bfseries\n. \label\par}\vspace{1mm}#2\else{\color{mauve!70!gris}\large\n. \label\par}\fi}
+\end{frame}\endgroup}
+\newcommand{\subentry}[1]{\par\hspace*{6mm}{\color{grisfonce}\normalsize #1}\par\vspace{.7mm}}
+
+\begin{document}
+\begin{frame}[plain]
+\par\vspace{8mm}
+{\color{bordeaux}\fontsize{20.7}{25}\selectfont\bfseries Transaction Foundation Models\\pour l'intelligence financière\par}
+\par\vspace{3mm}{\color{black}\fontsize{13}{16}\selectfont Application à la détection de fraude à la carte\par}
+\par\vspace{1.5mm}{\color{gris}\normalsize Présentation de mi-projet\par}
+\par\vspace{5mm}{\color{rouge}\rule{30mm}{1pt}}\par\vspace{5mm}
+{\color{grisfonce}\normalsize Fabian Arfire, Yasmine Darfaf\par}\vspace{1.4mm}
+{\color{grisfonce}\normalsize Encadrants Sia : Adrien Chaillout Morlot, Matthias Picard\par}
+{\color{grisfonce}\normalsize CentraleSupélec -- Sia, décembre 2026\par}
+\vfill\hfill\includegraphics[width=52mm]{assets/logo.png}\par\vspace{1mm}\begin{tikzpicture}[remember picture,overlay]\fill[bordeaux] (current page.south west) rectangle ([yshift=3mm]current page.south east);\end{tikzpicture}
+\end{frame}
+\section{Contexte et état de l'art}
+\tocpage{1}{\subentry{1.1. Contexte et problématique}\subentry{1.2. Modèles de fondation transactionnels}}
+\subsection{Contexte et problématique}
+\begin{frame}{Contexte et problématique}
+Les modèles financiers spécialisés nécessitent souvent des variables et des annotations propres à chaque tâche. Un modèle de fondation transactionnel vise à mutualiser ces représentations.
+\par\vspace{.5mm}
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm,scale=.77,transform shape]
+\node[model,text width=5.0cm,minimum height=23mm,font=\normalsize] (fm) at (0,0) {\textbf{Modèle de fondation}\\\textbf{transactionnel}\\[1mm]\small Pré-entraînement auto-supervisé\\sur les historiques financiers};
+\coordinate (branch) at (3.4,0);
+\draw[mauve,thick](fm.east)--(branch);
+\draw[mauve,thick](3.4,-1.6)--(3.4,1.6);
+\foreach \i/\lab in {0/Détection de fraude,1/Segmentation client,2/Risque de crédit,3/Attrition et lutte anti-blanchiment,4/Recommandation}{
+\ifnum\i=0\node[flow,fill=rouge,draw=rouge,text=white,font=\small\bfseries,text width=5.2cm,minimum height=7mm,inner ysep=1mm] (t\i) at (6.6,1.6-.8*\i) {\lab};\node[above right=0mm and 0mm of t\i.north east,anchor=south east,font=\normalsize\bfseries,text=rouge] {Focus};
+\else\node[flow,text width=5.2cm,minimum height=7mm,inner ysep=1mm] (t\i) at (6.6,1.6-.8*\i) {\lab};\fi
+\draw[arr] (3.4,1.6-.8*\i)--(t\i.west);}
+\node[font=\scriptsize,text=gris,anchor=east] at (3.28,1.69) {Spécialisation};
+\end{tikzpicture}\end{center}
+\vspace{-.7mm}
+\key{Problématique.} Dans quelle mesure le pré-entraînement sur des historiques transactionnels permet-il d'apprendre des représentations transférables à différentes tâches financières, et quel est leur apport pour la détection de fraude ?
+\source{Bommasani et al. [1].}
+\end{frame}
+\subsection{Modèles de fondation transactionnels}
+\begin{frame}{Modèles de fondation transactionnels}
+\small NVIDIA et PRAGMA se distinguent par la représentation des transactions, l'architecture et l'objectif de pré-entraînement.
+\vspace{1mm}
+\begin{columns}[T,onlytextwidth]
+\column{.48\linewidth}
+\key{NVIDIA TFM [3]}\hfill\focus{\scriptsize Focus}\par
+\begin{center}\begin{tikzpicture}[node distance=1.5mm,flow/.append style={minimum height=5.5mm,inner ysep=.5mm,font=\scriptsize},model/.append style={font=\scriptsize},result/.append style={font=\scriptsize}]
+\node[flow,text width=3.6cm] (a){Transaction tokenisée};
+\node[model,below=of a,text width=3.6cm] (b){Décodeur Llama causal};
+\node[result,below=of b,text width=3.6cm] (c){Vecteur du dernier token};
+\node[flow,below=of c,text width=3.6cm] (d){XGBoost : score de fraude};
+\foreach \x/\y in {a/b,b/c,c/d}{\draw[arr](\x)--(\y);}
+\node[anchor=west,font=\tiny,text=gris] at (a.east) {\ 12 tokens};
+\node[anchor=west,font=\tiny,text=gris] at (b.east) {\ 28,95 M};
+\node[anchor=west,font=\tiny,text=gris] at (c.east) {\ 512 dim.};
+\draw[rouge,rounded corners=1pt] ([xshift=-2mm,yshift=1mm]a.north west) rectangle ([xshift=16mm,yshift=-1mm]d.south east);
+\end{tikzpicture}\end{center}
+\scriptsize\textbf{Données :} transactions synthétiques IBM.\par
+\textbf{Apprentissage :} prédiction du token suivant (CLM).\par
+\textbf{Spécialisation :} le réseau reste fixe ; XGBoost utilise le vecteur du paiement et/ou les variables métier.
+\column{.48\linewidth}
+\key{PRAGMA -- Revolut [4]}\par
+\begin{center}\begin{tikzpicture}[node distance=1.5mm,flow/.append style={minimum height=5.5mm,inner ysep=.5mm,font=\scriptsize},model/.append style={font=\scriptsize},result/.append style={font=\scriptsize}]
+\node[flow,text width=2.3cm] (p){Profil client};\node[flow,right=2mm of p,text width=2.3cm] (e){Événements};
+\node[model,below=of p,text width=2.3cm] (pe){Encodeur de profil};\node[model,below=of e,text width=2.3cm] (ee){Encodeur d'événement};
+\node[result,below=of pe,text width=2.3cm](v){Vecteur [USR]};\node[result,below=of ee,text width=2.3cm](w){Vecteurs [EVT]};
+\node[model,anchor=north,text width=5.0cm] (h) at ($ (v.south)!0.5!(w.south) + (0,-.15) $) {Encodeur d'historique bidirectionnel};
+\foreach \x/\y in {p/pe,e/ee,pe/v,ee/w}{\draw[arr](\x)--(\y);}\draw[arr](v.south)--(v.south|-h.north);\draw[arr](w.south)--(w.south|-h.north);
+\end{tikzpicture}\end{center}
+\scriptsize\textbf{Données :} 26 M historiques clients, 24 milliards d'événements réels anonymisés.\par
+\textbf{Apprentissage :} clé--valeur--temps, reconstruction masquée (15\% tokens, 10\% événements, 10\% champs).\par
+\textbf{Spécialisation :} classifieur linéaire ou LoRA.
+\end{columns}
+\takeaway{\textbf{NVIDIA :} AP de 0,12 à 0,18 avec les embeddings ajoutés aux variables. \textbf{PRAGMA :} pré-entraînement + LoRA compétitif face à l'apprentissage depuis zéro ; performances inférieures à la référence relationnelle en lutte anti-blanchiment.}
+\source{NVIDIA [3,8] ; Ostroukhov et al. [4]. PRAGMA ne publie pas les scores absolus. AP : précision moyenne.}
+\end{frame}
+\section{Données et protocole expérimental}
+\tocpage{2}{\subentry{2.1. Corpus transactionnels}\subentry{2.2. Protocole d'évaluation}}
+\subsection{Corpus transactionnels}
+\begin{frame}{Corpus transactionnels}
+\small Deux corpus synthétiques annotés sont évalués. Leur mode de simulation et la difficulté de détection de la fraude diffèrent.
+\vspace{1.5mm}
+\begin{columns}[T,onlytextwidth]
+\column{.49\linewidth}
+\begin{tikzpicture}
+\node[draw=rouge,dashed,rounded corners=2pt,inner sep=2mm,text width=5.9cm,align=left] {\key{IBM TabFormer [2]}\hfill\focus{Corpus principal}\par\vspace{1mm}
+\small 24,4 M transactions (1991--2020), 2 000 clients\par
+29 757 fraudes (0,12\%)\par
+Génération par règles et tirages stochastiques\par\smallskip
+\textbf{Représentation :} 12 tokens par transaction ; montant en 7 classes, marchand haché sur 2 000 valeurs, catégorie (MCC), canal et temps. Vocabulaire de 6 252 tokens.\par\vspace{1.5mm}
+{\scriptsize\centering\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccc@{}}\toprule Montant & Canal & MCC & Fraude\\\midrule 134,09 & Swipe & 5300 & Non\\59,45 & Online & 5311 & Non\\198,46 & Online & 5310 & Oui\\17,32 & Chip & 5411 & Oui\\\bottomrule\end{tabular*}\par}};
+\end{tikzpicture}
+\column{.48\linewidth}
+\key{Pragmatiq [5]}\hfill\textcolor{grisfonce}{\textbf{Non retenu}}\par\vspace{2mm}
+\small Simulateur bancaire inspiré de PRAGMA : agents, revenus, dépenses et événements de vie.\par\smallgap
+Paiements : montant, devise, marchand, canal, pays, catégorie.\par\smallgap
+Fraude simulée : utilisation frauduleuse d'un compte client compromis (0,14\% des paiements du test).\par\vspace{1.5mm}
+{\scriptsize\centering\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcc@{}}\toprule AP test (100k lignes) & IBM & Pragmatiq\\\midrule XGBoost + embedding & 0,243 & 0,982\\XGBoost + historique & 0,078 & 0,987\\Mélange logistique & 0,314 & 0,995\\\bottomrule\end{tabular*}\par}
+\smallgap Les scores proches de 1 limitent la capacité à distinguer les modèles sur ce corpus.
+\end{columns}
+\source{Padhi et al. [2] ; Dynamiq [5] ; résultats internes [6]. Extrait IBM du support intermédiaire. MCC : catégorie du marchand.}
+\end{frame}
+\subsection{Protocole d'évaluation}
+\begin{frame}{Protocole d'évaluation de la fraude}
+\small L'évaluation respecte l'ordre chronologique des transactions pour reproduire une prédiction à partir des informations disponibles au moment du paiement.
+\par\vspace{2mm}
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\w/\c/\t in {0/3/mauve!20/1991 -- 13 mai 2017,3/3/mauve!45/14 mai 2017 -- 28 fév. 2018,6/2.5/mauve!20/Mars -- oct. 2018,8.5/3/rose/Oct. 2018 -- fév. 2020}{\draw[fill=\c,draw=white] (\x,0) rectangle ++(\w,.6);\node[font=\scriptsize] at (\x+\w/2,.3){\t};}
+\draw[arr] (0,-.18)--(11.9,-.18) node[right,font=\scriptsize]{Temps};
+
+\node[font=\small,text=bordeaux] at (3,.92){Pré-entraînement : avant le 01/03/2018};
+\draw[bordeaux,thick] (0,.72)--(6,.72);
+\node[font=\scriptsize] at (1.5,-.65){1 M lignes NVIDIA\\5\% retenus pour FT};
+\node[font=\scriptsize] at (4.5,-.65){Toutes les lignes\\pour FT};
+\node[font=\scriptsize] at (7.25,-.65){Validation\\1,06 M ; 1 526 fraudes};
+\node[font=\scriptsize] at (10,-.65){Test\\2,44 M ; 2 724 fraudes};
+\end{tikzpicture}\end{center}
+\smallgap
+\textbf{Évaluation.} L'Average Precision (AP) résume la précision aux différents niveaux de rappel (formule en annexe). Elle est adaptée à la rareté des fraudes ; un classement aléatoire donne une AP proche de 0,001 sur ce test.
+\smallgap
+\textbf{Historiques.} Les variables et séquences utilisées pour une transaction cible sont construites à partir des observations antérieures et du paiement courant.
+\source{[6] ; FT : fine-tuning. Découpage principal des modèles séquentiels ; la référence NVIDIA utilise un sous-ensemble distinct.}
+\end{frame}
+\section{Analyse expérimentale}
+\tocpage{3}{\subentry{3.1. Backbone et pré-entraînement}\subentry{3.2. Stratégies de spécialisation}\subentry{3.3. Disponibilité des labels}\subentry{3.4. Influence des données et robustesse}\subentry{3.5. Synthèse des performances}}
+\subsection{Backbone et pré-entraînement}
+\begin{frame}{Modèles supervisés et variables historiques}
+\small Les modèles de gradient boosting servent de référence pour distinguer l'apport des champs du paiement, des représentations apprises et des historiques.
+\par\vspace{.7mm}
+\begin{columns}[T,onlytextwidth]
+\column{.48\linewidth}
+\key{XGBoost}\par\smallgap
+\begin{center}\begin{tikzpicture}[node distance=1.2mm,flow/.append style={font=\scriptsize,minimum height=5.5mm,inner sep=.65mm}]
+\node[flow,text width=2.3cm](x){12 champs du paiement};\node[model,right=of x,text width=2cm](b){XGBoost};\draw[arr](x)--(b);
+\node[result,below=of x,text width=2.3cm](z){+ embedding NVIDIA\\(variante)};\draw[arr,dashed](z.east)-|(b.south);
+\end{tikzpicture}\end{center}
+\small Le classifieur utilise les champs de la transaction courante, seuls ou enrichis par le vecteur NVIDIA.
+\column{.49\linewidth}
+\key{CatBoost}\par\smallgap
+\begin{center}\begin{tikzpicture}[node distance=1.2mm,flow/.append style={font=\scriptsize,minimum height=5.5mm,inner sep=.65mm}]
+\node[flow,text width=2.3cm](x){12 champs du paiement};\node[flow,below=of x,text width=2.3cm](h){Historiques carte,\\client, marchand};\node[result,below=of h,text width=2.3cm](v){Variables historiques};\node[model,right=5mm of h,text width=1.8cm](b){CatBoost};\draw[arr](h)--(v);\draw[arr](x.east)-|(b.north);\draw[arr](v.east)-|(b.south);
+\end{tikzpicture}\end{center}
+\small 86 arbres, profondeur 6 ; réglage sur validation, puis réentraînement avec celle-ci.
+\end{columns}
+\vspace{.4mm}\key{Variables historiques utilisées par CatBoost}\par
+\begin{itemize}\item Première visite chez un marchand ou dans une ville (1 h, 24 h, 7 jours ou tout l'historique)\item Fréquence d'achats en ligne, erreurs et nombre de transactions\item Délai depuis le dernier paiement et montants sur 30 jours\end{itemize}
+\source{[6].}
+\end{frame}
+
+\begin{frame}{Architectures séquentielles et spécialisation}
+\small Le pré-entraînement utilise des séquences de 17 transactions d'un même client ou marchand, sans labels de fraude.
+\vspace{1mm}
+\begin{columns}[T,onlytextwidth]
+\column{.48\linewidth}
+\key{GRU -- 6,09 M paramètres}\par
+\centering\begin{tikzpicture}[x=1cm,y=1cm,flow/.append style={font=\scriptsize,minimum height=6mm,inner sep=1mm}]
+\node[flow,text width=1.5cm](x) at (0,0){Transactions\\$1,\ldots,t$};\node[model,text width=1.1cm](g) at (1.85,0){GRU};\node[result,text width=1.45cm](h) at (3.4,0){État $h_t$\\512 dim.};\draw[arr](x)--(g);\draw[arr](g)--(h);
+\foreach \y/\l in {.55/Montant,0/Marchand,-.55/Autres champs}{\node[flow,text width=1.1cm,minimum height=4mm,inner ysep=.5mm](f) at (5.05,\y){\l};\draw[arr](h.east)--(f.west);}
+\node[font=\tiny,text=gris] at (5.0,1.03){Transaction $t+1$};
+\end{tikzpicture}\par\raggedright
+\scriptsize Chaque transaction est la somme des 12 embeddings de ses champs. Le GRU prédit les 12 champs suivants via 12 têtes softmax (40 000 étapes).
+\column{.48\linewidth}
+\key{Transformer causal -- 6,15 M paramètres}\par
+\centering\begin{tikzpicture}[x=.79cm,y=.73cm,flow/.append style={font=\tiny,minimum height=5mm,inner sep=.8mm}]
+\foreach \i/\l in {0/SEP,1/Montant,2/Marchand,3/MCC,4/Heure,5/$\cdots$,6/SEP}{\node[flow,minimum width=7mm](a\i) at (\i,0){\l};}
+\node[model,text width=4.8cm,minimum height=7mm](b) at (3,.85){Transformer causal (4 blocs)};
+\foreach \i in {0,...,6}{\draw[arr](a\i.north)--(a\i.north|-b.south);}
+\foreach \i/\l in {0/Montant,1/Marchand,2/MCC,3/Heure,4/$\cdots$,5/SEP,6/$\cdots$}{\node[result,minimum width=7mm](c\i) at (\i,1.75){\l};\draw[arr](c\i.south|-b.north)--(c\i.south);}
+\end{tikzpicture}\par\raggedright
+\scriptsize 223 tokens pour 17 transactions avec séparateurs ; prédiction du token suivant. Représentation de dimension 256 ; 20 000 étapes de pré-entraînement.
+\end{columns}
+\vspace{.6mm}\key{Spécialisation commune}\par
+\centering\begin{tikzpicture}[x=1cm,y=.85cm,flow/.append style={font=\scriptsize,minimum height=4.5mm,inner sep=.5mm}]
+\node[flow,text width=2.5cm](u) at (0,.42){Client : 8 transactions + paiement};\node[flow,text width=2.5cm](m) at (0,-.42){Marchand : 8 transactions + paiement};
+\node[model,text width=1.7cm](g1) at (3,.42){GRU ou transformer};\node[model,text width=1.7cm](g2) at (3,-.42){Même réseau};
+\node[result,text width=1.55cm](e1) at (5.35,.42){Embedding client};\node[result,text width=1.55cm](e2) at (5.35,-.42){Embedding marchand};
+\node[flow,text width=1.7cm](c) at (7.8,0){Concaténation};\node[model,text width=1.7cm](p) at (10.15,0){MLP : score de fraude};
+\foreach \a/\b in {u/g1,m/g2,g1/e1,g2/e2,c/p}{\draw[arr](\a)--(\b);}\draw[arr](e1.east)--(c.west);\draw[arr](e2.east)--(c.west);
+\end{tikzpicture}\par\raggedright
+\scriptsize Fine-tuning complet du réseau et du MLP par entropie croisée binaire. Concaténation : 1 024 dimensions (GRU), 512 (transformer).
+\source{[6]. GRU : unité récurrente à portes ; MLP : perceptron multicouche. Fonctions objectives en annexe.}
+\end{frame}
+
+\begin{frame}{Timestral : adaptation aux transactions}
+\textbf{Timestral-5M (Mistral)} : 7 séries numériques par carte pour prévoir la transaction suivante.\par\vspace{2mm}
+\begin{columns}[T,onlytextwidth]
+\column{.48\linewidth}
+\key{Prévision}\smallgap
+\small\begin{tabular}{@{}lr@{}}\toprule Stratégie & Pinball loss\\\midrule Zero-shot & 0,1133\\Tête seule & 0,1123\\Complet + L2 vers poids initiaux & 0,1111\\LoRA (rang 8) & 0,1074\\Fine-tuning complet & \textbf{0,1049}\\\bottomrule\end{tabular}
+\smallgap
+{\scriptsize Une pinball loss faible indique une meilleure prévision des quantiles (formule en annexe).}
+\column{.48\linewidth}
+\key{Détection de fraude}\smallgap
+\small\begin{tabular}{@{}lr@{}}\toprule Approche & AP\\\midrule Erreur de prévision & 0,005\\LoRA + MLP (validation) & $\leq 0,14$\\GRU (validation) & 0,91\\\bottomrule\end{tabular}
+\smallgap
+Les séries numériques ne contiennent pas les catégories de marchand, le MCC ou l'État du marchand. Cette différence de représentation constitue une hypothèse explicative des faibles performances en fraude.
+\end{columns}
+\takeaway{L'adaptation améliore la prévision, mais pas suffisamment la détection de fraude. Timestral n'est pas retenu pour la suite.}
+\source{[6] ; résultat de prévision et résultat de classification évaluent des objectifs distincts.}
+\end{frame}
+
+\begin{frame}{Objectifs de pré-entraînement}
+\small Deux objectifs auto-supervisés sont comparés avec un transformer de 6,15 M paramètres, sur les mêmes données et avec 20 000 étapes, puis fine-tuning complet. Le GRU sert de référence à budget comparable.
+\par\vspace{2mm}
+\begin{columns}[T,onlytextwidth]
+\column{.49\linewidth}
+\key{Modélisation causale (CLM)}\par
+\begin{center}\begin{tikzpicture}[x=.75cm,y=.75cm]
+\foreach \i in {0,...,4}{\def\myfill{mauve!20}\ifnum\i=4\relax\def\myfill{rose}\fi\node[flow,minimum width=6mm,minimum height=6mm,inner sep=1mm,font=\scriptsize,fill=\myfill] (x\i) at (\i,0){\ifnum\i=4 ?\else $x_{\i}$\fi};}\foreach \i in {0,...,3}{\draw[arr](x\i.north) to[bend left=22](x4.north);}\end{tikzpicture}\end{center}
+\vspace{1mm}
+Prédire le prochain token à partir du passé.
+\column{.49\linewidth}
+\key{Reconstruction masquée (MLM)}\par
+\begin{center}\begin{tikzpicture}[x=.75cm,y=.75cm]
+\foreach \i in {0,...,4}{\def\myfill{mauve!20}\ifnum\i=2\relax\def\myfill{rose}\fi\node[flow,minimum width=6mm,minimum height=6mm,inner sep=1mm,font=\scriptsize,fill=\myfill] (x\i) at (\i,0){\ifnum\i=2 ?\else $x_{\i}$\fi};}\foreach \i in {0,1,3,4}{\draw[arr](x\i.north) to[out=90,in=90,looseness=.65](x2.north);}\end{tikzpicture}\end{center}
+\vspace{1mm}
+Reconstruire 15\% des champs masqués.
+\end{columns}
+\smallgap
+\par\centering\begin{tabular}{lcc}\toprule Modèle & AP validation & AP test\\\midrule Transformer causal & \textbf{0,966} & \textbf{0,946}\\Transformer masqué & 0,903 & 0,848\\GRU (taille et étapes comparables) & 0,877 & 0,856\\\bottomrule\end{tabular}\par
+\raggedright\takeaway{La modélisation causale obtient la meilleure AP sur le test à nombre d'étapes comparable.}\source{[6]. Fonctions objectives en annexe.}
+\end{frame}
+\subsection{Stratégies de spécialisation}
+\begin{frame}{Influence de la stratégie de spécialisation}
+\subtitleline{Expérience préliminaire : transformer causal, 1 200 étapes, historiques client et marchand, 35 000 lignes}
+\begin{columns}[T,onlytextwidth]
+\column{.48\linewidth}
+\textbf{Backbone gelé} : seule la tête de classification est entraînée sur les embeddings.
+\smallgap
+\textbf{LoRA} : les poids $W_0$ sont gelés ; une mise à jour de rang faible est apprise : $W=W_0+BA$ (rang 8).
+\smallgap
+\textbf{Fine-tuning complet} : tous les paramètres du réseau et de la tête sont entraînés avec la perte de fraude.
+\column{.48\linewidth}
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \y/\n/\v/\s in {3/Complet/.252/0{,}252,2/LoRA/.144/0{,}144,1/Gelé + SVM/.032/0{,}032,0/Gelé + logistique/.027/0{,}027}{\node[anchor=east,font=\scriptsize] at (0,\y*.8){\n};\fill[bordeaux] (0,\y*.8-.18) rectangle ({\v*10},\y*.8+.18);\node[anchor=west,font=\scriptsize] at ({\v*10+.08},\y*.8){\s};}
+\draw[gris] (0,-.42)--(3,-.42);\foreach \x in {0,1,2,3}{\node[font=\scriptsize,below] at (\x,-.42){\pgfmathparse{\x/10}\pgfmathprintnumber[fixed,precision=1,use comma]{\pgfmathresult}};}\node[font=\scriptsize] at (1.5,-.95){AP};
+\end{tikzpicture}\end{center}
+\end{columns}
+\takeaway{Le fine-tuning complet obtient l'AP la plus élevée dans cette expérience de petite échelle.}
+\source{[6,7] ; les classifieurs diffèrent entre certaines stratégies.}
+\end{frame}
+\subsection{Disponibilité des labels}
+\begin{frame}{Efficacité en situation de rareté des labels}
+\renewcommand{\arraystretch}{.85}\small Évaluer l'apport des embeddings NVIDIA à budget de labels identique (103 200 transactions IBM, benchmark CPU).
+\par\vspace{1mm}
+\begin{columns}[T,onlytextwidth]
+\column{.45\linewidth}
+\key{Protocole}\par\vspace{.5mm}
+\scriptsize Pour chaque budget, comparer les trois types d'entrées sur un même sous-échantillon annoté du train ; validation et test fixes.
+\par\vspace{.25mm}
+{\scriptsize\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}\toprule Ensemble & Transactions & Fraudes\\\midrule Train & 61 920 & 72\\Validation & 15 480 & 26\\Test & 25 800 & 30\\\bottomrule\end{tabular*}\par}
+\vspace{.25mm} Budgets : 25\%, 50\%, 100\% du train. Les budgets de 1\%, 5\%, 10\% sont exclus car certains tirages contiennent moins de cinq fraudes.
+\par\vspace{.3mm}\key{AP moyenne par budget}\par
+{\scriptsize\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule Entrées & 25\% & 50\% & 100\%\\\midrule Tabulaire & \textbf{0,843}&\textbf{0,842}&\textbf{0,868}\\TFM &0,202&0,310&0,291\\Tabulaire + TFM &0,789&0,811&0,859\\\midrule Gain hybride & $-0,054$ & $-0,031$ & $-0,009$\\\bottomrule\end{tabular*}\par}
+\column{.53\linewidth}
+\centering\includegraphics[width=.94\linewidth]{assets/courbe_ap.png}\par
+\vspace{.3mm}\raggedright\scriptsize \textbf{Signal géographique :} la règle « marchand en Italie » atteint 0,715 d'AP (27/30 fraudes associées).
+\end{columns}
+\takeaway{Aucun gain moyen des embeddings sur les budgets étudiés, malgré des gains pour certains tirages.}
+\source{Expérience 1, résultats internes. Bandes de variation : mesure de dispersion non précisée.}
+\end{frame}
+\subsection{Influence des données et robustesse}
+\begin{frame}{Influence des informations transactionnelles}
+\end{frame}
+
+\begin{frame}{Influence de la période d'apprentissage}
+\small Avant mai 2017, 19,5 M transactions contiennent 24 924 fraudes (0,13\%). L'échantillon NVIDIA de 1 M conserve ces fraudes et sous-échantillonne les transactions légitimes (2,5\% de fraude). Les anciennes fraudes domineraient le fine-tuning si cet échantillon était utilisé en entier.
+\par\vspace{2mm}
+\par\centering\begin{tabular}{lrrrrrr}\toprule Anciennes lignes & 0\% & 2\% & 5\% & 10\% & 20\% & 50\%\\\midrule AP validation & \textbf{0,918}&0,903&0,914&0,885&0,851&0,834\\AP test & 0,778&0,866&\textbf{0,889}&0,861&0,838&0,825\\\bottomrule\end{tabular}\par
+{\scriptsize GRU, 40 000 étapes de pré-entraînement, trois initialisations.}\par
+\par\vspace{3mm}\raggedright
+\begin{itemize}\item Les fraudes anciennes (24,9k) sont beaucoup plus nombreuses que les fraudes récentes ($\sim$600) dans les données d'apprentissage\item La meilleure AP de validation est obtenue à 0\%, tandis que la meilleure AP test est obtenue à 5\%\item La configuration à 5\% a été retenue dans les expériences principales ; la sélection n'est pas fondée sur la seule validation\end{itemize}
+\source{[6] ; analyse exploratoire de la proportion d'anciennes transactions.}
+\end{frame}
+
+\begin{frame}{Robustesse temporelle et généralisation}
+\small Un modèle est entraîné pour chaque année de test à partir de données antérieures. La validation couvre novembre--décembre de l'année précédente.
+\par\vspace{2mm}
+\begin{center}\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\w/\col/\lab in {0/3.5/mauve!15/Pré-entraînement,3.5/3.4/mauve!40/Fine-tuning (24 ou 10 mois),6.9/1.6/mauve!20/Val.,8.5/2.4/rose/Test année $T$}{\draw[fill=\col,draw=white] (\x,0) rectangle ++(\w,.6);\node[font=\scriptsize] at (\x+\w/2,.3){\lab};}\draw[arr](0,-.15)--(11.3,-.15);
+\end{tikzpicture}\end{center}
+\par\centering\begin{tabular}{lccccc}\toprule Année & 2004 & 2008 & 2011 & 2014 & 2016\\\midrule GRU, FT 24 mois & 0,29 & 0,63 & 0,83 & 0,92 & 0,80\\GRU, FT 10 mois & -- & 0,63 & 0,80 & 0,86 & 0,76\\\bottomrule\end{tabular}\par
+\par\vspace{2mm}\raggedright
+\begin{itemize}\item Clients non observés à l'entraînement : AP du GRU de 0,889 à 0,753\item Découpage aléatoire : CatBoost 0,842 contre 0,305 en chronologique\item Faible nombre de fraudes certaines années (55 en 2011) : estimation plus incertaine\end{itemize}
+\raggedright\source{[6] ; AP test. FT : fine-tuning ; validation et test temporels.}
+\end{frame}
+\subsection{Synthèse des performances}
+\begin{frame}{Synthèse des performances}
+\subtitleline{Configurations évaluées sur le test chronologique IBM (2,44 M transactions, sauf référence NVIDIA)}
+\begin{columns}[T,onlytextwidth]
+\column{.68\linewidth}
+\begin{tikzpicture}[x=.85cm,y=.60cm]
+\apbar{6}{Transformer causal, complet}{.948}{rouge}
+\apbar{5}{GRU, complet}{.889}{mauve}
+\apbar{4}{CatBoost + historique}{.860}{mauve}
+\apbar{3}{Transformer masqué, complet}{.848}{mauve}
+\apbar{2}{GRU gelé + XGBoost}{.472}{mauve}
+\apbar{1}{NVIDIA + XGBoost*}{.246}{mauve}
+\apbar{0}{XGBoost, champs}{.210}{mauve}
+\draw[gris] (0,-.5)--(6,-.5);\foreach \x/\l in {0/0,3/0{,}5,6/1}{\draw[gris](\x,-.5)--(\x,-.6) node[below,font=\scriptsize]{\l};}\node[font=\scriptsize] at (3,-1.45){AP test};
+\end{tikzpicture}
+\column{.29\linewidth}
+\focus{0,948 $\pm$ 0,002}\par\smallgap
+\small 3 initialisations du fine-tuning sur un même checkpoint.\par\smallgap
+Environ 2 270 fraudes sur 2 724 dans les 0,1\% premières alertes.\par\smallgap
+CatBoost, champs seuls (lignes récentes) : 0,899, non retenu en validation.
+\end{columns}
+\smallgap\small Les scores comparent les configurations retenues. GRU : 1,2k, 14k et 40k étapes, AP 0,76, 0,86 et 0,89 ; transformer : 20k étapes.
+\source{[6] ; * NVIDIA : AP 0,246 sur 2,34 M transactions selon la documentation du dépôt ; référence champs seuls sur ce sous-ensemble : 0,212 (baseline globale : 0,210).}
+\end{frame}
+\section{Discussion et bilan}
+\tocpage{4}{\subentry{4.1. Limites}\subentry{4.2. Bilan et perspectives}}
+\subsection{Limites}
+\begin{frame}{Limites}
+\small Les performances doivent être interprétées au regard des propriétés des données et des conditions d'évaluation.
+\par\vspace{2mm}
+\key{Représentativité des données}\par
+\begin{itemize}
+\item Données synthétiques : une règle « État du marchand = Italie » atteint une AP de 0,764 sur le test principal et de 0,715 sur le test de l'expérience 1
+\item Dans l'expérience 1, les fraudes associées à l'Italie représentent 72/72 (train), 26/26 (validation) et 27/30 (test)
+\item Concentration des fraudes par carte et par période ; aucune fraude en janvier--février 2020, novembre--décembre 2006 et 2012
+\end{itemize}
+\key{Portée de l'évaluation}\par
+\begin{itemize}
+\item Variabilité selon la période et les clients ; seulement 55 fraudes en 2011
+\item Audit temporel rapporté par l'équipe : découpages chronologiques et historiques antérieurs uniquement ; choix de 5\% d'anciennes transactions à confirmer sur une période indépendante
+\item Trois initialisations du transformer à partir du même checkpoint : dispersion limitée au fine-tuning
+\item L'expérience de rareté des labels ne couvre pas les budgets inférieurs à 25\% ; la transférabilité multitâche n'a pas encore été évaluée
+\end{itemize}
+\source{[6] ; expérience 1, résultats internes. Les deux valeurs de la règle géographique proviennent de jeux de test différents.}
+\end{frame}
+\subsection{Bilan et perspectives}
+\begin{frame}{Bilan}
+\begin{columns}[T,onlytextwidth]
+\column{.315\linewidth}
+{\color{bordeaux}\bfseries Principales conclusions}\par\vspace{1.5mm}{\color{bordeaux}\hrule height .55pt}\vspace{2mm}
+\small\begin{itemize}
+\item Le transformer causal obtient la meilleure AP parmi les configurations principales retenues
+\item Le fine-tuning complet est le plus performant dans l'expérience préliminaire
+\item Aucun gain moyen des embeddings NVIDIA sur les trois budgets de labels évalués
+\end{itemize}
+\column{.315\linewidth}
+{\color{rouge}\bfseries Limites}\par\vspace{1.5mm}{\color{rouge}\hrule height .55pt}\vspace{2mm}
+\small\begin{itemize}
+\item Corrélations propres aux données synthétiques
+\item Variabilité temporelle et entre clients
+\item Nombre limité de fraudes et absence d'évaluation à très faible budget de labels
+\end{itemize}
+\column{.315\linewidth}
+{\color{bleu}\bfseries Perspectives}\par\vspace{1.5mm}{\color{bleu}\hrule height .55pt}\vspace{2mm}
+\small\begin{itemize}
+\item Neutralisation des informations potentiellement biaisées
+\item Pré-entraînement plus long (80k étapes) et évaluation sur plusieurs périodes
+\item Évaluation sur données réelles et extension à d'autres tâches financières
+\end{itemize}
+\end{columns}
+\source{Résultats internes [6] et expérience 1.}
+\end{frame}
+
+\appendix
+\section{Annexes}
+\begin{frame}{Fonctions objectives et métriques}
+\small
+\begin{columns}[T,onlytextwidth]
+\column{.49\linewidth}
+\key{Pré-entraînement}\par
+Prédiction causale du token $x_t$ :
+\[\mathcal L_{\rm CLM}=-\sum_t\log p_\theta(x_t\mid x_{<t}).\]
+Reconstruction des positions masquées $\mathcal M$ de la séquence $\widetilde{x}$ :
+\[\mathcal L_{\rm MLM}=-\sum_{i\in\mathcal M}\log p_\theta(x_i\mid\widetilde{x}).\]
+GRU : $h_t$ est l'état récurrent ; $x_{t+1,j}$ le champ $j$ de la transaction suivante.
+\[\mathcal L_{\rm GRU}=-\frac{\sum_{t=1}^{T-1}\sum_{j=1}^{12}\log p_\theta(x_{t+1,j}\mid h_t)}{12(T-1)}.\]
+\column{.49\linewidth}
+\key{Classification et prévision}\par
+Entropie croisée binaire : $y$ label, $q$ probabilité prédite.
+\[\ell(y,q)=-y\log q-(1-y)\log(1-q).\]
+Average precision : $P_n$ et $R_n$ sont la précision et le rappel au seuil $n$.
+\[\mathrm{AP}=\sum_n (R_n-R_{n-1})P_n.\]
+Pinball loss pour le quantile $\tau$ et l'erreur $e=y-\hat y_\tau$ :
+\[\rho_\tau(e)=\max(\tau e,(\tau-1)e).\]
+\end{columns}
+\source{[2,3,4,6].}
+\end{frame}
+\section{Références}
+\begin{frame}{Références bibliographiques}
+\small\begin{enumerate}
+\item Bommasani et al. (2021). \emph{On the Opportunities and Risks of Foundation Models}. \href{https://arxiv.org/abs/2108.07258}{arXiv:2108.07258}
+\item Padhi et al. (2021). \emph{Tabular Transformers for Modeling Multivariate Time Series}. ICASSP. \href{https://arxiv.org/abs/2011.01843}{arXiv:2011.01843}
+\item NVIDIA AI Blueprints. \emph{Transaction Foundation Model}. \href{https://github.com/NVIDIA-AI-Blueprints/transaction-foundation-model}{Dépôt GitHub}
+\item Ostroukhov et al. (2026). \emph{PRAGMA: Revolut Foundation Model}. \href{https://arxiv.org/abs/2604.08649v2}{arXiv:2604.08649v2}
+\item Dynamiq. \emph{Pragmatiq}. \href{https://github.com/dynamiq-ai/pragmatiq}{Dépôt GitHub}
+\item Arfire, Darfaf. \emph{Transaction Foundation Models}, résultats expérimentaux du projet (déc. 2026).
+\item Hu et al. (2022). \emph{LoRA: Low-Rank Adaptation of Large Language Models}. ICLR. \href{https://arxiv.org/abs/2106.09685}{arXiv:2106.09685}
+\item Wu, B. (2026). \emph{Build Your Own Transaction Foundation Model for Financial Intelligence}. \href{https://developer.nvidia.com/blog/build-your-own-transaction-foundation-model-for-financial-intelligence/}{Article NVIDIA}
+\end{enumerate}
+\end{frame}
+\end{document}

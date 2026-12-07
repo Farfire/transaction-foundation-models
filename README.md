@@ -33,33 +33,18 @@ Test: every transaction from 2018-10-12 to Feb 2020, **2,442,795 rows, 2,724 fra
 
 Caveats: the 3 transformer seeds share one pretrained checkpoint (fine-tuning noise only). The rule "merchant state = Italy" alone scores 0.764 AP on this test (2,573 of the 2,724 frauds), so the dataset rewards a simulator artefact. On unseen customers (grouped-by-user split) the GRU drops to 0.753 AP. TabFormer is synthetic, and its fraud comes in bursts on the same card, which favours sequence models. See [approach 10](approaches/10_evaluation_and_leakage/README.md).
 
+Latest input analysis: [fraud variable audit](meetings/03_2026-11-19_to_2026-12-03/reports/fraud-variables/README.md), with its [exact metrics](meetings/03_2026-11-19_to_2026-12-03/reports/fraud-variables/metrics.json) and [reproduction script](scripts/r4_fraud_variables.py). Its frozen-checkpoint perturbations are diagnostic on a weighted sample; full-test scores use the archived predictions.
+
 Every experiment is indexed in [EXPERIMENTS.md](EXPERIMENTS.md); every score with its script is in [RESULTS.md](RESULTS.md).
+
+## Presentations
+
+- [SIA project presentation (Dec 3)](SIA_presentation.pdf)
+- [Results-focused presentation (Dec 3)](meetings/03_2026-11-19_to_2026-12-03/reports/presentation_2026-12-03/report_2026-12-03.pdf)
 
 ## Reproduce
 
-Python 3.12. Data, weights and third-party code are downloaded locally and never committed. GPU training ran on Google Colab (L4 / T4).
-
-```bash
-python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-git clone https://github.com/NVIDIA-AI-Blueprints/transaction-foundation-model.git vendor/nvidia
-git -C vendor/nvidia checkout 04ffa4d3f216b2b6d21bc875ef3c815cbf6b3547
-bash scripts/download.sh                      # IBM TabFormer + NVIDIA weights, checksum-verified
-python scripts/tabformer.py prepare           # fixed chronological splits
-python scripts/r3_history.py --big            # past-only customer / merchant histories
-python scripts/r3_colab_export.py             # data/colab/ibm_events.npz for the GPU run
-```
-
-On a GPU (Colab), pretrain and fine-tune the best model (plan `name:hidden:steps:layers:d:arch`; `hidden` is unused by the transformer), then the 40k-step GRU:
-
-```bash
-python scripts/r3_colab_train.py --data data/colab/ibm_events.npz --baseline data/r3_fm/gru.pt --work out/tf \
-    --no-baseline --split recent --old-frac 0.05 --plans tcausal:0:20000:4:256:causal
-python scripts/r3_colab_train.py --data data/colab/ibm_events.npz --baseline data/r3_fm/gru.pt --work out/gru \
-    --no-baseline --split recent --old-frac 0.05 --plans h512r:512:40000
-```
-
-Runs are resumable (each stage is skipped when its output exists). Point `COLAB_DRIVE_DIR` at the synced output folder, then collect the scores with `python scripts/r4_collect.py`. Each approach README lists its scripts and result files.
+The [December 3 reproduction guide](reproduce/README.md) collects the IBM download, exact input pipeline, original GPU training settings, and commands for evaluating the published models. It includes a [checkpoint release](https://github.com/Farfire/transaction-foundation-models/releases/tag/sia-status-2026-12-03) with the two pretrained initializations and all six fine-tuned models. See the [December 3 status](status_2026-12-03/README.md) for the scores and benchmark limitations.
 
 ## Repository layout
 

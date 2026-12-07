@@ -40,3 +40,5 @@ Status values: **tested** (done, conclusion reached), **not tested** (planned, n
 
 - [Fraud variable audit](meetings/03_2026-11-19_to_2026-12-03/reports/fraud-variables/README.md) · [Week 2026-W49 notes](meetings/03_2026-11-19_to_2026-12-03/week_2026-W49_nov30-dec03.md) · [Aggregate metrics](meetings/03_2026-11-19_to_2026-12-03/reports/fraud-variables/metrics.json).
 - The headline model remains the causal transformer (0.948 AP across three fine-tuning seeds). On the fixed test, its AP outside raw Italy is 0.714–0.799, against 0.455–0.465 for the 40k-step GRU and 0.000487 for the selected CatBoost. No new model trained or selected.
+
+- **2026-12-03 19:02**: Added the [December 3 reproduction guide](reproduce/README.md), covering the checksum-verified IBM download, exact tokenizer and cohort preparation, checkpoint evaluation, and training recipes. Included run records and checksums for two pretrained initializations and six fine-tuned checkpoints.

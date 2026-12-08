@@ -457,3 +457,21 @@ Read from the saved per-seed result JSONs for the fixed 2,442,795-row IBM TabFor
 | Method | Protocol | Validation AP / ROC-AUC | Test AP / ROC-AUC | Script / result |
 |---|---|---|---|---|
 | Isolation Forest, seven features, no raw IDs | 200k pre-cutoff transactions, unsupervised fit, 2,442,795-row fixed chronological test | 0.004648 / 0.697947 | 0.004577 / 0.670417 | [Script](scripts/r4_isolation_forest.py), [metrics](results/r4/isolation_forest.json) |
+
+## 2026-12-08 · Berka downstream heads
+
+234 completed loans, 31 B outcomes, 25 outer folds and fold-local tuning. [Script](scripts/r4_berka_heads.py) · [metrics](results/r3/berka/head_comparison.json)
+
+| Inputs | Head | Mean AP | Mean ROC-AUC |
+|---|---|---:|---:|
+| aggregates | logistic | 0.571353 | 0.801319 |
+| aggregates | random_forest | 0.529346 | 0.793220 |
+| aggregates | xgboost | 0.597603 | 0.793579 |
+| transformer | logistic | 0.358430 | 0.662257 |
+| transformer | pca_logistic | 0.571085 | 0.797922 |
+| transformer | random_forest | 0.298944 | 0.630889 |
+| transformer | xgboost | 0.573685 | 0.803012 |
+| gru | logistic | 0.386395 | 0.671479 |
+| gru | pca_logistic | 0.592208 | 0.817785 |
+| gru | random_forest | 0.281545 | 0.616925 |
+| gru | xgboost | 0.452856 | 0.710497 |

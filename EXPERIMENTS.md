@@ -19,6 +19,7 @@ Status values: **tested** (done, conclusion reached), **not tested** (planned, n
 | 11 | PaySim as a second fraud benchmark | Nov 28 | 0.410 (no balance columns) | tested | dropped: simulator artefact, no customer history | [RESULTS.md](RESULTS.md) |
 | 12 | Fraud foundation-model transfer to Berka credit risk | Dec 7 | 0.571 aggregates-only; 0.403 mean with fraud-fine-tuned Transformer (25-fold CV) | tested | dropped for this transfer setup | [12_berka_foundation_transfer](approaches/12_berka_foundation_transfer/README.md) |
 | 13 | Isolation Forest on IBM TabFormer | Dec 8 | 0.004577 | tested | unsupervised reference only | [13_isolation_forest](approaches/13_isolation_forest/README.md) |
+| 14 | Berka downstream classifiers and PCA | Dec 8 | 0.597603 AP aggregate-only XGBoost | tested | no clear embedding gain | [14_berka_head_comparison](approaches/14_berka_head_comparison/README.md) |
 
 ## Ideas pending (not tested)
 
@@ -98,3 +99,9 @@ Status values: **tested** (done, conclusion reached), **not tested** (planned, n
 - IBM Isolation Forest, approach 13: trained on 200k earlier transactions without labels and scored the fixed 2.44M test. Validation AP 0.004647531955820256 and ROC-AUC 0.6979467714679606. Test AP 0.004577001640637636 and ROC-AUC 0.6704173617029827. This configuration is an unsupervised reference. See [approach 13](approaches/13_isolation_forest/README.md) and [metrics](results/r4/isolation_forest.json).
 - Berka audit: 256 Transformer or 512 GRU embedding dimensions are concatenated with 22 aggregates. The existing head standardizes and fits regularized logistic regression without PCA. Only amount rank, weekday and month reach the encoder. IDs serve as join or ordering keys. The archived IBM fraud encoders use customer ID, card index and merchant hash tokens.
 - Proposed Berka comparison: keep the current logistic reference, try PCA before logistic regression (fit scaling and PCA within training folds), and compare shallow XGBoost and Random Forest using identical folds and features with and without embeddings. Separately look for a larger credit dataset with dated outcomes and pre-loan transaction histories. A clean IBM encoder test would mask identity fields in training and evaluation. No new Berka model was fit.
+
+## 2026-12-08 11:55 CET · Berka heads, input audit and dataset shortlist
+
+- Compared logistic, Random Forest and XGBoost with and without the frozen seed 42 IBM encoders. Tested fold-local PCA plus logistic on the embeddings. Aggregate-only XGBoost had the highest mean AP (0.597603). PCA plus logistic recovered most of the loss from full embeddings. GRU PCA plus logistic reached 0.592208 AP and the highest ROC-AUC (0.817785). Transformer PCA plus logistic reached 0.571085 AP. These small differences on overlapping folds and 31 positives do not establish an embedding gain.
+- Verified the IBM dollar bins and Berka account-rank bins. Documented all 53 columns of the local export. Recommended testing continuous amounts and training without raw identity tokens on the next encoder run. Shortlisted Home Credit Default Risk and Home Credit Model Stability.
+- [Approach](approaches/14_berka_head_comparison/README.md), [metrics](results/r3/berka/head_comparison.json).

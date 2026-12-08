@@ -26,3 +26,12 @@ The active focus is credit risk on the Czech PKDD'99 Berka dataset. These are go
 - **Still limited:** the frozen model can use only amount, weekday and month through the current input adapter. The chronological test has only 3 defaults, so it cannot support a reliable future-period score. See [the recorded metrics](../../results/r3/berka/foundation_eval.json).
 - **Not started:** practical interpretability analysis and a full-field adaptation method.
 - **Transfer follow-up completed (Dec 7):** compared pretrained and fraud-fine-tuned Transformer and GRU encoders. Neither improved on aggregates with the current three-field adapter; a Berka-specific input method remains untested. See [approach 12](../../approaches/12_berka_foundation_transfer/README.md).
+
+## Larger dataset shortlist (Dec 8)
+
+- **First choice for credit transfer:** [Home Credit Default Risk](https://www.kaggle.com/c/home-credit-default-risk/data), about 308k labeled applications plus installment events and monthly credit card and bureau histories. Most relevant public option found for sequence transfer. Check timing fields and access before using it. [Community mirror](https://huggingface.co/datasets/mohameddhameem/home-credit-default-risk).
+- **First choice for chronological credit validation:** [Home Credit Credit Risk Model Stability](https://www.kaggle.com/c/home-credit-credit-risk-model-stability/data), about 1.53M labeled applications, decision dates/weeks and linked prior application and bureau records. Check which dated records can form comparable input sequences.
+- **Mortgage monitoring benchmark:** [Fannie Mae Single-Family Loan Performance](https://capitalmarkets.fanniemae.com/credit-risk-transfer/fannie-mae-single-family-loan-performance-data), origination features plus monthly performance after acquisition. Suitable for predicting future delinquency from servicing history.
+- **Separate fraud track:** [Feedzai Bank Account Fraud](https://github.com/feedzai/bank-account-fraud) for account-opening fraud on synthetic tabular data, or [IBM AML-Data](https://github.com/IBM/AML-Data) for synthetic transaction sequences labeled for money laundering.
+
+- **Berka head follow-up:** aggregate-only XGBoost led on AP (0.598). GRU with PCA plus logistic reached 0.592 AP and 0.818 ROC-AUC. The small cohort and one fixed seed leave the transfer result inconclusive. [Approach 14](../../approaches/14_berka_head_comparison/README.md).

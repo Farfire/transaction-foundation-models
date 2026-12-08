@@ -451,3 +451,9 @@ Read from the saved per-seed result JSONs for the fixed 2,442,795-row IBM TabFor
 |---|---|---:|---|---:|---|
 | Causal Transformer | 0.947199 / 0.949481 / 0.945978 | **0.947553 ± 0.001778** | 0.999602 / 0.999551 / 0.999580 | **0.999578 ± 0.000025** | [`causal_transformer_seed_*.json`](reproduce/reference/) |
 | GRU h512 L2, 40k pretraining steps | 0.885984 / 0.891557 / 0.888262 | **0.888601 ± 0.002802** | 0.999348 / 0.999293 / 0.999023 | **0.999221 ± 0.000174** | [`gru_seed_*.json`](reproduce/reference/) |
+
+## 2026-12-08 · Isolation Forest on IBM fraud
+
+| Method | Protocol | Validation AP / ROC-AUC | Test AP / ROC-AUC | Script / result |
+|---|---|---|---|---|
+| Isolation Forest, seven features, no raw IDs | 200k pre-cutoff transactions, unsupervised fit, 2,442,795-row fixed chronological test | 0.004648 / 0.697947 | 0.004577 / 0.670417 | [Script](scripts/r4_isolation_forest.py), [metrics](results/r4/isolation_forest.json) |

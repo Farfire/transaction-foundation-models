@@ -1,0 +1,28 @@
+{
+  "features": [
+    "amount",
+    "online",
+    "error",
+    "newm",
+    "newc",
+    "hour",
+    "weekday"
+  ],
+  "fit_rows": 200000,
+  "seed": 42,
+  "n_estimators": 100,
+  "max_samples": 256,
+  "test_digest": "aaa9fb34a6a63301",
+  "validation": {
+    "rows": 2435982,
+    "frauds": 2109,
+    "ap": 0.004647531955820256,
+    "roc_auc": 0.6979467714679606
+  },
+  "test": {
+    "rows": 2442795,
+    "frauds": 2724,
+    "ap": 0.004577001640637636,
+    "roc_auc": 0.6704173617029827
+  }
+}

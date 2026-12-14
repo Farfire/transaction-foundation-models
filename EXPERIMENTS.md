@@ -105,3 +105,8 @@ Status values: **tested** (done, conclusion reached), **not tested** (planned, n
 - Compared logistic, Random Forest and XGBoost with and without the frozen seed 42 IBM encoders. Tested fold-local PCA plus logistic on the embeddings. Aggregate-only XGBoost had the highest mean AP (0.597603). PCA plus logistic recovered most of the loss from full embeddings. GRU PCA plus logistic reached 0.592208 AP and the highest ROC-AUC (0.817785). Transformer PCA plus logistic reached 0.571085 AP. These small differences on overlapping folds and 31 positives do not establish an embedding gain.
 - Verified the IBM dollar bins and Berka account-rank bins. Documented all 53 columns of the local export. Recommended testing continuous amounts and training without raw identity tokens on the next encoder run. Shortlisted Home Credit Default Risk and Home Credit Model Stability.
 - [Approach](approaches/14_berka_head_comparison/README.md), [metrics](results/r3/berka/head_comparison.json).
+
+## 2026-12-14 17:23 CET · Meeting objectives and documentation audit
+
+- Reviewed the active goals, last week's report, results, and December 3 Notion record. The A/B target, baseline comparison and split feasibility check are complete. Point-in-time audit and underwriting interpretation are partial. Individual loan explanations and a larger chronological benchmark remain open. Shortlisted Home Credit candidates have not been benchmarked.
+- The December 3 Notion action list preserves the original IEEE-CIS and Yassine scope. The active repository goals reflect Fabian's later decision to prioritize Berka. This audit produced no new model scores.

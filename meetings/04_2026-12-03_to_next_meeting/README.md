@@ -14,3 +14,4 @@ See [GOALS.md](GOALS.md). The main thread is to evaluate the Berka completed-loa
 
 - [week_2026-W49_dec03-06.md](week_2026-W49_dec03-06.md) (Dec 3 after meeting 4 – Dec 6)
 - [week_2026-W50.md](week_2026-W50.md) (Dec 7–13)
+- [week_2026-W51.md](week_2026-W51.md) (Dec 14–20)

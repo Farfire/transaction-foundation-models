@@ -20,6 +20,7 @@ Status values: **tested** (done, conclusion reached), **not tested** (planned, n
 | 12 | Fraud foundation-model transfer to Berka credit risk | Dec 7 | 0.571 aggregates-only; 0.403 mean with fraud-fine-tuned Transformer (25-fold CV) | tested | dropped for this transfer setup | [12_berka_foundation_transfer](approaches/12_berka_foundation_transfer/README.md) |
 | 13 | Isolation Forest on IBM TabFormer | Dec 8 | 0.004577 | tested | unsupervised reference only | [13_isolation_forest](approaches/13_isolation_forest/README.md) |
 | 14 | Berka downstream classifiers and PCA | Dec 8 | 0.597603 AP aggregate-only XGBoost | tested | no clear embedding gain | [14_berka_head_comparison](approaches/14_berka_head_comparison/README.md) |
+| 15 | Home Credit static benchmark | Dec 14 | 0.051971 average precision, chronological | tested | kept as static reference | [15_home_credit_static](approaches/15_home_credit_static/README.md) |
 
 ## Ideas pending (not tested)
 
@@ -110,3 +111,10 @@ Status values: **tested** (done, conclusion reached), **not tested** (planned, n
 
 - Reviewed the active goals, last week's report, results, and December 3 Notion record. The A/B target, baseline comparison and split feasibility check are complete. Point-in-time audit and underwriting interpretation are partial. Individual loan explanations and a larger chronological benchmark remain open. Shortlisted Home Credit candidates have not been benchmarked.
 - The December 3 Notion action list preserves the original IEEE-CIS and Yassine scope. The active repository goals reflect Fabian's later decision to prioritize Berka. This audit produced no new model scores.
+
+## 2026-12-14 17:51 CET · Berka timing audit and Home Credit static baseline
+
+- Verified 55 same-day transactions across 40 Berka loans were excluded. Before the final chronological cutoff, 28 earlier loans eventually had status B, but only nine had reached scheduled maturity. The 47 final loans contain three B. Scheduled maturity is a proxy for label availability, and the data lacks a separately timestamped decision.
+- Loan terms alone scored 0.338272 average precision versus 0.571353 with the full 22 features on the same repeated folds. Extracted exact contribution breakdowns for two held-out predictions. [Approach 14](approaches/14_berka_head_comparison/README.md), [metrics](results/r3/berka/berka_timing.json).
+- Home Credit chronological static baseline ran on Slurm job 13773 in SIA's own directory and environment. On 151,707 final-week cases with 3,215 defaults, logistic scored 0.038950 average precision and histogram gradient boosting scored 0.051971. Retain the static reference. The processed table excludes event sequences from this experiment. [Approach 15](approaches/15_home_credit_static/README.md), [metrics](results/r4/home_credit_static.json).
+- Next test: recover raw Home Credit history records, audit availability at each decision, and measure incremental performance using the same cohorts. The participant-provided label horizon is unspecified in the public data description, so decision-date ordering alone does not establish label availability.

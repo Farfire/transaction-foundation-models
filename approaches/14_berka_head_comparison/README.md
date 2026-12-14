@@ -25,3 +25,13 @@ Script: [r4_berka_heads.py](../../scripts/r4_berka_heads.py). Metrics: [head_com
 Aggregate-only XGBoost had the highest mean AP (0.597603). PCA plus logistic recovered most of the loss from full embeddings. GRU PCA plus logistic reached 0.592208 AP and the highest ROC-AUC (0.817785). Transformer PCA plus logistic reached 0.571085 AP. These small differences on overlapping folds and 31 positives do not establish an embedding gain.
 
 Run on the Mac CPU with one compute thread, as authorized for this job. Runtime 81.4 seconds. Both checkpoint SHA-256 values matched the release manifest.
+
+## Dec 14 timing and individual explanations
+
+On the same repeated folds, loan amount, term and installment alone reached 0.338272 average precision and 0.629100 area under the receiver operating characteristic curve. The same logistic model with full account summaries reached 0.571353 and 0.801319. The gap supports testing account history on larger data. These folds reuse loans across repetitions.
+
+An independent check of linked transactions found 55 loan-day records across 40 accounts, all excluded by the strict pre-loan rule. At the final chronological cutoff (November 19, 1996), 187 earlier loans included 28 eventual non-repayments. Only 77 loans, including nine non-repayments, were scheduled to mature before that cutoff. Scheduled maturity is a proxy for when the final outcome might have been observable. The last 47 loans include just three non-repayments. The grant date records issuance, not a separately timestamped application or credit decision.
+
+In one held-out non-repaid loan from the first split, the 90-day mean balance of 19,988.68 Czech koruna raised the fitted score by 0.769 log-odds units relative to the training mean. Low balance variability lowered it by 0.690. The contributions exactly decompose the fitted score across all features. Correlated balance features make single-feature attributions conditional on the fitted model. The class-weighted scores are not calibrated probabilities.
+
+[Audit script](../../scripts/r4_berka_timing.py) · [metrics and both individual examples](../../results/r3/berka/berka_timing.json). The external frozen checkpoint was trained on IBM data, not on Berka holdout rows.

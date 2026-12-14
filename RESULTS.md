@@ -475,3 +475,12 @@ Read from the saved per-seed result JSONs for the fixed 2,442,795-row IBM TabFor
 | gru | pca_logistic | 0.592208 | 0.817785 |
 | gru | random_forest | 0.281545 | 0.616925 |
 | gru | xgboost | 0.452856 | 0.710497 |
+
+## 2026-12-14 · Credit risk timing and larger baseline
+
+| Dataset and configuration | Evaluation | Average precision | Area under the receiver operating characteristic curve | Evidence |
+|---|---|---:|---:|---|
+| Berka logistic, three loan terms | Repeated stratified five-fold CV, 234 loans, 31 B | 0.338272 | 0.629100 | [Script](scripts/r4_berka_timing.py), [metrics](results/r3/berka/berka_timing.json) |
+| Berka logistic, 22 aggregates | Same splits | 0.571353 | 0.801319 | [Approach 14](approaches/14_berka_head_comparison/README.md) |
+| Home Credit logistic, nine static features | Test weeks 78–91, 151,707 cases, 3,215 defaults | 0.038950 | 0.585900 | [Script](scripts/r4_home_credit_static.py), [metrics](results/r4/home_credit_static.json) |
+| Home Credit histogram gradient boosting, same features | Same test | 0.051971 | 0.652078 | [Approach 15](approaches/15_home_credit_static/README.md) |

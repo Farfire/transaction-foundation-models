@@ -35,3 +35,8 @@ The active focus is credit risk on the Czech PKDD'99 Berka dataset. These are go
 - **Separate fraud track:** [Feedzai Bank Account Fraud](https://github.com/feedzai/bank-account-fraud) for account-opening fraud on synthetic tabular data, or [IBM AML-Data](https://github.com/IBM/AML-Data) for synthetic transaction sequences labeled for money laundering.
 
 - **Berka head follow-up:** aggregate-only XGBoost led on AP (0.598). GRU with PCA plus logistic reached 0.592 AP and 0.818 ROC-AUC. The small cohort and one fixed seed leave the transfer result inconclusive. [Approach 14](../../approaches/14_berka_head_comparison/README.md).
+
+## Dec 14 checkpoint
+
+- **Berka timing and interpretation:** audited the strict transaction cutoff and explained two held-out predictions. Loan terms alone reached 0.338272 average precision versus 0.571353 with all aggregates. Actual outcome availability and the separate decision timestamp remain unobserved. [Approach 14](../../approaches/14_berka_head_comparison/README.md).
+- **Larger benchmark:** Home Credit Model Stability static reference is established. Boosting reached 0.051971 average precision on 151,707 cases with 3,215 defaults. Next, audit original dated history records and measure incremental performance on these same cohorts. [Approach 15](../../approaches/15_home_credit_static/README.md).

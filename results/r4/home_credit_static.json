@@ -1,0 +1,63 @@
+{
+  "features": [
+    "loan_amount",
+    "annuity",
+    "goods_price",
+    "down_payment",
+    "n_payments",
+    "main_income",
+    "declared_income",
+    "loan_to_income",
+    "annuity_to_income"
+  ],
+  "models": {
+    "logistic": {
+      "chosen": 0.1,
+      "validation": {
+        "ap": 0.043482929287738586,
+        "roc_auc": 0.5791829715471013
+      },
+      "test": {
+        "ap": 0.038950231333401364,
+        "roc_auc": 0.5858996964778808
+      }
+    },
+    "boosting": {
+      "chosen": 15,
+      "validation": {
+        "ap": 0.05555879505004389,
+        "roc_auc": 0.639243523530328
+      },
+      "test": {
+        "ap": 0.051971331756829706,
+        "roc_auc": 0.6520777823660397
+      }
+    }
+  },
+  "splits": {
+    "train": {
+      "weeks": [
+        0,
+        63
+      ],
+      "rows": 1282082,
+      "defaults": 42524
+    },
+    "val": {
+      "weeks": [
+        64,
+        77
+      ],
+      "rows": 92870,
+      "defaults": 2255
+    },
+    "test": {
+      "weeks": [
+        78,
+        91
+      ],
+      "rows": 151707,
+      "defaults": 3215
+    }
+  }
+}

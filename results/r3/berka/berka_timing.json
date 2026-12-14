@@ -1,0 +1,99 @@
+{
+  "timing": {
+    "loans_with_same_day_transactions": 40,
+    "same_day_transactions_excluded": 55,
+    "loans_with_no_history": 0,
+    "encoder_rows_max": 8,
+    "unique_linked_accounts": 234,
+    "chronological": {
+      "0.6": {
+        "cutoff": "1995-09-22",
+        "before": [
+          140,
+          20
+        ],
+        "scheduled_mature_before": [
+          25,
+          3
+        ],
+        "after": [
+          94,
+          11
+        ]
+      },
+      "0.8": {
+        "cutoff": "1996-11-19",
+        "before": [
+          187,
+          28
+        ],
+        "scheduled_mature_before": [
+          77,
+          9
+        ],
+        "after": [
+          47,
+          3
+        ]
+      }
+    }
+  },
+  "scores": {
+    "loan_terms": {
+      "ap": 0.3382720736784586,
+      "ap_fold_sd": 0.15473817849244678,
+      "roc_auc": 0.6291004645760743
+    },
+    "all_aggregates": {
+      "ap": 0.5713531450303384,
+      "ap_fold_sd": 0.13020872064658798,
+      "roc_auc": 0.8013193960511035
+    }
+  },
+  "first_fold_examples": [
+    {
+      "status": "A",
+      "score": 0.056830352973432086,
+      "intercept": -0.8015743460922573,
+      "top_terms": [
+        {
+          "feature": "account age",
+          "raw": 148.0,
+          "log_odds_contribution": 0.8000973891640957
+        },
+        {
+          "feature": "balance variation",
+          "raw": 28725.82249485041,
+          "log_odds_contribution": 0.5648072377921327
+        },
+        {
+          "feature": "90d transaction count",
+          "raw": 29.0,
+          "log_odds_contribution": -0.543489952325972
+        }
+      ]
+    },
+    {
+      "status": "B",
+      "score": 0.38958433327240183,
+      "intercept": -0.8015743460922573,
+      "top_terms": [
+        {
+          "feature": "90d mean balance",
+          "raw": 19988.68,
+          "log_odds_contribution": 0.7690591461275359
+        },
+        {
+          "feature": "balance variation",
+          "raw": 5977.135266780152,
+          "log_odds_contribution": -0.6903228322186001
+        },
+        {
+          "feature": "mean balance",
+          "raw": 19256.894827586206,
+          "log_odds_contribution": 0.5198989629208914
+        }
+      ]
+    }
+  ]
+}

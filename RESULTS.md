@@ -484,3 +484,13 @@ Read from the saved per-seed result JSONs for the fixed 2,442,795-row IBM TabFor
 | Berka logistic, 22 aggregates | Same splits | 0.571353 | 0.801319 | [Approach 14](approaches/14_berka_head_comparison/README.md) |
 | Home Credit logistic, nine static features | Test weeks 78–91, 151,707 cases, 3,215 defaults | 0.038950 | 0.585900 | [Script](scripts/r4_home_credit_static.py), [metrics](results/r4/home_credit_static.json) |
 | Home Credit histogram gradient boosting, same features | Same test | 0.051971 | 0.652078 | [Approach 15](approaches/15_home_credit_static/README.md) |
+
+## 2026-12-14 · Home Credit 2018 history and frozen Transformer
+
+Matched stratified test: 61,503 applications, 4,965 positive. Training and validation are disjoint. [Protocol](approaches/16_home_credit_history_transfer/README.md) · [metrics](results/r4/home_credit_history_full.json).
+
+| Inputs | Test average precision | Area under the receiver operating characteristic curve |
+|---|---:|---:|
+| Application only | 0.108881 | 0.580381 |
+| Plus installment history summaries | 0.125284 | 0.620270 |
+| Plus frozen embedding | 0.127704 | 0.623706 |

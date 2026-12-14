@@ -1,0 +1,64 @@
+{
+  "timing": {
+    "raw_rows": 11591592,
+    "missing_payment_day": 2583,
+    "application_day_or_later": 0,
+    "applications_with_history": 291635,
+    "used_payment_rows": 2243487
+  },
+  "device": "cuda",
+  "sample_size": null,
+  "static_features": [
+    "AMT_INCOME_TOTAL",
+    "AMT_CREDIT",
+    "AMT_ANNUITY",
+    "AMT_GOODS_PRICE"
+  ],
+  "history_features": [
+    "n_events",
+    "mean_paid",
+    "std_paid",
+    "mean_delay",
+    "late_share",
+    "paid_to_due",
+    "latest_payment_day"
+  ],
+  "splits": {
+    "train": {
+      "rows": 184506,
+      "positive": 14895
+    },
+    "validation": {
+      "rows": 61502,
+      "positive": 4965
+    },
+    "test": {
+      "rows": 61503,
+      "positive": 4965
+    }
+  },
+  "models": {
+    "application": {
+      "c": 0.1,
+      "val_ap": 0.10736554337034696,
+      "test_ap": 0.10888059485064683,
+      "test_roc_auc": 0.5803814326305576
+    },
+    "plus_history": {
+      "c": 1.0,
+      "val_ap": 0.12710665318379172,
+      "test_ap": 0.12528433972926822,
+      "test_roc_auc": 0.6202695069098961
+    },
+    "plus_embedding": {
+      "c": 1.0,
+      "val_ap": 0.1294872140061572,
+      "test_ap": 0.12770436899189397,
+      "test_roc_auc": 0.623705786271348
+    }
+  },
+  "embedding_minus_history_ap_bootstrap_95": [
+    0.0011946003158569121,
+    0.0038136056428753626
+  ]
+}

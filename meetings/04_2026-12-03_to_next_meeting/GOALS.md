@@ -24,7 +24,7 @@ The active focus is credit risk on the Czech PKDD'99 Berka dataset. These are go
 
 - **Completed for the first probe:** defined A/B as the outcome, restricted features to pre-loan history, built matched amount/calendar and aggregate baselines, and compared the frozen IBM-pretrained model on identical repeated CV folds.
 - **Still limited:** the frozen model can use only amount, weekday and month through the current input adapter. The chronological test has only 3 defaults, so it cannot support a reliable future-period score. See [the recorded metrics](../../results/r3/berka/foundation_eval.json).
-- **Not started:** practical interpretability analysis and a full-field adaptation method.
+- **As of Dec 7:** practical interpretability analysis and a full-field adaptation method had not started. See the Dec 14 checkpoint below for the first individual explanations.
 - **Transfer follow-up completed (Dec 7):** compared pretrained and fraud-fine-tuned Transformer and GRU encoders. Neither improved on aggregates with the current three-field adapter; a Berka-specific input method remains untested. See [approach 12](../../approaches/12_berka_foundation_transfer/README.md).
 
 ## Larger dataset shortlist (Dec 8)
@@ -40,3 +40,13 @@ The active focus is credit risk on the Czech PKDD'99 Berka dataset. These are go
 
 - **Berka timing and interpretation:** audited the strict transaction cutoff and explained two held-out predictions. Loan terms alone reached 0.338272 average precision versus 0.571353 with all aggregates. Actual outcome availability and the separate decision timestamp remain unobserved. [Approach 14](../../approaches/14_berka_head_comparison/README.md).
 - **Larger benchmark:** Home Credit Model Stability static reference is established. Boosting reached 0.051971 average precision on 151,707 cases with 3,215 defaults. Next, audit original dated history records and measure incremental performance on these same cohorts. [Approach 15](../../approaches/15_home_credit_static/README.md).
+
+## Priority order for follow-up
+
+1. **Keep the target and timing defensible.** Verify that every value predates the decision, and track whether repayment outcomes could have been known at each training cutoff.
+2. **Measure the value of history and embeddings.** Compare an application baseline, the same features with history summaries, and an embedding addition on matched cases.
+3. **Validate on a larger chronological cohort.** Keep Berka for diagnostics. Audit the original 2024 Home Credit history when the competition files are available.
+4. **Explain predictions.** Keep worked examples and document the gap between the available fields and real lender underwriting inputs.
+5. **Improve the encoder after a matched baseline.** Test continuous amount inputs, explicit event timing and a checkpoint trained without raw identity tokens.
+
+**Dec 14 history test:** on the 2018 Home Credit holdout, average precision moved from 0.109 to 0.125 with installment summaries and to 0.128 with the frozen embedding. The larger chronological 2024 history comparison still needs the original competition files. [Approach 16](../../approaches/16_home_credit_history_transfer/README.md).

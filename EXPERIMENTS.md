@@ -21,6 +21,7 @@ Status values: **tested** (done, conclusion reached), **not tested** (planned, n
 | 13 | Isolation Forest on IBM TabFormer | Dec 8 | 0.004577 | tested | unsupervised reference only | [13_isolation_forest](approaches/13_isolation_forest/README.md) |
 | 14 | Berka downstream classifiers and PCA | Dec 8 | 0.597603 AP aggregate-only XGBoost | tested | no clear embedding gain | [14_berka_head_comparison](approaches/14_berka_head_comparison/README.md) |
 | 15 | Home Credit static benchmark | Dec 14 | 0.051971 average precision, chronological | tested | kept as static reference | [15_home_credit_static](approaches/15_home_credit_static/README.md) |
+| 16 | Home Credit 2018 installment history and frozen embedding | Dec 14 | 0.127704 average precision, stratified | tested | small incremental embedding gain | [16_home_credit_history_transfer](approaches/16_home_credit_history_transfer/README.md) |
 
 ## Ideas pending (not tested)
 
@@ -118,3 +119,8 @@ Status values: **tested** (done, conclusion reached), **not tested** (planned, n
 - Loan terms alone scored 0.338272 average precision versus 0.571353 with the full 22 features on the same repeated folds. Extracted exact contribution breakdowns for two held-out predictions. [Approach 14](approaches/14_berka_head_comparison/README.md), [metrics](results/r3/berka/berka_timing.json).
 - Home Credit chronological static baseline ran on Slurm job 13773 in SIA's own directory and environment. On 151,707 final-week cases with 3,215 defaults, logistic scored 0.038950 average precision and histogram gradient boosting scored 0.051971. Retain the static reference. The processed table excludes event sequences from this experiment. [Approach 15](approaches/15_home_credit_static/README.md), [metrics](results/r4/home_credit_static.json).
 - Next test: recover raw Home Credit history records, audit availability at each decision, and measure incremental performance using the same cohorts. The participant-provided label horizon is unspecified in the public data description, so decision-date ordering alone does not establish label availability.
+
+## 2026-12-14 18:05 CET · Home Credit matched history and embedding benchmark
+
+- Full 2018 Home Credit run on Colab T4, isolated from AnomalyDINO. Application average precision 0.108881, plus installment summaries 0.125284, plus frozen Transformer embedding 0.127704 on 61,503 matched test cases. Fixed-model paired bootstrap increment 0.002420 with 95% interval [0.001195, 0.003814]. The 2024 raw competition download returned HTTP 401. The 2018 run uses within-case pre-application timing and a stratified holdout.
+- [Approach 16](approaches/16_home_credit_history_transfer/README.md), [metrics](results/r4/home_credit_history_full.json), [chart](approaches/16_home_credit_history_transfer/credit-risk-comparison.png).

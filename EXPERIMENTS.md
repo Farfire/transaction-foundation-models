@@ -25,6 +25,8 @@ Status values: **tested** (done, conclusion reached), **not tested** (planned, n
 
 | 17 | Berka chronological feature selection | Dec 17 | descriptive only, 3 test positives | tested | no model promoted | [17_berka_feature_selection](approaches/17_berka_feature_selection/README.md) |
 
+| 18 | IEEE-CIS chronological fraud baseline | Dec 17 | 0.4800975 average precision | tested; ideas pending | baseline; feature audit pending | [18_ieee_cis_fraud](approaches/18_ieee_cis_fraud/README.md) |
+
 ## Ideas pending (not tested)
 
 | Idea | Goes in | Notes |
@@ -150,3 +152,7 @@ Status values: **tested** (done, conclusion reached), **not tested** (planned, n
 ## 2026-12-17 12:05 CET · IEEE-CIS monitoring interruption
 
 - Fabian requested status and Slack updates every 15 minutes and parallel compute. The IEEE baseline was last verified running with data preparation complete; later HubIA SSH checks timed out despite retries, so its present status and finish time are unknown. Colab fallback could not be opened: browser access host unavailable and Chrome app lookup returned `cgWindowNotFound`. A local 15-minute Slack monitor remains scheduled and attempts to collect verified metrics when connectivity returns. No additional parallel job or new result was verified.
+
+## 2026-12-17 12:08 CET · IEEE-CIS baseline recovered
+
+- Connection restored and collected verified job 13933 results. LightGBM selected on 118,108 earlier validation rows (4,611 fraud; AP 0.5688991759) achieved AP 0.4800975036 and ROC-AUC 0.8755828289 on 118,108 later labeled rows (4,064 fraud). Model used 381 transaction-table fields with explicit transaction/card/address/email identifiers excluded; anonymized fields require a leakage and availability audit. The Transformer and longer histories were not tested. [Approach](approaches/18_ieee_cis_fraud/README.md) · [metrics](results/ieee_cis/baseline.json).

@@ -506,3 +506,11 @@ Matched stratified test: 61,503 applications, 4,965 positive. Training and valid
 | Forward BIC, four features | 0.1285767373 | 0.5530303030 |
 | Fixed L1 logistic, 10 nonzero | 0.2267025090 | 0.7272727273 |
 | Four-component PCA logistic | 0.1698412698 | 0.7575757576 |
+
+## 2026-12-17 · IEEE-CIS chronological fraud baseline
+
+| Method | Evaluation | Average precision | ROC-AUC | Evidence |
+|---|---|---:|---:|---|
+| LightGBM, 381 transaction-table features, 63 leaves | 118,108 later labeled transactions, 4,064 fraud; selected on an earlier validation period | 0.4800975036 | 0.8755828289 | [Approach](approaches/18_ieee_cis_fraud/README.md) · [metrics](results/ieee_cis/baseline.json) |
+
+Explicit transaction, card, address and email identifiers were excluded. Anonymized features need a prediction-time availability and leakage audit. The original Transformer was not run.

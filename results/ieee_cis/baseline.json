@@ -1,0 +1,67 @@
+{
+  "split": "transaction time, 60/20/20 by time quantiles; ties remain together",
+  "counts": {
+    "train": {
+      "rows": 354324,
+      "fraud": 11988
+    },
+    "validation": {
+      "rows": 118108,
+      "fraud": 4611
+    },
+    "test": {
+      "rows": 118108,
+      "fraud": 4064
+    }
+  },
+  "feature_count": 381,
+  "excluded_explicit_ids": [
+    "TransactionID",
+    "card1",
+    "card2",
+    "card3",
+    "card4",
+    "card5",
+    "card6",
+    "addr1",
+    "addr2",
+    "P_emaildomain",
+    "R_emaildomain"
+  ],
+  "warning": "anonymized features may encode identifiers or unavailable information; audit pending",
+  "validation_runs": [
+    {
+      "num_leaves": 15,
+      "learning_rate": 0.04,
+      "iterations": 784,
+      "average_precision": 0.5608561245257349,
+      "roc_auc": 0.8996224016629115
+    },
+    {
+      "num_leaves": 31,
+      "learning_rate": 0.04,
+      "iterations": 363,
+      "average_precision": 0.5653914351460171,
+      "roc_auc": 0.9028149906606512
+    },
+    {
+      "num_leaves": 63,
+      "learning_rate": 0.04,
+      "iterations": 232,
+      "average_precision": 0.5688991758726544,
+      "roc_auc": 0.9080993319710655
+    },
+    {
+      "num_leaves": 31,
+      "learning_rate": 0.02,
+      "iterations": 838,
+      "average_precision": 0.5671825937859699,
+      "roc_auc": 0.904577160373746
+    }
+  ],
+  "test": {
+    "average_precision": 0.48009750363372844,
+    "roc_auc": 0.875582828862917
+  },
+  "selected_validation_run": 2
+}

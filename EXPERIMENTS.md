@@ -128,3 +128,7 @@ Status values: **tested** (done, conclusion reached), **not tested** (planned, n
 ## 2026-12-17 09:54 CET · Meeting briefing evidence review
 
 - Reviewed the current meeting goals, weeks 50 and 51, and approaches 14–16 for the meeting briefing. Berka history improved the matched logistic baseline; its small completed-loan cohort prevents a reliable chronological estimate. The 2018 Home Credit history and frozen-embedding comparison used a stratified holdout; a matched chronological 2024 history comparison remains pending access to original files. No experiment was run.
+
+## 2026-12-17 10:51 CET · Meeting objectives and dataset investigation
+
+- Rechecked the December 3 Notion meeting record: IEEE-CIS fraud validation and Berka credit transfer were recorded, while the subsequent weekly report records Fabian's decision to prioritize Berka. Home Credit was a later project shortlist. The 2018 Home Credit experiment used a stratified holdout and cannot establish future-period generalization; the 2024 chronological history comparison remains pending original history data and timing audit. Discussed BIC, sparse models, longer histories and adaptation as proposed work; no new model was fitted.

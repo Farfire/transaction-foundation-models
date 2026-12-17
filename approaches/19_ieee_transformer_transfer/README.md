@@ -1,0 +1,7 @@
+# 19. IEEE-CIS Transformer transfer
+
+Status: preparing a Colab experiment; no results yet. Start from the published IBM-pretrained causal Transformer. Fine-tune its encoder and a binary classification head on IEEE-CIS transaction fraud, with chronological 60/20/20 train/validation/test splits. The latter test was previously inspected in approach 18, so any future comparison is exploratory.
+
+Each example uses the current amount and up to 16 strictly earlier transaction amounts sharing a complete `(card1, card2, card3, card5)` tuple. This tuple is an unverified card proxy, not a confirmed customer identity. Same-timestamp events are excluded from history. Quantile amount bins are fitted on training transactions only and mapped to the pretrained model's amount-token slots; the other 11 token slots are padding. Card IDs are used only to construct histories, not supplied to the model. This narrow adapter does not use all available IEEE-CIS fields, and comparisons with the 381-feature LightGBM model do not isolate architecture effects.
+
+Fixed configuration: 2 maximum epochs, batch size 64, encoder learning rate 1e-5, head learning rate 1e-3. Validation average precision selects the epoch; no selection on test. Checkpoints and progress persist to private Google Drive. [Script](../../scripts/r5_ieee_transformer.py). The same pretrained checkpoint SHA-256 is listed in `reproduce/reference/checkpoints.sha256`.

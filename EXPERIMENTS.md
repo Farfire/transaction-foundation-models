@@ -181,3 +181,7 @@ Status values: **tested** (done, conclusion reached), **not tested** (planned, n
 - Home Credit 2018 (approach 21): validation-selected LightGBM with all application fields and history tables, test AP **0.2874** (was 0.1253). Embeddings add nothing on top of hand-made history statistics. Split not chronological.
 - IEEE-CIS (approach 20): validation-selected LightGBM + identity + client windows, test AP **0.4775**; best test 0.4884, not validation-selected. From-scratch Transformer reaches 0.4043 alone (was 0.085), with no gain when combined with trees. L1/top-k selection hurts.
 - Pending: leakage audit of anonymized IEEE fields; chronological credit test; larger sequence models with more event fields; per-field ablations.
+
+## 2026-12-17 16:04 CET · IEEE-CIS transaction-label clarification
+
+- Reviewed the competition dataset description: `isFraud` is a transaction-level target. Its public description does not establish a rule that later transactions sharing an email, address or account are automatically labeled fraudulent. Email-domain fields are not full email addresses; approach 20's card/address/time grouping is an unverified customer proxy. No empirical label audit or new experiment was performed. [Dataset documentation](https://www.kaggle.com/c/ieee-fraud-detection/data) · [Approach 20](approaches/20_ieee_sequence_embeddings/README.md).

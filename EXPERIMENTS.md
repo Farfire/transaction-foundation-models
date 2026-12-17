@@ -124,3 +124,7 @@ Status values: **tested** (done, conclusion reached), **not tested** (planned, n
 
 - Full 2018 Home Credit run on Colab T4, isolated from AnomalyDINO. Application average precision 0.108881, plus installment summaries 0.125284, plus frozen Transformer embedding 0.127704 on 61,503 matched test cases. Fixed-model paired bootstrap increment 0.002420 with 95% interval [0.001195, 0.003814]. The 2024 raw competition download returned HTTP 401. The 2018 run uses within-case pre-application timing and a stratified holdout.
 - [Approach 16](approaches/16_home_credit_history_transfer/README.md), [metrics](results/r4/home_credit_history_full.json), [chart](approaches/16_home_credit_history_transfer/credit-risk-comparison.png).
+
+## 2026-12-17 09:54 CET · Meeting briefing evidence review
+
+- Reviewed the current meeting goals, weeks 50 and 51, and approaches 14–16 for the meeting briefing. Berka history improved the matched logistic baseline; its small completed-loan cohort prevents a reliable chronological estimate. The 2018 Home Credit history and frozen-embedding comparison used a stratified holdout; a matched chronological 2024 history comparison remains pending access to original files. No experiment was run.

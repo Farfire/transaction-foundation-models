@@ -170,3 +170,7 @@ Status values: **tested** (done, conclusion reached), **not tested** (planned, n
 ## 2026-12-17 13:34 CET · Instruction-size warning investigation
 
 - Fabian reported a repeated Codex instruction-size warning. The global and project instruction files total 34,553 bytes, above the 32,768-byte setting shown in the warning. Raised the user-level `project_doc_max_bytes` setting to 65,536 and verified that a fresh Codex prompt contains both global guidance and the closing project rule. Existing app-session warning behavior is not yet verified. No experiment was run.
+
+## 2026-12-17 13:35 CET · Research results and priorities review
+
+- Reviewed the recorded Berka feature-selection comparison, IEEE-CIS baseline and Transformer transfer, and both Home Credit benchmarks for Fabian's priority list. Corrected the stale approach 19 status to reflect the completed run. No new experiment was run. Remaining work includes IEEE-CIS input and leakage audits, matched-input transfer tests, stronger Home Credit models, and a defensible chronological credit dataset.

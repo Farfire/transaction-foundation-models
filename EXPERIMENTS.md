@@ -27,6 +27,8 @@ Status values: **tested** (done, conclusion reached), **not tested** (planned, n
 
 | 18 | IEEE-CIS chronological fraud baseline | Dec 17 | 0.4800975 average precision | tested; ideas pending | baseline; feature audit pending | [18_ieee_cis_fraud](approaches/18_ieee_cis_fraud/README.md) |
 
+| 19 | IEEE-CIS Transformer amount transfer | Dec 17 | 0.0846515 average precision | tested; ideas pending | exploratory; narrow adapter | [19_ieee_transformer_transfer](approaches/19_ieee_transformer_transfer/README.md) |
+
 ## Ideas pending (not tested)
 
 | Idea | Goes in | Notes |
@@ -160,3 +162,7 @@ Status values: **tested** (done, conclusion reached), **not tested** (planned, n
 ## 2026-12-17 12:43 CET · IEEE-CIS Transformer transfer started
 
 - Fabian opened a separate Colab notebook. An A100 was requested but Colab allocated an L4; verified the device and mounted Drive. Launched full fine-tuning from the published IBM causal Transformer on IEEE-CIS, using the current transaction plus up to 16 strictly earlier transactions sharing an unverified card tuple. Only training-quantile amount tokens are passed; timestamp ties are excluded. Chronological train/validation/test match approach 18; the previously observed test makes the comparison exploratory. Verified more than 400 training steps and sent Slack started/progress updates. Checkpoints and progress live under `My Drive/sia_colab/ieee_transfer_20261217/run1`. Script commit `49b01f6`; notebook: https://colab.research.google.com/drive/119qlbjKssmdmArvt3Kn2GbmcCj3a276g. [Approach](approaches/19_ieee_transformer_transfer/README.md).
+
+## 2026-12-17 13:32 CET · IEEE-CIS Transformer result collected
+
+- Colab L4 full fine-tuning completed at 12:50 CET after 11,074 steps and two epochs. Validation AP 0.1017574462201851 selected epoch 2; on 118,108 later transactions with 4,064 fraud, AP 0.08465150596448182 and ROC-AUC 0.692682826373893. Same chronological cohort as the 0.48009750363372844 LightGBM baseline, but amount-only Transformer input and unverified card proxy versus 381 baseline features prevent attribution to architecture. Previously inspected test; exploratory. No LoRA or Home Credit run. The local notifier failed to report completion promptly because a synced file read stalled; completion was verified and Slack notified at collection. [Approach](approaches/19_ieee_transformer_transfer/README.md) · [metrics](results/ieee_cis/transformer.json).

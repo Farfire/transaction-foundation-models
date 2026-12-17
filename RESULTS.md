@@ -514,3 +514,11 @@ Matched stratified test: 61,503 applications, 4,965 positive. Training and valid
 | LightGBM, 381 transaction-table features, 63 leaves | 118,108 later labeled transactions, 4,064 fraud; selected on an earlier validation period | 0.4800975036 | 0.8755828289 | [Approach](approaches/18_ieee_cis_fraud/README.md) · [metrics](results/ieee_cis/baseline.json) |
 
 Explicit transaction, card, address and email identifiers were excluded. Anonymized features need a prediction-time availability and leakage audit. The original Transformer was not run.
+
+## 2026-12-17 · IEEE-CIS Transformer transfer
+
+| Method | Evaluation | Average precision | ROC-AUC | Evidence |
+|---|---|---:|---:|---|
+| IBM-pretrained causal Transformer, fully fine-tuned, current amount plus up to 16 previous amounts grouped by card proxy | Same 118,108 later labeled transactions as approach 18, 4,064 fraud; epoch selected on earlier validation | 0.08465150596448182 | 0.692682826373893 | [Approach](approaches/19_ieee_transformer_transfer/README.md) · [metrics](results/ieee_cis/transformer.json) |
+
+The previously evaluated test and proxy grouping make this exploratory. The 381-feature LightGBM reference receives substantially more information; no architecture-only comparison or LoRA run was done.

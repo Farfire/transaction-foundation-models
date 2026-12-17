@@ -1,0 +1,395 @@
+{
+  "results": [
+    {
+      "name": "lgbm_plus_identity_plus_client_windows",
+      "features": 453,
+      "runs": [
+        {
+          "num_leaves": 63,
+          "lr": 0.04,
+          "colsample": 0.8,
+          "iterations": 447,
+          "val_ap": 0.5880862586899286
+        }
+      ],
+      "val_ap": 0.5880862586899286,
+      "val_auc": 0.9123733312702559,
+      "test_ap": 0.48476887059694573,
+      "test_auc": 0.8777784001536774
+    },
+    {
+      "name": "gru_T32_finetuned_alone",
+      "val_ap": 0.4918999798280888,
+      "test_ap": 0.3834553919219434,
+      "test_auc": 0.8412906819083779,
+      "train": {
+        "arch": "gru",
+        "d": 128,
+        "seq_len": 32,
+        "pretrain_loss_ep1": 0.3370494010297297,
+        "pretrain_loss_ep2": 0.27953574039922324,
+        "pretrain_loss_ep3": 0.2697492624909459,
+        "pretrain_loss_ep4": 0.26435133621568985,
+        "finetune_val_ap_ep1": 0.47206925248540854,
+        "finetune_val_ap_ep2": 0.48032107934392343,
+        "finetune_val_ap_ep3": 0.4918999798280888,
+        "finetune_val_ap_ep4": 0.46904552946759176,
+        "finetune_val_ap_ep5": 0.47841915911134314,
+        "finetune_val_ap_ep6": 0.48249378495185635,
+        "best_val_ap": 0.4918999798280888,
+        "best_epoch": 3,
+        "minutes": 0.8454166159166666
+      }
+    },
+    {
+      "name": "blend[lgbm_plus_identity_plus_client_windows + gru_T32_finetuned]",
+      "weight_on_second": 0.0,
+      "val_ap": 0.5880862586899286,
+      "test_ap": 0.48476887059694573,
+      "test_auc": 0.8777784001536774
+    },
+    {
+      "name": "lgbm_client_windows_plus_gru_T32_pretrained_embedding16",
+      "features": 469,
+      "runs": [
+        {
+          "num_leaves": 63,
+          "lr": 0.04,
+          "colsample": 0.8,
+          "iterations": 556,
+          "val_ap": 0.5929347724246963
+        }
+      ],
+      "val_ap": 0.5929347724246963,
+      "val_auc": 0.9149833743003309,
+      "test_ap": 0.48370583963186925,
+      "test_auc": 0.8785546785782639
+    },
+    {
+      "name": "lgbm_plus_identity_plus_gru_T32_pretrained_embedding16 (no window stats)",
+      "features": 437,
+      "runs": [
+        {
+          "num_leaves": 63,
+          "lr": 0.04,
+          "colsample": 0.8,
+          "iterations": 670,
+          "val_ap": 0.5910757282812986
+        }
+      ],
+      "val_ap": 0.5910757282812986,
+      "val_auc": 0.910065244158572,
+      "test_ap": 0.4865787018149302,
+      "test_auc": 0.8744286733801735
+    },
+    {
+      "name": "transformer_T32_finetuned_alone",
+      "val_ap": 0.5409927674359227,
+      "test_ap": 0.40426148045171595,
+      "test_auc": 0.839948633800202,
+      "train": {
+        "arch": "transformer",
+        "d": 128,
+        "seq_len": 32,
+        "pretrain_loss_ep1": 0.3068020845782173,
+        "pretrain_loss_ep2": 0.27142359552534584,
+        "pretrain_loss_ep3": 0.26451819074428734,
+        "pretrain_loss_ep4": 0.2591272445250657,
+        "finetune_val_ap_ep1": 0.4942251536829795,
+        "finetune_val_ap_ep2": 0.5198645717615707,
+        "finetune_val_ap_ep3": 0.522867541181047,
+        "finetune_val_ap_ep4": 0.5409927674359227,
+        "finetune_val_ap_ep5": 0.5277413881578629,
+        "finetune_val_ap_ep6": 0.538398501766421,
+        "best_val_ap": 0.5409927674359227,
+        "best_epoch": 4,
+        "minutes": 1.0446930181999998
+      }
+    },
+    {
+      "name": "blend[lgbm_plus_identity_plus_client_windows + transformer_T32_finetuned]",
+      "weight_on_second": 0.2,
+      "val_ap": 0.5932673540263405,
+      "test_ap": 0.4772412590228768,
+      "test_auc": 0.8781223185166548
+    },
+    {
+      "name": "lgbm_client_windows_plus_transformer_T32_pretrained_embedding16",
+      "features": 469,
+      "runs": [
+        {
+          "num_leaves": 63,
+          "lr": 0.04,
+          "colsample": 0.8,
+          "iterations": 748,
+          "val_ap": 0.5885515743332812
+        }
+      ],
+      "val_ap": 0.5885515743332812,
+      "val_auc": 0.9124477989148768,
+      "test_ap": 0.47546528599695154,
+      "test_auc": 0.873032063515615
+    },
+    {
+      "name": "lgbm_plus_identity_plus_transformer_T32_pretrained_embedding16 (no window stats)",
+      "features": 437,
+      "runs": [
+        {
+          "num_leaves": 63,
+          "lr": 0.04,
+          "colsample": 0.8,
+          "iterations": 469,
+          "val_ap": 0.5833865737586166
+        }
+      ],
+      "val_ap": 0.5833865737586166,
+      "val_auc": 0.9102107275457829,
+      "test_ap": 0.48843757294281587,
+      "test_auc": 0.8764329958760909
+    },
+    {
+      "name": "gru_T128_finetuned_alone",
+      "val_ap": 0.514694437928344,
+      "test_ap": 0.3958238976678454,
+      "test_auc": 0.8285786416925834,
+      "train": {
+        "arch": "gru",
+        "d": 128,
+        "seq_len": 128,
+        "pretrain_loss_ep1": 0.32388754068774517,
+        "pretrain_loss_ep2": 0.2656912046997279,
+        "pretrain_loss_ep3": 0.2561713904571808,
+        "pretrain_loss_ep4": 0.25060689535195957,
+        "finetune_val_ap_ep1": 0.47480889261764536,
+        "finetune_val_ap_ep2": 0.49486080876393956,
+        "finetune_val_ap_ep3": 0.49262726663251416,
+        "finetune_val_ap_ep4": 0.47569465127961424,
+        "finetune_val_ap_ep5": 0.4920803253721502,
+        "finetune_val_ap_ep6": 0.514694437928344,
+        "best_val_ap": 0.514694437928344,
+        "best_epoch": 6,
+        "minutes": 1.390483350116667
+      }
+    },
+    {
+      "name": "blend[lgbm_plus_identity_plus_client_windows + gru_T128_finetuned]",
+      "weight_on_second": 0.1,
+      "val_ap": 0.5896581247741867,
+      "test_ap": 0.4824834407278941,
+      "test_auc": 0.8784469952732017
+    },
+    {
+      "name": "lgbm_client_windows_plus_gru_T128_pretrained_embedding16",
+      "features": 469,
+      "runs": [
+        {
+          "num_leaves": 63,
+          "lr": 0.04,
+          "colsample": 0.8,
+          "iterations": 570,
+          "val_ap": 0.5840336494825116
+        }
+      ],
+      "val_ap": 0.5840336494825116,
+      "val_auc": 0.9128623615526696,
+      "test_ap": 0.4754431839271373,
+      "test_auc": 0.8723530805609079
+    },
+    {
+      "name": "lgbm_plus_identity_plus_gru_T128_pretrained_embedding16 (no window stats)",
+      "features": 437,
+      "runs": [
+        {
+          "num_leaves": 63,
+          "lr": 0.04,
+          "colsample": 0.8,
+          "iterations": 671,
+          "val_ap": 0.5911929665615304
+        }
+      ],
+      "val_ap": 0.5911929665615304,
+      "val_auc": 0.9095274420259263,
+      "test_ap": 0.48263558411184215,
+      "test_auc": 0.8721798500050539
+    }
+  ],
+  "log": [
+    "13:54:30 client windows built (47s)",
+    "13:56:14 RESULT lgbm_plus_identity_plus_client_windows: val AP 0.5881 test AP 0.4848",
+    "13:56:31 pretrain epoch 1: loss 0.3370",
+    "13:56:34 pretrain epoch 2: loss 0.2795",
+    "13:56:36 pretrain epoch 3: loss 0.2697",
+    "13:56:40 pretrain epoch 4: loss 0.2644",
+    "13:56:47 finetune epoch 1: val AP 0.4721",
+    "13:56:52 finetune epoch 2: val AP 0.4803",
+    "13:56:54 finetune epoch 3: val AP 0.4919",
+    "13:56:58 finetune epoch 4: val AP 0.4690",
+    "13:57:02 finetune epoch 5: val AP 0.4784",
+    "13:57:07 finetune epoch 6: val AP 0.4825",
+    "13:57:09 RESULT gru_T32_finetuned_alone: val AP 0.4919 test AP 0.3835",
+    "13:57:09 RESULT blend[lgbm_plus_identity_plus_client_windows + gru_T32_finetuned]: val AP 0.5881 test AP 0.4848",
+    "13:59:07 RESULT lgbm_client_windows_plus_gru_T32_pretrained_embedding16: val AP 0.5929 test AP 0.4837",
+    "14:01:03 RESULT lgbm_plus_identity_plus_gru_T32_pretrained_embedding16 (no window stats): val AP 0.5911 test AP 0.4866",
+    "14:01:08 pretrain epoch 1: loss 0.3068",
+    "14:01:12 pretrain epoch 2: loss 0.2714",
+    "14:01:17 pretrain epoch 3: loss 0.2645",
+    "14:01:24 pretrain epoch 4: loss 0.2591",
+    "14:01:32 finetune epoch 1: val AP 0.4942",
+    "14:01:40 finetune epoch 2: val AP 0.5199",
+    "14:01:46 finetune epoch 3: val AP 0.5229",
+    "14:01:53 finetune epoch 4: val AP 0.5410",
+    "14:01:59 finetune epoch 5: val AP 0.5277",
+    "14:02:06 finetune epoch 6: val AP 0.5384",
+    "14:02:08 RESULT transformer_T32_finetuned_alone: val AP 0.5410 test AP 0.4043",
+    "14:02:08 RESULT blend[lgbm_plus_identity_plus_client_windows + transformer_T32_finetuned]: val AP 0.5933 test AP 0.4772",
+    "14:04:20 RESULT lgbm_client_windows_plus_transformer_T32_pretrained_embedding16: val AP 0.5886 test AP 0.4755",
+    "14:05:35 RESULT lgbm_plus_identity_plus_transformer_T32_pretrained_embedding16 (no window stats): val AP 0.5834 test AP 0.4884",
+    "14:05:41 pretrain epoch 1: loss 0.3239",
+    "14:05:47 pretrain epoch 2: loss 0.2657",
+    "14:05:53 pretrain epoch 3: loss 0.2562",
+    "14:06:00 pretrain epoch 4: loss 0.2506",
+    "14:06:11 finetune epoch 1: val AP 0.4748",
+    "14:06:18 finetune epoch 2: val AP 0.4949",
+    "14:06:26 finetune epoch 3: val AP 0.4926",
+    "14:06:37 finetune epoch 4: val AP 0.4757",
+    "14:06:48 finetune epoch 5: val AP 0.4921",
+    "14:06:59 finetune epoch 6: val AP 0.5147",
+    "14:07:05 RESULT gru_T128_finetuned_alone: val AP 0.5147 test AP 0.3958",
+    "14:07:06 RESULT blend[lgbm_plus_identity_plus_client_windows + gru_T128_finetuned]: val AP 0.5897 test AP 0.4825",
+    "14:08:42 RESULT lgbm_client_windows_plus_gru_T128_pretrained_embedding16: val AP 0.5840 test AP 0.4754",
+    "14:10:18 RESULT lgbm_plus_identity_plus_gru_T128_pretrained_embedding16 (no window stats): val AP 0.5912 test AP 0.4826",
+    "14:10:18 all done in 14.1 min"
+  ],
+  "splits": {
+    "train": {
+      "rows": 354324,
+      "fraud": 11988
+    },
+    "validation": {
+      "rows": 118108,
+      "fraud": 4611
+    },
+    "test": {
+      "rows": 118108,
+      "fraud": 4064
+    }
+  },
+  "client_proxy": {
+    "definition": "card1 + addr1 + (day - D1); rows with a missing part get no history",
+    "rows_without_key": 66794,
+    "rows_with_history": 324611,
+    "removed_same_second_events": 106
+  },
+  "aggregate_features": [
+    "amt_w8_count",
+    "amt_w8_mean",
+    "amt_w8_std",
+    "amt_w8_min",
+    "amt_w8_max",
+    "amt_w8_median",
+    "amt_w32_count",
+    "amt_w32_mean",
+    "amt_w32_std",
+    "amt_w32_min",
+    "amt_w32_max",
+    "amt_w32_median",
+    "amt_w128_count",
+    "amt_w128_mean",
+    "amt_w128_std",
+    "amt_w128_min",
+    "amt_w128_max",
+    "amt_w128_median",
+    "secs_since_prev",
+    "n_past_24h",
+    "n_past_7d",
+    "amt_over_mean32",
+    "amt_minus_mean32",
+    "amt_z32",
+    "C1_w32_mean",
+    "C1_w32_std",
+    "C13_w32_mean",
+    "C13_w32_std",
+    "D15_w32_mean",
+    "D15_w32_std",
+    "dist1_w32_mean",
+    "dist1_w32_std"
+  ],
+  "top_gain_features_client_windows_model": {
+    "V258": 94978.1,
+    "C1": 42100.3,
+    "C14": 35868.4,
+    "C13": 24046.3,
+    "D2": 19147.8,
+    "TransactionAmt": 16718.2,
+    "V294": 15875.5,
+    "C4": 14367.7,
+    "C8": 13681.8,
+    "dist1_w32_mean": 12488.7,
+    "DeviceInfo": 10975.2,
+    "D15": 10207.6,
+    "D10": 8326.5,
+    "C11": 8185.4,
+    "D4": 7539.8,
+    "id_01": 7261.4,
+    "V187": 6921.9,
+    "D8": 6918.9,
+    "C6": 6478.5,
+    "V45": 6442.2,
+    "D15_w32_mean": 6308.8,
+    "D1": 6191.6,
+    "V317": 6122.1,
+    "id_02": 6042.3,
+    "amt_w32_min": 5961.7,
+    "C13_w32_mean": 5950.5,
+    "C2": 5930.9,
+    "amt_w32_max": 5792.4,
+    "C10": 5784.6,
+    "dist1": 5717.1,
+    "V70": 5683.8,
+    "id_20": 5516.0,
+    "V91": 5496.2,
+    "V283": 5418.7,
+    "C5": 5346.1,
+    "V295": 5202.5,
+    "V201": 5028.6,
+    "D3": 4930.6,
+    "ProductCD": 4850.4,
+    "C1_w32_mean": 4767.7
+  },
+  "event_features": [
+    "log_amt",
+    "log_gap",
+    "first_event",
+    "hour_sin",
+    "hour_cos",
+    "product_W",
+    "product_H",
+    "product_C",
+    "product_S",
+    "product_R",
+    "C1",
+    "C2",
+    "C4",
+    "C5",
+    "C6",
+    "C9",
+    "C11",
+    "C13",
+    "C14",
+    "dist1",
+    "D1",
+    "D1_missing",
+    "D2",
+    "D2_missing",
+    "D3",
+    "D3_missing",
+    "D4",
+    "D4_missing",
+    "D10",
+    "D10_missing",
+    "D11",
+    "D11_missing",
+    "D15",
+    "D15_missing"
+  ]
+}

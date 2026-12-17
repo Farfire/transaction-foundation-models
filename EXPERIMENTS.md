@@ -166,3 +166,7 @@ Status values: **tested** (done, conclusion reached), **not tested** (planned, n
 ## 2026-12-17 13:32 CET · IEEE-CIS Transformer result collected
 
 - Colab L4 full fine-tuning completed at 12:50 CET after 11,074 steps and two epochs. Validation AP 0.1017574462201851 selected epoch 2; on 118,108 later transactions with 4,064 fraud, AP 0.08465150596448182 and ROC-AUC 0.692682826373893. Same chronological cohort as the 0.48009750363372844 LightGBM baseline, but amount-only Transformer input and unverified card proxy versus 381 baseline features prevent attribution to architecture. Previously inspected test; exploratory. No LoRA or Home Credit run. The local notifier failed to report completion promptly because a synced file read stalled; completion was verified and Slack notified at collection. [Approach](approaches/19_ieee_transformer_transfer/README.md) · [metrics](results/ieee_cis/transformer.json).
+
+## 2026-12-17 13:34 CET · Instruction-size warning investigation
+
+- Fabian reported a repeated Codex instruction-size warning. The global and project instruction files total 34,553 bytes, above the 32,768-byte setting shown in the warning. Raised the user-level `project_doc_max_bytes` setting to 65,536 and verified that a fresh Codex prompt contains both global guidance and the closing project rule. Existing app-session warning behavior is not yet verified. No experiment was run.

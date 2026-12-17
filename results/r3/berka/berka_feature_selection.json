@@ -1,0 +1,166 @@
+{
+  "cutoff": "1996-11-19",
+  "train": {
+    "loans": 77,
+    "positives": 9
+  },
+  "test": {
+    "loans": 47,
+    "positives": 3
+  },
+  "bic_training": 44.68871010744812,
+  "results": {
+    "loan_terms": {
+      "average_precision": 0.13148148148148148,
+      "roc_auc": 0.6212121212121212,
+      "input_features": [
+        "loan amount",
+        "loan term",
+        "monthly payment"
+      ],
+      "nonzero_features": [
+        "loan amount",
+        "loan term",
+        "monthly payment"
+      ]
+    },
+    "all_22": {
+      "average_precision": 0.1523849430826175,
+      "roc_auc": 0.4166666666666667,
+      "input_features": [
+        "loan amount",
+        "loan term",
+        "monthly payment",
+        "prior transaction count",
+        "mean balance",
+        "minimum balance",
+        "balance variation",
+        "mean transaction",
+        "transaction amount variation",
+        "total inflows",
+        "total outflows",
+        "negative balance count",
+        "last balance",
+        "account age",
+        "90d transaction count",
+        "90d inflows",
+        "90d outflows",
+        "90d mean balance",
+        "180d transaction count",
+        "180d inflows",
+        "180d outflows",
+        "180d mean balance"
+      ],
+      "nonzero_features": [
+        "loan amount",
+        "loan term",
+        "monthly payment",
+        "prior transaction count",
+        "mean balance",
+        "minimum balance",
+        "balance variation",
+        "mean transaction",
+        "transaction amount variation",
+        "total inflows",
+        "total outflows",
+        "negative balance count",
+        "last balance",
+        "account age",
+        "90d transaction count",
+        "90d inflows",
+        "90d outflows",
+        "90d mean balance",
+        "180d transaction count",
+        "180d inflows",
+        "180d outflows",
+        "180d mean balance"
+      ]
+    },
+    "bic_selected": {
+      "average_precision": 0.12857673727238944,
+      "roc_auc": 0.553030303030303,
+      "input_features": [
+        "90d mean balance",
+        "loan amount",
+        "transaction amount variation",
+        "90d inflows"
+      ],
+      "nonzero_features": [
+        "90d mean balance",
+        "loan amount",
+        "transaction amount variation",
+        "90d inflows"
+      ]
+    },
+    "l1_fixed_C_1": {
+      "average_precision": 0.22670250896057348,
+      "roc_auc": 0.7272727272727273,
+      "input_features": [
+        "loan amount",
+        "loan term",
+        "monthly payment",
+        "prior transaction count",
+        "mean balance",
+        "minimum balance",
+        "balance variation",
+        "mean transaction",
+        "transaction amount variation",
+        "total inflows",
+        "total outflows",
+        "negative balance count",
+        "last balance",
+        "account age",
+        "90d transaction count",
+        "90d inflows",
+        "90d outflows",
+        "90d mean balance",
+        "180d transaction count",
+        "180d inflows",
+        "180d outflows",
+        "180d mean balance"
+      ],
+      "nonzero_features": [
+        "loan amount",
+        "monthly payment",
+        "minimum balance",
+        "balance variation",
+        "transaction amount variation",
+        "negative balance count",
+        "last balance",
+        "account age",
+        "90d transaction count",
+        "90d mean balance"
+      ]
+    },
+    "pca_fixed_4": {
+      "average_precision": 0.16984126984126985,
+      "roc_auc": 0.7575757575757575,
+      "input_features": [
+        "loan amount",
+        "loan term",
+        "monthly payment",
+        "prior transaction count",
+        "mean balance",
+        "minimum balance",
+        "balance variation",
+        "mean transaction",
+        "transaction amount variation",
+        "total inflows",
+        "total outflows",
+        "negative balance count",
+        "last balance",
+        "account age",
+        "90d transaction count",
+        "90d inflows",
+        "90d outflows",
+        "90d mean balance",
+        "180d transaction count",
+        "180d inflows",
+        "180d outflows",
+        "180d mean balance"
+      ],
+      "nonzero_features": []
+    }
+  },
+  "caveat": "Exploratory reused holdout; maturity is only a proxy for outcome availability; no test selection."
+}

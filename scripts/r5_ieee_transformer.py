@@ -104,9 +104,12 @@ def main():
                 loss=loss_fn(model(e.cuda(non_blocking=True),l),labels.cuda(non_blocking=True))
             loss.backward(); torch.nn.utils.clip_grad_norm_(model.parameters(),1.0); opt.step()
             progress['steps']+=1
-            if progress['steps'] % 250 == 0:
-                torch.save({'model': model.state_dict(), 'optimizer': opt.state_dict(), 'progress': progress},args.output_dir/'latest.pt')
+            if progress['steps'] % 25 == 0:
                 save(); print('step',progress['steps'],flush=True)
+            if progress['steps'] % 250 == 0:
+                temp = args.output_dir/'latest.tmp'
+                torch.save({'model': model.state_dict(), 'optimizer': opt.state_dict(), 'progress': progress}, temp)
+                temp.replace(args.output_dir/'latest.pt')
             if time.monotonic()-start > args.max_minutes*60:
                 break
         metrics=evaluate(val_loader,val); progress['epoch']=epoch+1; progress['validation']=metrics

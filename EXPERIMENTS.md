@@ -138,3 +138,7 @@ Status values: **tested** (done, conclusion reached), **not tested** (planned, n
 ## 2026-12-17 11:11 CET · Berka chronological feature selection
 
 - Ran training-only forward BIC, fixed L1 and four-component PCA against loan-only and all-22-feature logistic models. At the 1996-11-19 cutoff, the maturity-filtered training set contained 77 loans (9 B), and the previously inspected test contained 47 loans (3 B). The maturity date is an outcome-availability proxy. BIC retained four features; fixed L1 retained ten. Test scores are exploratory and cannot reliably select a winner. No feature stability or longer-history experiment was run. [Approach](approaches/17_berka_feature_selection/README.md) · [metrics](results/r3/berka/berka_feature_selection.json).
+
+## 2026-12-17 11:12 CET · Requested research checklist
+
+- Fabian requested intensive IEEE-CIS fraud training; a matched BIC, L1, PCA and 22-feature Berka comparison; improved Home Credit 2018 average precision (aspirational 0.5); longer histories; and fine-tuning the same Transformer across tasks with chronological evaluation. Existing Berka comparison used identical splits but only three positive test loans. Home Credit 2018 application dates are not verified; Home Credit 2024 histories require access and a timing audit. No new models were run in this planning step; compute budget requested.

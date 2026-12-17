@@ -522,3 +522,11 @@ Explicit transaction, card, address and email identifiers were excluded. Anonymi
 | IBM-pretrained causal Transformer, fully fine-tuned, current amount plus up to 16 previous amounts grouped by card proxy | Same 118,108 later labeled transactions as approach 18, 4,064 fraud; epoch selected on earlier validation | 0.08465150596448182 | 0.692682826373893 | [Approach](approaches/19_ieee_transformer_transfer/README.md) · [metrics](results/ieee_cis/transformer.json) |
 
 The previously evaluated test and proxy grouping make this exploratory. The 381-feature LightGBM reference receives substantially more information; no architecture-only comparison or LoRA run was done.
+
+## 2026-12-17 · Approaches 20 and 21 (Colab A100, one seed)
+
+| Date | What | Data and protocol | Val AP | Test AP | Links |
+|---|---|---|---|---|---|
+| 2026-12-17 | IEEE-CIS LightGBM + identity + client windows (validation-selected) | Chronological 60/20/20, 118,108 test, 4,064 fraud; test seen before | 0.5938 | 0.4775 | [Approach 20](approaches/20_ieee_sequence_embeddings/README.md) · [metrics](results/r6/out_ieee_trees.json) |
+| 2026-12-17 | IEEE-CIS Transformer T=32 from scratch, pretrained + fine-tuned | Same | 0.5410 | 0.4043 | [Approach 20](approaches/20_ieee_sequence_embeddings/README.md) · [metrics](results/r6/out_ieee_seq.json) |
+| 2026-12-17 | Home Credit LightGBM, all fields + installments + bureau + POS + credit card (validation-selected) | Stratified 60/20/20 seed 42, 61,503 test, 4,965 positive; not chronological | 0.2736 | 0.2874 | [Approach 21](approaches/21_home_credit_full_tables/README.md) · [metrics](results/r6/out_hc.json) |

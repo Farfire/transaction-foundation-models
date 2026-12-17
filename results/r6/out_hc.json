@@ -1,0 +1,501 @@
+{
+  "results": [
+    {
+      "name": "lgbm_app_all_fields",
+      "features": 120,
+      "runs": [
+        {
+          "num_leaves": 31,
+          "lr": 0.03,
+          "colsample": 0.5,
+          "iterations": 577,
+          "val_ap": 0.24049321664305426
+        },
+        {
+          "num_leaves": 63,
+          "lr": 0.02,
+          "colsample": 0.3,
+          "iterations": 594,
+          "val_ap": 0.24060240044894782
+        }
+      ],
+      "val_ap": 0.24060240044894782,
+      "val_auc": 0.7558384468202262,
+      "test_ap": 0.25038689743409903,
+      "test_auc": 0.7605598736950866
+    },
+    {
+      "name": "lgbm_app_plus_engineered",
+      "features": 128,
+      "runs": [
+        {
+          "num_leaves": 31,
+          "lr": 0.03,
+          "colsample": 0.5,
+          "iterations": 673,
+          "val_ap": 0.24892009432489148
+        },
+        {
+          "num_leaves": 63,
+          "lr": 0.02,
+          "colsample": 0.3,
+          "iterations": 716,
+          "val_ap": 0.2488938732413171
+        }
+      ],
+      "val_ap": 0.24892009432489148,
+      "val_auc": 0.765102520622941,
+      "test_ap": 0.25918706527023283,
+      "test_auc": 0.7692098750470101
+    },
+    {
+      "name": "lgbm_plus_installment_windows",
+      "features": 182,
+      "runs": [
+        {
+          "num_leaves": 31,
+          "lr": 0.03,
+          "colsample": 0.5,
+          "iterations": 796,
+          "val_ap": 0.25708899757150444
+        },
+        {
+          "num_leaves": 63,
+          "lr": 0.02,
+          "colsample": 0.3,
+          "iterations": 653,
+          "val_ap": 0.25910010062036226
+        }
+      ],
+      "val_ap": 0.25910010062036226,
+      "val_auc": 0.7759729180193932,
+      "test_ap": 0.27557715991625803,
+      "test_auc": 0.7789371010779514
+    },
+    {
+      "name": "lgbm_plus_all_history_tables",
+      "features": 203,
+      "runs": [
+        {
+          "num_leaves": 31,
+          "lr": 0.03,
+          "colsample": 0.5,
+          "iterations": 803,
+          "val_ap": 0.2710661905646249
+        },
+        {
+          "num_leaves": 63,
+          "lr": 0.02,
+          "colsample": 0.3,
+          "iterations": 1011,
+          "val_ap": 0.2736069210469999
+        }
+      ],
+      "val_ap": 0.2736069210469999,
+      "val_auc": 0.783145784041361,
+      "test_ap": 0.2873989018040113,
+      "test_auc": 0.785440212443274
+    },
+    {
+      "name": "lgbm_l1_selected_41",
+      "features": 41,
+      "runs": [
+        {
+          "num_leaves": 31,
+          "lr": 0.03,
+          "colsample": 0.5,
+          "iterations": 619,
+          "val_ap": 0.25872822805789575
+        },
+        {
+          "num_leaves": 63,
+          "lr": 0.02,
+          "colsample": 0.3,
+          "iterations": 604,
+          "val_ap": 0.2579150441909781
+        }
+      ],
+      "val_ap": 0.25872822805789575,
+      "val_auc": 0.7727839860184067,
+      "test_ap": 0.2713310388569629,
+      "test_auc": 0.7739305279515596
+    },
+    {
+      "name": "lgbm_top30_gain",
+      "features": 30,
+      "runs": [
+        {
+          "num_leaves": 31,
+          "lr": 0.03,
+          "colsample": 0.5,
+          "iterations": 895,
+          "val_ap": 0.25979384508150555
+        },
+        {
+          "num_leaves": 63,
+          "lr": 0.02,
+          "colsample": 0.3,
+          "iterations": 859,
+          "val_ap": 0.26167177643973283
+        }
+      ],
+      "val_ap": 0.26167177643973283,
+      "val_auc": 0.775202582358306,
+      "test_ap": 0.2722584379539206,
+      "test_auc": 0.7772071556682265
+    },
+    {
+      "name": "lgbm_top80_gain",
+      "features": 80,
+      "runs": [
+        {
+          "num_leaves": 31,
+          "lr": 0.03,
+          "colsample": 0.5,
+          "iterations": 616,
+          "val_ap": 0.2673485133239741
+        },
+        {
+          "num_leaves": 63,
+          "lr": 0.02,
+          "colsample": 0.3,
+          "iterations": 1160,
+          "val_ap": 0.2706227649153323
+        }
+      ],
+      "val_ap": 0.2706227649153323,
+      "val_auc": 0.7814149316720661,
+      "test_ap": 0.2802078780473738,
+      "test_auc": 0.7839015526172328
+    },
+    {
+      "name": "xgboost_plus_all_history_tables",
+      "features": 203,
+      "val_ap": 0.26752695020506884,
+      "val_auc": 0.780528549413434,
+      "test_ap": 0.28061026479532636,
+      "test_auc": 0.7825057299999854
+    },
+    {
+      "name": "gru_T64_installments_finetuned_alone",
+      "val_ap": 0.15969872002809232,
+      "test_ap": 0.159006197691155,
+      "test_auc": 0.6549085435396105,
+      "train": {
+        "arch": "gru",
+        "d": 128,
+        "seq_len": 64,
+        "pretrain_loss_ep1": 0.44817174463390974,
+        "pretrain_loss_ep2": 0.3641973856083244,
+        "pretrain_loss_ep3": 0.3483486456223802,
+        "pretrain_loss_ep4": 0.3400607062013526,
+        "finetune_val_ap_ep1": 0.15152098111498238,
+        "finetune_val_ap_ep2": 0.15327374477288955,
+        "finetune_val_ap_ep3": 0.15498212773393855,
+        "finetune_val_ap_ep4": 0.15563225028911004,
+        "finetune_val_ap_ep5": 0.15969872002809232,
+        "finetune_val_ap_ep6": 0.15482816751799383,
+        "best_val_ap": 0.15969872002809232,
+        "best_epoch": 5,
+        "minutes": 0.74107301435
+      }
+    },
+    {
+      "name": "blend[lgbm_plus_all_history_tables + gru_finetuned]",
+      "weight_on_second": 0.0,
+      "val_ap": 0.2736069210469999,
+      "test_ap": 0.2873989018040113,
+      "test_auc": 0.785440212443274
+    },
+    {
+      "name": "lgbm_all_tables_plus_gru_pretrained_embedding16",
+      "features": 219,
+      "runs": [
+        {
+          "num_leaves": 31,
+          "lr": 0.03,
+          "colsample": 0.5,
+          "iterations": 460,
+          "val_ap": 0.27157442537370163
+        },
+        {
+          "num_leaves": 63,
+          "lr": 0.02,
+          "colsample": 0.3,
+          "iterations": 819,
+          "val_ap": 0.2718747151498051
+        }
+      ],
+      "val_ap": 0.2718747151498051,
+      "val_auc": 0.7837583070171177,
+      "test_ap": 0.2894812835295849,
+      "test_auc": 0.7854272418158494
+    },
+    {
+      "name": "lgbm_app_plus_gru_pretrained_embedding16 (no installment stats)",
+      "features": 144,
+      "runs": [
+        {
+          "num_leaves": 31,
+          "lr": 0.03,
+          "colsample": 0.5,
+          "iterations": 750,
+          "val_ap": 0.2602055231896765
+        },
+        {
+          "num_leaves": 63,
+          "lr": 0.02,
+          "colsample": 0.3,
+          "iterations": 857,
+          "val_ap": 0.2608019005697927
+        }
+      ],
+      "val_ap": 0.2608019005697927,
+      "val_auc": 0.7752384704142895,
+      "test_ap": 0.2722438514631354,
+      "test_auc": 0.7784544448302502
+    },
+    {
+      "name": "transformer_T64_installments_finetuned_alone",
+      "val_ap": 0.1549369226701062,
+      "test_ap": 0.15744292390081166,
+      "test_auc": 0.6487510863924653,
+      "train": {
+        "arch": "transformer",
+        "d": 128,
+        "seq_len": 64,
+        "pretrain_loss_ep1": 0.43763872081222954,
+        "pretrain_loss_ep2": 0.38155982533980604,
+        "pretrain_loss_ep3": 0.369790323635878,
+        "pretrain_loss_ep4": 0.3636644798797914,
+        "finetune_val_ap_ep1": 0.15180041994357474,
+        "finetune_val_ap_ep2": 0.1542799465637712,
+        "finetune_val_ap_ep3": 0.1541408737674532,
+        "finetune_val_ap_ep4": 0.15126426515517072,
+        "finetune_val_ap_ep5": 0.15376323493542315,
+        "finetune_val_ap_ep6": 0.1549369226701062,
+        "best_val_ap": 0.1549369226701062,
+        "best_epoch": 6,
+        "minutes": 0.600614959666666
+      }
+    },
+    {
+      "name": "blend[lgbm_plus_all_history_tables + transformer_finetuned]",
+      "weight_on_second": 0.0,
+      "val_ap": 0.2736069210469999,
+      "test_ap": 0.2873989018040113,
+      "test_auc": 0.785440212443274
+    },
+    {
+      "name": "lgbm_all_tables_plus_transformer_pretrained_embedding16",
+      "features": 219,
+      "runs": [
+        {
+          "num_leaves": 31,
+          "lr": 0.03,
+          "colsample": 0.5,
+          "iterations": 1038,
+          "val_ap": 0.27343910174519476
+        },
+        {
+          "num_leaves": 63,
+          "lr": 0.02,
+          "colsample": 0.3,
+          "iterations": 859,
+          "val_ap": 0.2718473190003093
+        }
+      ],
+      "val_ap": 0.27343910174519476,
+      "val_auc": 0.7840810572748115,
+      "test_ap": 0.2863721571140944,
+      "test_auc": 0.7856133975716035
+    },
+    {
+      "name": "lgbm_app_plus_transformer_pretrained_embedding16 (no installment stats)",
+      "features": 144,
+      "runs": [
+        {
+          "num_leaves": 31,
+          "lr": 0.03,
+          "colsample": 0.5,
+          "iterations": 1193,
+          "val_ap": 0.26077967931624835
+        },
+        {
+          "num_leaves": 63,
+          "lr": 0.02,
+          "colsample": 0.3,
+          "iterations": 818,
+          "val_ap": 0.26030868593334255
+        }
+      ],
+      "val_ap": 0.26077967931624835,
+      "val_auc": 0.7755736429125247,
+      "test_ap": 0.2697877994834201,
+      "test_auc": 0.7766564223290437
+    }
+  ],
+  "log": [
+    "13:56:18 features built (40s)",
+    "13:57:28 RESULT lgbm_app_all_fields: val AP 0.2406 test AP 0.2504",
+    "13:58:49 RESULT lgbm_app_plus_engineered: val AP 0.2489 test AP 0.2592",
+    "14:00:52 RESULT lgbm_plus_installment_windows: val AP 0.2591 test AP 0.2756",
+    "14:03:27 RESULT lgbm_plus_all_history_tables: val AP 0.2736 test AP 0.2874",
+    "14:04:15 RESULT lgbm_l1_selected_41: val AP 0.2587 test AP 0.2713",
+    "14:04:52 RESULT lgbm_top30_gain: val AP 0.2617 test AP 0.2723",
+    "14:05:44 RESULT lgbm_top80_gain: val AP 0.2706 test AP 0.2802",
+    "14:06:16 RESULT xgboost_plus_all_history_tables: val AP 0.2675 test AP 0.2806",
+    "14:06:26 pretrain epoch 1: loss 0.4482",
+    "14:06:30 pretrain epoch 2: loss 0.3642",
+    "14:06:34 pretrain epoch 3: loss 0.3483",
+    "14:06:37 pretrain epoch 4: loss 0.3401",
+    "14:06:44 finetune epoch 1: val AP 0.1515",
+    "14:06:48 finetune epoch 2: val AP 0.1533",
+    "14:06:52 finetune epoch 3: val AP 0.1550",
+    "14:06:57 finetune epoch 4: val AP 0.1556",
+    "14:07:01 finetune epoch 5: val AP 0.1597",
+    "14:07:05 finetune epoch 6: val AP 0.1548",
+    "14:07:07 RESULT gru_T64_installments_finetuned_alone: val AP 0.1597 test AP 0.1590",
+    "14:07:07 RESULT blend[lgbm_plus_all_history_tables + gru_finetuned]: val AP 0.2736 test AP 0.2874",
+    "14:08:58 RESULT lgbm_all_tables_plus_gru_pretrained_embedding16: val AP 0.2719 test AP 0.2895",
+    "14:10:26 RESULT lgbm_app_plus_gru_pretrained_embedding16 (no installment stats): val AP 0.2608 test AP 0.2722",
+    "14:10:30 pretrain epoch 1: loss 0.4376",
+    "14:10:33 pretrain epoch 2: loss 0.3816",
+    "14:10:36 pretrain epoch 3: loss 0.3698",
+    "14:10:40 pretrain epoch 4: loss 0.3637",
+    "14:10:45 finetune epoch 1: val AP 0.1518",
+    "14:10:48 finetune epoch 2: val AP 0.1543",
+    "14:10:52 finetune epoch 3: val AP 0.1541",
+    "14:10:55 finetune epoch 4: val AP 0.1513",
+    "14:10:59 finetune epoch 5: val AP 0.1538",
+    "14:11:02 finetune epoch 6: val AP 0.1549",
+    "14:11:04 RESULT transformer_T64_installments_finetuned_alone: val AP 0.1549 test AP 0.1574",
+    "14:11:04 RESULT blend[lgbm_plus_all_history_tables + transformer_finetuned]: val AP 0.2736 test AP 0.2874",
+    "14:12:55 RESULT lgbm_all_tables_plus_transformer_pretrained_embedding16: val AP 0.2734 test AP 0.2864",
+    "14:14:13 RESULT lgbm_app_plus_transformer_pretrained_embedding16 (no installment stats): val AP 0.2608 test AP 0.2698",
+    "14:14:13 all done in 18.6 min"
+  ],
+  "splits": {
+    "train": {
+      "rows": 184506,
+      "positive": 14895
+    },
+    "validation": {
+      "rows": 61502,
+      "positive": 4965
+    },
+    "test": {
+      "rows": 61503,
+      "positive": 4965
+    }
+  },
+  "tables_used": {
+    "installments": true,
+    "bureau": true,
+    "pos_cash": true,
+    "credit_card": true,
+    "previous_application": false
+  },
+  "top_gain_features": {
+    "ext_mean": 89378.1,
+    "EXT_SOURCE_3": 34272.7,
+    "EXT_SOURCE_2": 31233.8,
+    "annuity_credit": 24525.1,
+    "ext_prod": 22620.4,
+    "EXT_SOURCE_1": 16386.7,
+    "pos_future_mean": 16279.3,
+    "employed_birth": 15305.6,
+    "credit_goods": 15164.3,
+    "bur_debt_ratio": 15084.7,
+    "bur_days_max": 14751.0,
+    "DAYS_BIRTH": 14379.9,
+    "bur_days_mean": 12709.4,
+    "ext_std": 11681.2,
+    "ins_last8_pay_min": 11577.5,
+    "AMT_ANNUITY": 10176.8,
+    "bur_credit_sum": 9530.2,
+    "DAYS_ID_PUBLISH": 8944.0,
+    "ins_last8_delay_max": 8798.0,
+    "pos_count": 8735.1,
+    "annuity_income": 8608.3,
+    "AMT_GOODS_PRICE": 8516.0,
+    "ins_count": 8464.0,
+    "bur_debt_sum": 8392.8,
+    "DAYS_REGISTRATION": 8375.5,
+    "ins_last_day": 8290.7,
+    "AMT_CREDIT": 8165.0,
+    "DAYS_LAST_PHONE_CHANGE": 8063.4,
+    "DAYS_EMPLOYED": 8060.5,
+    "cc_util_mean": 7597.5,
+    "ins_last8_pay_median": 7043.8,
+    "ins_all_pay_median": 6971.2,
+    "OWN_CAR_AGE": 6949.4,
+    "bur_active": 6891.6,
+    "credit_income": 6695.9,
+    "cc_draw_mean": 6413.8,
+    "ins_last8_pay_mean": 6279.8,
+    "ins_last32_pay_median": 6245.1,
+    "NAME_EDUCATION_TYPE": 6067.0,
+    "ins_last32_delay_mean": 6004.5
+  },
+  "l1_selection": {
+    "C": 0.003,
+    "kept": 41,
+    "features": [
+      "CODE_GENDER",
+      "FLAG_OWN_CAR",
+      "NAME_INCOME_TYPE",
+      "NAME_EDUCATION_TYPE",
+      "DAYS_BIRTH",
+      "DAYS_ID_PUBLISH",
+      "FLAG_WORK_PHONE",
+      "REGION_RATING_CLIENT_W_CITY",
+      "REG_CITY_NOT_LIVE_CITY",
+      "EXT_SOURCE_1",
+      "EXT_SOURCE_2",
+      "EXT_SOURCE_3",
+      "FLOORSMAX_MEDI",
+      "WALLSMATERIAL_MODE",
+      "EMERGENCYSTATE_MODE",
+      "DEF_30_CNT_SOCIAL_CIRCLE",
+      "DEF_60_CNT_SOCIAL_CIRCLE",
+      "DAYS_LAST_PHONE_CHANGE",
+      "FLAG_DOCUMENT_3",
+      "annuity_income",
+      "credit_goods",
+      "employed_birth",
+      "ext_mean",
+      "ext_prod",
+      "ins_last8_paidratio_min",
+      "ins_last8_pay_min",
+      "ins_last8_late_mean",
+      "ins_last32_paidratio_mean",
+      "ins_last32_paidratio_min",
+      "ins_last32_late_mean",
+      "ins_all_pay_median",
+      "ins_count",
+      "ins_loans",
+      "ins_last_day",
+      "bur_active",
+      "bur_days_mean",
+      "bur_debt_ratio",
+      "pos_count",
+      "pos_future_mean",
+      "cc_util_mean",
+      "cc_draw_mean"
+    ]
+  },
+  "sequence": {
+    "T": 64,
+    "event_features": [
+      "delay",
+      "late",
+      "paid_ratio",
+      "log_pay",
+      "log_inst",
+      "days",
+      "version"
+    ],
+    "apps_with_history": 291635
+  }
+}

@@ -23,6 +23,8 @@ Status values: **tested** (done, conclusion reached), **not tested** (planned, n
 | 15 | Home Credit static benchmark | Dec 14 | 0.051971 average precision, chronological | tested | kept as static reference | [15_home_credit_static](approaches/15_home_credit_static/README.md) |
 | 16 | Home Credit 2018 installment history and frozen embedding | Dec 14 | 0.127704 average precision, stratified | tested | small incremental embedding gain | [16_home_credit_history_transfer](approaches/16_home_credit_history_transfer/README.md) |
 
+| 17 | Berka chronological feature selection | Dec 17 | descriptive only, 3 test positives | tested | no model promoted | [17_berka_feature_selection](approaches/17_berka_feature_selection/README.md) |
+
 ## Ideas pending (not tested)
 
 | Idea | Goes in | Notes |
@@ -132,3 +134,7 @@ Status values: **tested** (done, conclusion reached), **not tested** (planned, n
 ## 2026-12-17 10:51 CET · Meeting objectives and dataset investigation
 
 - Rechecked the December 3 Notion meeting record: IEEE-CIS fraud validation and Berka credit transfer were recorded, while the subsequent weekly report records Fabian's decision to prioritize Berka. Home Credit was a later project shortlist. The 2018 Home Credit experiment used a stratified holdout and cannot establish future-period generalization; the 2024 chronological history comparison remains pending original history data and timing audit. Discussed BIC, sparse models, longer histories and adaptation as proposed work; no new model was fitted.
+
+## 2026-12-17 11:11 CET · Berka chronological feature selection
+
+- Ran training-only forward BIC, fixed L1 and four-component PCA against loan-only and all-22-feature logistic models. At the 1996-11-19 cutoff, the maturity-filtered training set contained 77 loans (9 B), and the previously inspected test contained 47 loans (3 B). The maturity date is an outcome-availability proxy. BIC retained four features; fixed L1 retained ten. Test scores are exploratory and cannot reliably select a winner. No feature stability or longer-history experiment was run. [Approach](approaches/17_berka_feature_selection/README.md) · [metrics](results/r3/berka/berka_feature_selection.json).

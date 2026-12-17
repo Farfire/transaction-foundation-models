@@ -494,3 +494,15 @@ Matched stratified test: 61,503 applications, 4,965 positive. Training and valid
 | Application only | 0.108881 | 0.580381 |
 | Plus installment history summaries | 0.125284 | 0.620270 |
 | Plus frozen embedding | 0.127704 | 0.623706 |
+
+## 2026-12-17 · Exploratory Berka chronological feature selection
+
+77 training loans (9 B), 47 previously inspected test loans (3 B), scheduled maturity as a proxy for training label availability. All choices fixed or selected on training only. Scores are descriptive and too uncertain for choosing a model. [Protocol](approaches/17_berka_feature_selection/README.md) · [script](scripts/r5_berka_feature_selection.py) · [metrics](results/r3/berka/berka_feature_selection.json).
+
+| Method | Test average precision | Test ROC-AUC |
+|---|---:|---:|
+| Loan terms | 0.1314814815 | 0.6212121212 |
+| All 22 features | 0.1523849431 | 0.4166666667 |
+| Forward BIC, four features | 0.1285767373 | 0.5530303030 |
+| Fixed L1 logistic, 10 nonzero | 0.2267025090 | 0.7272727273 |
+| Four-component PCA logistic | 0.1698412698 | 0.7575757576 |

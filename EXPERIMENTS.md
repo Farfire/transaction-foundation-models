@@ -142,3 +142,7 @@ Status values: **tested** (done, conclusion reached), **not tested** (planned, n
 ## 2026-12-17 11:12 CET · Requested research checklist
 
 - Fabian requested intensive IEEE-CIS fraud training; a matched BIC, L1, PCA and 22-feature Berka comparison; improved Home Credit 2018 average precision (aspirational 0.5); longer histories; and fine-tuning the same Transformer across tasks with chronological evaluation. Existing Berka comparison used identical splits but only three positive test loans. Home Credit 2018 application dates are not verified; Home Credit 2024 histories require access and a timing audit. No new models were run in this planning step; compute budget requested.
+
+## 2026-12-17 11:20 CET · IEEE-CIS baseline started
+
+- Fabian authorized a two-hour initial compute budget. Downloaded the two public IEEE-CIS training files to the SIA server; both SHA-256 digests match the published reference. Started chronological LightGBM baseline job 13933 (`interactive10`, CPU, 1h55 Slurm limit); no result available at launch. It prepared 354,324 / 118,108 / 118,108 chronological train / validation / test transactions, with 11,988 / 4,611 / 4,064 fraud labels. Explicit card, address, email and transaction identifiers are excluded; anonymized fields require further leakage audit. The original Transformer, longer histories and Home Credit runs remain pending. [Approach](approaches/18_ieee_cis_fraud/README.md).

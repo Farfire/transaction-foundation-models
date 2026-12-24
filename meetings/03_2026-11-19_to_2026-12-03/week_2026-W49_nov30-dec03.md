@@ -26,7 +26,7 @@
 - Twelfth follow-up (Dec 2): part title in roman numerals at the top-left of every slide (+ sub-part), grey footer text removed; question on the CatBoost 0.86. Checked RESULTS.md (Nov 25 CatBoost rebuild): 0.860 is CatBoost alone (no GRU) with past-only hand-made features, fitted on recent rows (1M sample + every row up to 2018-02, refit on the whole validation period up to 2018-10-12); the same CatBoost on the 12 fields only scores 0.899, so the jump from 0.305 comes mostly from the recent training rows (recent fraud concentrated on merchant state "Italy"). CatBoost slide now shows both rows and says so.
 - Thirteenth follow-up (Dec 2): French deck (`slides_fr.tex`, 20 slides): removed the PRAGMA subtitle, the CatBoost 0.35 slide and the "idées de PRAGMA" slide; "Autoregressive modeling" / "Masked modeling", "Causal transformer" / "Masked transformer"; Timestral slide now says the merchant, MCC and merchant state (categories) are not among its 7 numeric inputs; part III = the three best approaches (1. CatBoost + past-only features, 2. GRU, 3. causal transformer), written as short sentences with "embedding" instead of h_t, no example box; results slide notes CatBoost fields-only 0.899 (not chosen on validation).
 - Fourteenth follow-up (Dec 2): slide 17 renamed "Données train / validation / test" with the reason for 5% old rows (NVIDIA sample enriched to 2.5% fraud: 24.9k frauds vs ~600 recent) and the full 0–50% table from approach 08 (40k-step GRU, 3 seeds); states plainly that 0% wins validation (0.918) but loses 0.11 on test, so 5% was not chosen on validation alone. New slide "Tester sur d'autres périodes" (24-month window per test year, rolling 10 months, grouped by user 0.753, random split leak). Limits: fraud uneven in time (none Jan–Feb 2020, Nov–Dec 2006 and 2012; 55 in 2011), from RESULTS.md. Deck: 21 slides.
-- Fifteenth follow-up (Dec 2): "ajoute ce truc-là sur mon GitHub pour le projet… mets-le dans une des semaines en tant que rapport". Deck moved from `school_presentation/` to `reports/presentation_2026-12-03/`; the French source is `report_2026-12-03.tex` and the older English source is `report_2026-12-03_en_old.tex`. Period README and EXPERIMENTS.md point to it.
+- Fifteenth follow-up (Dec 2): "ajoute ce truc-là sur mon GitHub pour le projet… mets-le dans une des semaines en tant que rapport". Deck moved from `school_presentation/` to `reports/presentation_2026-12-03/`; the French source is `report_2026-12-03.tex` and the older English source is `report_2026-12-03_en_old.tex`. Period README and HISTORY.md point to it.
 - Dec 2, last changes: PDF committed (PDFs removed from the "Never commit" rule in AGENTS.md and from .gitignore, PR #3); files renamed to `report_2026-12-03.tex` / `.pdf` (current French deck) and `report_2026-12-03_en_old.tex` (older English version). Meeting 4 is on Thu Dec 3; period 04 is created only once Fabian says it happened.
 
 ## 2026-12-02 23:09 CET · Which inputs predict fraud?
@@ -46,8 +46,8 @@ These entries were kept in an untracked local copy of this report while `main` w
 
 ## Mon Nov 30
 
-### Planned experiment added to [EXPERIMENTS.md](../../EXPERIMENTS.md) (Orca item #27)
-- Recorded in `EXPERIMENTS.md` under "Ideas pending (not tested)" (uncommitted working-tree edit on `main`):
+### Planned experiment added to [HISTORY.md](../../HISTORY.md) (Orca item #27)
+- Recorded in `HISTORY.md` under "Ideas pending (not tested)" (uncommitted working-tree edit on `main`):
   - **Idea:** end-to-end fine-tuning of the strongest Gemma-style transformer variant (`gemma_local` initially) in a new approach folder.
   - **Planned protocol:** matched recent protocol — 20k pre-training steps, 5% old rows, Colab L4; compare directly against the causal transformer baseline (**AP 0.948 ± 0.002** across 3 seeds on the 2.44M chronological test, without tuning on the test set); optional unseen-customer / grouped-by-user generalization evaluation.
   - **Status:** **planned / not tested yet** (no training runs, scripts, or scores recorded).
@@ -66,11 +66,11 @@ These entries were kept in an untracked local copy of this report while `main` w
 - The documentation gathered on Dec 1 stands. Live SSH login and Slurm job-submission testing remain **untested**; testing later still requires CentraleSupélec Saclay eduroam or VPN and SSH key confirmation.
 
 ## Commits
-- No commits on `main` yet in `2026-W49` (HEAD remains `e01e2bb`; `EXPERIMENTS.md` has the uncommitted Nov 30 edit above).
+- No commits on `main` yet in `2026-W49` (HEAD remains `e01e2bb`; `HISTORY.md` has the uncommitted Nov 30 edit above).
 
 ## Open items for meeting 4 (Thu Dec 3)
 - Orca item #36 (HubIA DGX access) is closed (`Done`); live SSH login and Slurm job-submission testing remain untested and require Saclay eduroam or VPN plus SSH key confirmation if tested later.
-- Ideas pending (not tested yet; see [EXPERIMENTS.md](../../EXPERIMENTS.md)): end-to-end fine-tuning of Gemma-style transformer (`gemma_local`, Orca item #27); 80k-step pretraining (transformer or GRU h256 L3); separate history and current-transaction embeddings fine-tuned end to end; per-field surprise features; autoencoder anomaly score; expanding-window walk-forward over 2004 / 2007 / 2010 / 2013 / 2016.
+- Ideas pending (not tested yet; see [HISTORY.md](../../HISTORY.md)): end-to-end fine-tuning of Gemma-style transformer (`gemma_local`, Orca item #27); 80k-step pretraining (transformer or GRU h256 L3); separate history and current-transaction embeddings fine-tuned end to end; per-field surprise features; autoencoder anomaly score; expanding-window walk-forward over 2004 / 2007 / 2010 / 2013 / 2016.
 - Check how much of the 0.948 causal transformer AP comes from the merchant-state artefact (Italy rule alone: 0.764) and from fraud bursts.
 - Still missing: the supervisor's CatBoost notebook; a real dataset with confirmed fraud labels; access for the third supervisor to the repo.
 

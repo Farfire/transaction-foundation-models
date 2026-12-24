@@ -3,8 +3,8 @@
 These rules apply to humans and AI assistants alike. `CLAUDE.md` points here.
 
 ## Startup reading, `HISTORY.md`, and `reports/`
-- At the start of any task (small or big), read `AGENTS.md`, `PROJECT.md` (if present), and `HISTORY.md` / `EXPERIMENTS.md` / `RESULTS.md` first.
-- Alongside the existing `RESULTS.md`, `EXPERIMENTS.md`, and weekly meeting reports (never delete or overwrite existing logs), publish a concise report in `reports/YYYY-MM-DD_<short-slug>.md` when appropriate (update the existing report on same-task follow-ups; create a new file for a different task), append one timestamped row (`YYYY-MM-DD HH:MM` | ≤5-line recap | link to report) to the append-only table in `HISTORY.md`, and always commit and push to GitHub.
+- At the start of any task (small or big), read `AGENTS.md`, `PROJECT.md` (if present), and `HISTORY.md` / `RESULTS.md` first.
+- Alongside the existing `RESULTS.md`, `HISTORY.md`, and weekly meeting reports (never delete or overwrite existing logs), publish a concise report in `reports/YYYY-MM-DD_<short-slug>.md` when appropriate (update the existing report on same-task follow-ups; create a new file for a different task), append one dated entry (`YYYY-MM-DD HH:MM`, ≤5-line recap, link to report) to `HISTORY.md` in the format that file already uses, and always commit and push to GitHub.
 
 ## Where things go
 - **A new architecture or method is a new approach folder**: `approaches/NN_<short_name>/README.md`, numbered after the last one. Examples: GRU → transformer, a new pretraining objective, a new head type. Never edit an earlier approach's script to turn it into the new one.
@@ -23,7 +23,7 @@ These rules apply to humans and AI assistants alike. `CLAUDE.md` points here.
 ## After every result
 1. Update the approach's README and the current week's report.
 2. Add a row to [RESULTS.md](RESULTS.md) (date, what was tested, data and protocol, score, script, result file). Never delete or rewrite old rows; if a result turns out wrong, add a caveat and a new row.
-3. Update [EXPERIMENTS.md](EXPERIMENTS.md) (best score, status, ideas pending).
+3. Update [HISTORY.md](HISTORY.md) (best score, status, ideas pending).
 4. If it changes the best model or a headline baseline, update the results table in [README.md](README.md).
 
 ## Protocol

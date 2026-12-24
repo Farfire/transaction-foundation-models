@@ -35,7 +35,7 @@ Caveats: the 3 transformer seeds share one pretrained checkpoint (fine-tuning no
 
 Latest input analysis: [fraud variable audit](meetings/03_2026-11-19_to_2026-12-03/reports/fraud-variables/README.md), with its [exact metrics](meetings/03_2026-11-19_to_2026-12-03/reports/fraud-variables/metrics.json) and [reproduction script](scripts/r4_fraud_variables.py). Its frozen-checkpoint perturbations are diagnostic on a weighted sample; full-test scores use the archived predictions.
 
-Every experiment is indexed in [EXPERIMENTS.md](EXPERIMENTS.md); every score with its script is in [RESULTS.md](RESULTS.md).
+Every experiment is indexed in [HISTORY.md](HISTORY.md); every score with its script is in [RESULTS.md](RESULTS.md).
 
 ## Presentations
 
@@ -56,7 +56,7 @@ pragmatiq-benchmark/             benchmark on the PRAGMATIQ synthetic simulator
 tools/timestral_playground/      browser demo of zero-shot Timestral-5M forecasts
 results/                         small JSON / Markdown results and figures (r3 = Nov 20–26, r4 = Nov 26–28)
 docs/                            architecture diagram and its generator
-EXPERIMENTS.md                   one-table index of all approaches
+HISTORY.md                       one-table index of all approaches
 RESULTS.md                       full results log, every score with its script
 AGENTS.md                        maintenance rules (CLAUDE.md points to it)
 ```

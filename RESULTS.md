@@ -1,6 +1,6 @@
 # Results log: every experiment, in date order
 
-Log of every scored experiment (Nov 18 – Nov 28, 2026). Append new rows at the bottom of the matching section; never rewrite old rows (see [`AGENTS.md`](AGENTS.md)). The per-approach summaries live in [`approaches/`](approaches/) and the index in [`EXPERIMENTS.md`](EXPERIMENTS.md).
+Log of every scored experiment (Nov 18 – Nov 28, 2026). Append new rows at the bottom of the matching section; never rewrite old rows (see [`AGENTS.md`](AGENTS.md)). The per-approach summaries live in [`approaches/`](approaches/) and the index in [`HISTORY.md`](HISTORY.md).
 
 Best result so far: **causal transformer, end-to-end fine-tuned: 0.946 AP on the 2.44M test** (Nov 27, 1 seed).
 

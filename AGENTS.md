@@ -2,6 +2,10 @@
 
 These rules apply to humans and AI assistants alike. `CLAUDE.md` points here.
 
+## Startup reading, `HISTORY.md`, and `reports/`
+- At the start of any task (small or big), read `AGENTS.md`, `PROJECT.md` (if present), and `HISTORY.md` / `EXPERIMENTS.md` / `RESULTS.md` first.
+- Alongside the existing `RESULTS.md`, `EXPERIMENTS.md`, and weekly meeting reports (never delete or overwrite existing logs), publish a concise report in `reports/YYYY-MM-DD_<short-slug>.md` when appropriate (update the existing report on same-task follow-ups; create a new file for a different task), append one timestamped row (`YYYY-MM-DD HH:MM` | ≤5-line recap | link to report) to the append-only table in `HISTORY.md`, and always commit and push to GitHub.
+
 ## Where things go
 - **A new architecture or method is a new approach folder**: `approaches/NN_<short_name>/README.md`, numbered after the last one. Examples: GRU → transformer, a new pretraining objective, a new head type. Never edit an earlier approach's script to turn it into the new one.
 - **Parameter changes go through command-line flags** (sizes, steps, learning rate, seeds, old-row fraction, split), in the existing script, so old runs stay reproducible.

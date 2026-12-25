@@ -22,12 +22,11 @@ Status values: **tested** (done, conclusion reached), **not tested** (planned, n
 | 14 | Berka downstream classifiers and PCA | Dec 8 | 0.597603 AP aggregate-only XGBoost | tested | no clear embedding gain | [14_berka_head_comparison](approaches/14_berka_head_comparison/README.md) |
 | 15 | Home Credit static benchmark | Dec 14 | 0.051971 average precision, chronological | tested | kept as static reference | [15_home_credit_static](approaches/15_home_credit_static/README.md) |
 | 16 | Home Credit 2018 installment history and frozen embedding | Dec 14 | 0.127704 average precision, stratified | tested | small incremental embedding gain | [16_home_credit_history_transfer](approaches/16_home_credit_history_transfer/README.md) |
-
 | 17 | Berka chronological feature selection | Dec 17 | descriptive only, 3 test positives | tested | no model promoted | [17_berka_feature_selection](approaches/17_berka_feature_selection/README.md) |
-
 | 18 | IEEE-CIS chronological fraud baseline | Dec 17 | 0.4800975 average precision | tested; ideas pending | baseline; feature audit pending | [18_ieee_cis_fraud](approaches/18_ieee_cis_fraud/README.md) |
-
 | 19 | IEEE-CIS Transformer amount transfer | Dec 17 | 0.0846515 average precision | tested; ideas pending | exploratory; narrow adapter | [19_ieee_transformer_transfer](approaches/19_ieee_transformer_transfer/README.md) |
+| 20 | IEEE-CIS LightGBM and sequence embeddings | Dec 17 | 0.4775 average precision (selected on validation) | tested; ideas pending | no gain from the Transformer when combined with trees | [20_ieee_sequence_embeddings](approaches/20_ieee_sequence_embeddings/README.md) |
+| 21 | Home Credit 2018, all tables | Dec 17 | 0.2874 average precision (split not chronological) | tested; ideas pending | embeddings add nothing to history statistics | [21_home_credit_full_tables](approaches/21_home_credit_full_tables/README.md) |
 
 ## Ideas pending (not tested)
 
@@ -85,7 +84,7 @@ Status values: **tested** (done, conclusion reached), **not tested** (planned, n
 - Berka endpoint: 234 completed loans (A repaid, B not fully repaid), 31 B outcomes. Inputs use up to eight pre-origination account transactions; only amount-rank, weekday and month map to IBM vocabulary fields, with all other fields padded.
 - Aggregates alone: AP 0.571 ± 0.130, ROC-AUC 0.801. Fraud-fine-tuned Transformer embeddings: AP 0.196 / 0.211 / 0.204 by seed (mean 0.204, seed SD 0.006); aggregates plus embeddings: 0.400 / 0.449 / 0.360 (mean 0.403, seed SD 0.036). Fraud-fine-tuned GRU embeddings: 0.211 / 0.214 / 0.213 (mean 0.213); aggregates plus embeddings: 0.384 / 0.373 / 0.386 (mean 0.381). Fold SDs are in the result JSON; overlapping folds are not confidence intervals.
 - Conclusion: the fraud-fine-tuned Transformer does not transfer its IBM fraud performance to this credit-risk probe; its embeddings are weak alone, and adding them lowers AP versus aggregates. The same holds for the GRU. This is exploratory evidence only: 31 positive loans, only three compatible transaction fields, and no viable chronological holdout (three defaults in the last 20%).
-- Script: [`r3_berka_transfer.py`](../../scripts/r3_berka_transfer.py). Results: [`fraud_finetuned_transfer.json`](../../results/r3/berka/fraud_finetuned_transfer.json). Slurm job 13088, A100 MIG 1g.10gb.
+- Script: [`r3_berka_transfer.py`](scripts/r3_berka_transfer.py). Results: [`fraud_finetuned_transfer.json`](results/r3/berka/fraud_finetuned_transfer.json). Slurm job 13088, A100 MIG 1g.10gb.
 
 ## 2026-12-07 13:50 CET · ROC-AUC for the Nov 28 Transformer and GRU runs
 

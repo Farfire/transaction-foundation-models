@@ -4,7 +4,7 @@ These rules apply to humans and AI assistants alike. `CLAUDE.md` points here.
 
 ## Startup reading, `HISTORY.md`, and `reports/`
 - At the start of any task (small or big), read `AGENTS.md`, `PROJECT.md` (if present), and `HISTORY.md` / `RESULTS.md` first.
-- Alongside the existing `RESULTS.md`, `HISTORY.md`, and weekly meeting reports (never delete or overwrite existing logs), publish a concise report in `reports/YYYY-MM-DD_<short-slug>.md` when appropriate (update the existing report on same-task follow-ups; create a new file for a different task), append one dated entry (`YYYY-MM-DD HH:MM`, ≤5-line recap, link to report) to `HISTORY.md` in the format that file already uses, and always commit and push to GitHub.
+- Alongside the existing `RESULTS.md`, `HISTORY.md`, and weekly meeting reports (never delete or overwrite existing logs), publish a concise report in `reports/YYYY-MM-DD_<short-slug>.md` when appropriate (update the existing report on same-task follow-ups; create a new file for a different task), log it in `HISTORY.md` with the `history-md` skill (same task or follow-up: update its entry; new task: add a dated entry at the end). `RESULTS.md` is a table of exact scores, not a second log, and always commit and push to GitHub.
 
 ## Where things go
 - **A new architecture or method is a new approach folder**: `approaches/NN_<short_name>/README.md`, numbered after the last one. Examples: GRU → transformer, a new pretraining objective, a new head type. Never edit an earlier approach's script to turn it into the new one.
@@ -32,11 +32,11 @@ These rules apply to humans and AI assistants alike. `CLAUDE.md` points here.
 - **No training or dry runs on the Mac.** Train on the HubIA DGX A100 (skill `hubia-dgx`); the Mac only prepares data, collects results and writes docs.
 
 ## Compute
-- Never run training (even tiny `--quick` dry runs) or heavy NumPy jobs on the full 24.4M events on the Mac (the M1 16 GB overheats). On the Mac, only read, edit and run short checks on small tensors. Smoke tests are the first minutes of the real Colab run.
-- Colab (Pro) is steered through Drive files (`sia_colab/run.sh` + `restart.flag` + `pre_restart.sh`); mounting Drive needs Fabian's click. Scripts find the synced Drive folder through `COLAB_DRIVE_DIR`.
+- Never run training (even tiny `--quick` dry runs) or heavy NumPy jobs on the full 24.4M events on the Mac (the M1 16 GB overheats). On the Mac, only read, edit and run short checks on small tensors. Smoke tests are the first minutes of the real A100 run.
+- Colab (Pro), only as the approved fallback, follows the `google-colab` skill. The older runs were steered through Drive files (`sia_colab/run.sh` + `restart.flag` + `pre_restart.sh`); mounting Drive needs Fabian's click. Scripts find the synced Drive folder through `COLAB_DRIVE_DIR`.
 - Measured speeds: Colab T4 vs M1 Pro MPS on the GRU: training 1.5× (batch 64) to 2.9× (batch 256) faster, inference 1.6×; an L4 is about 6×. XGBoost is 1.7× slower on a T4 GPU and 8× slower on Colab CPU (2 vCPU). A100 untested. Scoring flat decoders on the 2.44M test takes ~2.5 h per small model and ~7 h for NVIDIA's on the M1.
 
-- **Always use the A100 for heavy work** that runs drastically faster there than on the M1 Pro: training transformers or GRUs, many epochs, pretraining, fine-tuning, full-test scoring, sweeps, multi-seed runs. Follow the `hubia-dgx` skill: it turns on the VPN by command (you always have access), runs Slurm jobs, backs results up, and says to email Fabian immediately with ❌ if access fails. Colab is only a fallback when Fabian approves it.
+- **Always use the A100 for heavy work** that runs drastically faster there than on the M1 Pro: training transformers or GRUs, many epochs, pretraining, fine-tuning, full-test scoring, sweeps, multi-seed runs. Follow the `hubia-dgx` skill: it turns on the VPN by command (you always have access), runs Slurm jobs, backs results up, and alerts Fabian on Slack (never by email) if access fails. Colab is only a fallback when Fabian approves it.
 - DGX folders for this project: HOME `~/sia_fraud/`, SCRATCH `~/scratch/sia_fraud/`; never touch `~/anomalydino/`. The SIA legacy `~/venv` at the HOME root is not portable: create `~/sia_fraud/venv` instead. SCRATCH is wiped at 4 am for the whole account after 4 days without Slurm jobs, so never leave results only there. Private connection values stay out of this public repo (see the skill).
 
 ## Local data (never committed)

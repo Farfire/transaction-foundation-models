@@ -18,7 +18,15 @@
   .muted { color:var(--muted); }
   .bar { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
   button, .seg label { font:inherit; border:1px solid var(--line); background:var(--card); color:var(--text); border-radius:8px; padding:6px 10px; cursor:pointer; }
-  button:hover { border-color:var(--muted); }
+  button, .seg label { touch-action:manipulation; transition:scale .18s cubic-bezier(.23,1,.32,1), background-color .15s ease-out, filter .15s ease-out; }
+  @media (hover:hover) and (pointer:fine) {
+    button:hover, .seg label:hover { transition-duration:.18s, .04s, .04s; }
+    button:not(.go):hover, .seg input:not(:checked) + label:hover { background:color-mix(in srgb, var(--text) 9%, var(--card)); }
+    button.go:hover { filter:brightness(1.1); }
+  }
+  button:active, .seg label:active { scale:.96; transition-duration:.06s, 0s, 0s; }
+  :focus-visible { outline:2px solid var(--c1); outline-offset:2px; }
+  @media (prefers-reduced-motion: reduce) { button:active, .seg label:active { scale:none; } }
   button.go { background:var(--c1); color:var(--on-accent); border-color:var(--c1); font-weight:600; padding:8px 18px; }
   .seg { display:inline-flex; }
   .seg input { display:none; }
